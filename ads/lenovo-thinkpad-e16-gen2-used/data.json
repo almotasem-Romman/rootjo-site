@@ -1,0 +1,87 @@
+{
+ "brand": "<span style=\"font:600 28px/1 Poppins;letter-spacing:-.01em\">Lenovo</span>",
+ "model": "ThinkPad<br><em>E16 Gen 2</em>",
+ "sub": "Intel® Core™ Ultra 7 155H · 16GB · 512GB SSD",
+ "specs": [
+  {
+   "icon": "cpu",
+   "label": "CPU",
+   "value": "Intel® Core™ Ultra 7 155H (16 Cores) · NPU"
+  },
+  {
+   "icon": "ram",
+   "label": "RAM",
+   "value": "16GB DDR5-5600"
+  },
+  {
+   "icon": "gpu",
+   "label": "GPU",
+   "value": "Intel® Arc™ Graphics"
+  },
+  {
+   "icon": "ssd",
+   "label": "Storage",
+   "value": "SSD 512GB NVMe"
+  },
+  {
+   "icon": "screen",
+   "label": "Screen",
+   "value": "16\" WUXGA (1920x1200) IPS · 300 nits"
+  },
+  {
+   "icon": "screen",
+   "label": "Display",
+   "value": "Anti-Glare · TÜV Low Blue Light"
+  },
+  {
+   "icon": "kb",
+   "label": "Security",
+   "value": "Backlit KB · Fingerprint · Face Login"
+  },
+  {
+   "icon": "shield",
+   "label": "Warranty",
+   "value": "2 Month Warranty"
+  }
+ ],
+ "extras": [
+  {
+   "icon": "win",
+   "t": "Windows 11 Pro",
+   "s": "نسخة أصلية"
+  },
+  {
+   "icon": "office",
+   "t": "MS Office Pro Plus",
+   "s": "نسخة أصلية"
+  },
+  {
+   "icon": "gift",
+   "t": "هدية مجانية",
+   "s": "شنطة + ماوس لاسلكي"
+  },
+  {
+   "icon": "truck",
+   "t": "توصيل لكل المملكة",
+   "s": "الدفع بعد الاستلام والمعاينة"
+  }
+ ],
+ "price": "620",
+ "old": "650",
+ "rib_t": "مستعمل بحالة الجديد",
+ "rib_s": "كفالة شهرين",
+ "contact": "للاستفسار والتواصل",
+ "handle": "@rootcomputers",
+ "wa": "0799167971",
+ "tel": "0791851390",
+ "wm": "",
+ "brand_bg": "#E2231A",
+ "layout": {
+  "lap_w": 668,
+  "lap_x": 10,
+  "lap_y": 392,
+  "card_x": 668,
+  "spv": 13.0,
+  "sp_pad": 9
+ }
+}

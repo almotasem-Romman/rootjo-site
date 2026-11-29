@@ -41,7 +41,7 @@
   {
    "icon": "shield",
    "label": "Warranty",
-   "value": "Warranty Included"
+   "value": "2 Month Warranty"
   }
  ],
  "extras": [
@@ -66,10 +66,10 @@
    "s": "الدفع بعد الاستلام والمعاينة"
   }
  ],
- "price": "619",
- "old": "649",
+ "price": "620",
+ "old": "650",
  "rib_t": "مستعمل بحالة الجديد",
- "rib_s": "مكفول · <span style=\"font-family:Poppins;font-weight:600\">Used Like New</span>",
+ "rib_s": "كفالة شهرين",
  "contact": "للاستفسار والتواصل",
  "handle": "@rootcomputers",
  "wa": "0799167971",

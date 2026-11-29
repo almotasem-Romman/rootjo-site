@@ -1,0 +1,82 @@
+{
+ "brand": "<span style=\"font:600 28px/1 Poppins;letter-spacing:-.01em\">Lenovo</span>",
+ "model": "ThinkPad<br><em>E15 Gen 2</em>",
+ "sub": "Intel® Core™ i5-1135G7 · 16GB · 256GB SSD",
+ "specs": [
+  {
+   "icon": "cpu",
+   "label": "CPU",
+   "value": "Intel® Core™ i5-1135G7 (11th Gen)"
+  },
+  {
+   "icon": "ram",
+   "label": "RAM",
+   "value": "16GB DDR4-3200"
+  },
+  {
+   "icon": "ssd",
+   "label": "Storage",
+   "value": "SSD 256GB NVMe"
+  },
+  {
+   "icon": "screen",
+   "label": "Screen",
+   "value": "15.6\" FHD IPS"
+  },
+  {
+   "icon": "kb",
+   "label": "Keyboard",
+   "value": "Backlit Keyboard"
+  },
+  {
+   "icon": "box",
+   "label": "Charger & Battery",
+   "value": "Original Charger · Excellent Battery"
+  },
+  {
+   "icon": "shield",
+   "label": "Warranty",
+   "value": "2 Month Warranty"
+  }
+ ],
+ "extras": [
+  {
+   "icon": "win",
+   "t": "Windows 11 Pro",
+   "s": "نسخة أصلية"
+  },
+  {
+   "icon": "office",
+   "t": "MS Office Pro Plus",
+   "s": "نسخة أصلية"
+  },
+  {
+   "icon": "gift",
+   "t": "هدية مجانية",
+   "s": "شنطة + ماوس لاسلكي"
+  },
+  {
+   "icon": "truck",
+   "t": "توصيل لكل المملكة",
+   "s": "الدفع بعد الاستلام والمعاينة"
+  }
+ ],
+ "price": "310",
+ "old": "340",
+ "rib_t": "مستعمل بحالة الجديد",
+ "rib_s": "كفالة شهرين",
+ "contact": "للاستفسار والتواصل",
+ "handle": "@rootcomputers",
+ "wa": "0799167971",
+ "tel": "0791851390",
+ "wm": "",
+ "brand_bg": "#E2231A",
+ "layout": {
+  "lap_w": 640,
+  "lap_x": 14,
+  "lap_y": 368,
+  "card_x": 668,
+  "spv": 14.0,
+  "sp_pad": 10
+ }
+}
