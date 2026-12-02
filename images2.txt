@@ -59,3 +59,4 @@ thinkpad-e15-gen2-intel https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/Thin
 thinkpad-e16-gen2-intel https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E16_Gen_2_Intel/ThinkPad_E16_Gen_2_Intel_CT1_01.png rawalpha
 thinkpad-e16-gen1-intel https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E16_Gen_1_Intel/ThinkPad_E16_Gen_1_Intel_CT1_01.png rawalpha
 ideapad-slim-3-15iru8-grey https://psref.lenovo.com/syspool/Sys/Image/IdeaPad/IdeaPad_Slim_3_15IRU8/IdeaPad_Slim_3_15IRU8_CT1_06.png rawalpha
+dell-latitude-5440 https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/latitude-14-5440-laptop/media-gallery/gray/notebook-latitude-14-5440-t-emza-gray-gallery-1.psd?fmt=png-alpha&wid=2000 rawalpha
