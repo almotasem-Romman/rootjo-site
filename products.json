@@ -136,8 +136,8 @@
     "condition_note_en": "1-year warranty",
     "name": "Lenovo IdeaPad Slim 3i · Core i3-1315U",
     "brand": "Lenovo",
-    "price": 349,
-    "old_price": 379,
+    "price": 379,
+    "old_price": 409,
     "badge_ar": "",
     "badge_en": "",
     "image": "img/products/lenovo-ideapad-slim-3-15iru8.webp",
@@ -193,10 +193,6 @@
         "Arctic Grey"
       ],
       [
-        "inbox",
-        "Free Promate Bolt-20PD 20000mAh power bank"
-      ],
-      [
         "warranty",
         "1 year"
       ]
@@ -207,8 +203,8 @@
       "gift",
       "delivery"
     ],
-    "about_ar": "لابتوب Lenovo IdeaPad Slim 3i نحيف وخفيف بمعالج Intel Core i3-1315U من الجيل 13 (6 أنوية)، رام 8GB LPDDR5 وتخزين SSD سعة 256GB PCIe 4.0 وشاشة 15.6 إنش FHD. فيه Wi-Fi 6 ومنفذ USB-C بيدعم الشحن والشاشة. ومعه هدية باور بانك Promate سعة 20000mAh. جديد بالكرتونة وبكفالة سنة.",
-    "about_en": "A thin and light Lenovo IdeaPad Slim 3i with a 13th Gen Intel Core i3-1315U (6 cores), 8GB LPDDR5, a 256GB PCIe 4.0 SSD and a 15.6-inch FHD display, with Wi-Fi 6 and USB-C charging and display output. Comes with a free Promate 20000mAh power bank. New in box, 1-year warranty.",
+    "about_ar": "لابتوب Lenovo IdeaPad Slim 3i نحيف وخفيف بمعالج Intel Core i3-1315U من الجيل 13 (6 أنوية)، رام 8GB LPDDR5 وتخزين SSD سعة 256GB PCIe 4.0 وشاشة 15.6 إنش FHD. فيه Wi-Fi 6 ومنفذ USB-C بيدعم الشحن والشاشة. جديد بالكرتونة وبكفالة سنة.",
+    "about_en": "A thin and light Lenovo IdeaPad Slim 3i with a 13th Gen Intel Core i3-1315U (6 cores), 8GB LPDDR5, a 256GB PCIe 4.0 SSD and a 15.6-inch FHD display, with Wi-Fi 6 and USB-C charging and display output. New in box, 1-year warranty.",
     "added": "2026-12-03"
   },
   {
