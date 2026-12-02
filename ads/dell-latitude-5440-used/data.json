@@ -1,0 +1,82 @@
+{
+ "brand": "<span style=\"font:800 30px/1 Poppins;letter-spacing:.04em\">D<span style=\"display:inline-block;transform:rotate(-25deg)\">E</span>LL</span>",
+ "model": "Latitude<br><em>5440</em>",
+ "sub": "Intel® Core™ i5-1335U · 16GB · 500GB SSD",
+ "specs": [
+  {
+   "icon": "cpu",
+   "label": "CPU",
+   "value": "Intel® Core™ i5-1335U (13th Gen)"
+  },
+  {
+   "icon": "ram",
+   "label": "RAM",
+   "value": "16GB DDR4-3200"
+  },
+  {
+   "icon": "ssd",
+   "label": "Storage",
+   "value": "SSD 500GB M.2 NVMe"
+  },
+  {
+   "icon": "screen",
+   "label": "Screen",
+   "value": "14\" FHD IPS"
+  },
+  {
+   "icon": "gpu",
+   "label": "GPU",
+   "value": "Intel® Iris® Xe Graphics"
+  },
+  {
+   "icon": "box",
+   "label": "Charger & Battery",
+   "value": "Original Charger · Excellent Battery"
+  },
+  {
+   "icon": "shield",
+   "label": "Warranty",
+   "value": "2 Month Warranty"
+  }
+ ],
+ "extras": [
+  {
+   "icon": "win",
+   "t": "Windows 11 Pro",
+   "s": "نسخة أصلية"
+  },
+  {
+   "icon": "office",
+   "t": "MS Office Pro Plus",
+   "s": "نسخة أصلية"
+  },
+  {
+   "icon": "gift",
+   "t": "هدية مجانية",
+   "s": "شنطة + ماوس لاسلكي"
+  },
+  {
+   "icon": "truck",
+   "t": "توصيل لكل المملكة",
+   "s": "الدفع بعد الاستلام والمعاينة"
+  }
+ ],
+ "price": "415",
+ "old": "445",
+ "rib_t": "مستعمل بحالة الجديد",
+ "rib_s": "كفالة شهرين",
+ "contact": "للاستفسار والتواصل",
+ "handle": "@rootcomputers",
+ "wa": "0799167971",
+ "tel": "0791851390",
+ "wm": "",
+ "brand_bg": "#0076CE",
+ "layout": {
+  "lap_w": 668,
+  "lap_x": 10,
+  "lap_y": 392,
+  "card_x": 668,
+  "spv": 14.0,
+  "sp_pad": 10
+ }
+}
