@@ -569,7 +569,7 @@ footer .lat{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 
   <section id="shop">
     <div class="wrap">
-      <div class="shd"><div><span class="k">Shop</span><h2 data-i18n="s_h">كل الأجهزة المتوفرة</h2><p data-i18n="s_p">ابحث بالاسم أو المواصفات، وفلتر حسب القسم والحالة والميزانية.</p></div></div>
+      <div class="shd"><div><span class="k">Shop</span><h2 data-i18n="s_h">كل الأجهزة المتوفرة</h2><p data-i18n="s_p">ابحث بالاسم أو المواصفات، وفلتر حسب القسم والحالة والتوفر والميزانية.</p></div></div>
       <div class="tb" id="tb">
         <div class="tb-row">
           <label class="sbox" for="q2"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
@@ -579,6 +579,7 @@ footer .lat{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
         <div class="tb-row f">
           <div class="seg" id="cats" role="group" aria-label="القسم"></div>
           <div class="seg" id="conds" role="group" aria-label="الحالة"></div>
+          <div class="seg" id="stock" role="group" aria-label="التوفر"></div>
           <div class="seg" id="prices" role="group" aria-label="الميزانية"></div>
         </div>
         <div class="tb-meta"><span id="count"></span><button type="button" id="reset" hidden data-i18n="reset">مسح الفلاتر</button></div>
@@ -759,6 +760,11 @@ footer .lat{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
     { id: "new", ar: "جديد", en: "New", m: ["new", "open-box", "digital"] },
     { id: "used", ar: "مستعمل", en: "Used", m: ["used", "like-new"] }
   ];
+  var STOCKS = [
+    { id: "all", ar: "الكل", en: "All" },
+    { id: "in", ar: "متوفر", en: "In stock" },
+    { id: "out", ar: "غير متوفر", en: "Out of stock" }
+  ];
   var PRICES = [
     { id: "all", ar: "أي سعر", en: "Any price" },
     { id: "a", lat: "< 400", lo: 0, hi: 399 },
@@ -826,14 +832,15 @@ footer .lat{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
   }
 
   /* ---------- state ---------- */
-  var S = { q: "", cat: "all", cond: "all", price: "all", sort: "new" };
+  var S = { q: "", cat: "all", cond: "all", stock: "all", price: "all", sort: "new" };
   var grid = document.getElementById("grid"), q1 = document.getElementById("q1"), q2 = document.getElementById("q2");
   var today = new Date();
   function isNew(p) { if (!p.added || p.status === "sold") return false; var d = (today - new Date(p.added + "T00:00:00")) / 864e5; return d >= 0 && d <= 10; }
   function priceOk(p) { if (S.price === "all") return true; var r = PRICES.filter(function (x) { return x.id === S.price; })[0]; return p.price >= r.lo && p.price <= r.hi; }
   function condOk(p) { if (S.cond === "all") return true; var c = CONDS.filter(function (x) { return x.id === S.cond; })[0]; return c.m.indexOf(p.condition) > -1; }
+  function stockOk(p) { return S.stock === "all" || (S.stock === "in") === (p.status !== "sold"); }
   function list(ignoreCat) {
-    var out = P.filter(function (p) { return (ignoreCat || S.cat === "all" || p.category === S.cat) && condOk(p) && priceOk(p) && match(p, S.q); });
+    var out = P.filter(function (p) { return (ignoreCat || S.cat === "all" || p.category === S.cat) && condOk(p) && stockOk(p) && priceOk(p) && match(p, S.q); });
     out.sort(function (a, b) {
       var s = (a.status === "sold") - (b.status === "sold"); if (s) return s;
       if (S.sort === "lo") return a.price - b.price;
@@ -872,14 +879,15 @@ footer .lat{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
     CATS.forEach(function (c) { if (c.id !== "all") counts[c.id] = base.filter(function (p) { return p.category === c.id; }).length; });
     segBtns(document.getElementById("cats"), CATS, "cat", counts);
     segBtns(document.getElementById("conds"), CONDS, "cond");
+    segBtns(document.getElementById("stock"), STOCKS, "stock");
     segBtns(document.getElementById("prices"), PRICES, "price");
     var L = list(false);
     var avail = L.filter(function (p) { return p.status !== "sold"; }).length;
     var Lav = L.filter(function (p) { return p.status !== "sold"; }), Lso = L.filter(function (p) { return p.status === "sold"; });
-    grid.innerHTML = L.length ? Lav.map(card).join("") + (Lso.length ? '<div class="soldh">' + T("انباعت مؤخراً", "Sold recently") + "</div>" + Lso.map(function (p, i) { return card(p, Lav.length + i); }).join("") : "") :
+    grid.innerHTML = L.length ? Lav.map(card).join("") + (Lso.length && Lav.length ? '<div class="soldh">' + T("انباعت مؤخراً", "Sold recently") + "</div>" + Lso.map(function (p, i) { return card(p, Lav.length + i); }).join("") : Lso.map(function (p, i) { return card(p, Lav.length + i); }).join("")) :
       '<div class="empty"><b>0 results</b><span>' + T("ما في جهاز بهالمواصفات حالياً.", "Nothing matches right now.") + '</span><a href="#request">' + T("اطلبه ومنوفره لك ←", "Request it and we'll source it →") + "</a></div>";
     document.getElementById("count").innerHTML = T('<b>' + avail + "</b> متوفر من أصل " + L.length, "<b>" + avail + "</b> available of " + L.length);
-    var dirty = S.q || S.cat !== "all" || S.cond !== "all" || S.price !== "all";
+    var dirty = S.q || S.cat !== "all" || S.cond !== "all" || S.stock !== "all" || S.price !== "all";
     document.getElementById("reset").hidden = !dirty;
     document.getElementById("clr").hidden = !S.q;
   }
@@ -894,7 +902,7 @@ footer .lat{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
   q2.addEventListener("input", function () { setQ(q2.value, q2); });
   q1.addEventListener("input", function () { setQ(q1.value, q1); });
   document.getElementById("clr").addEventListener("click", function () { setQ(""); q2.focus(); });
-  document.getElementById("reset").addEventListener("click", function () { S.cat = S.cond = S.price = "all"; setQ(""); });
+  document.getElementById("reset").addEventListener("click", function () { S.cat = S.cond = S.stock = S.price = "all"; setQ(""); });
   function toShop(focus) { document.getElementById("shop").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); if (focus) setTimeout(function () { q2.focus({ preventScroll: true }); }, reduce ? 0 : 450); }
   document.getElementById("qForm").addEventListener("submit", function (e) { e.preventDefault(); setQ(q1.value, q1); toShop(false); });
 
@@ -983,7 +991,7 @@ footer .lat{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
     n_shop: "Shop", n_how: "How to buy", n_req: "Request", n_why: "Why Root", n_faq: "FAQ", n_ct: "Contact", menu: "Menu", wa: "WhatsApp", search: "Search",
     h1: "Your next", lead: "An online store specializing in every kind of computer, new and used, plus software licenses, repair and more...",
     f1: "Delivery across Jordan", f2: "Pay after you check it", f3: "Warranty listed on every device",
-    s_h: "Everything in stock", s_p: "Search by name or spec, and filter by section, condition and budget.", reset: "Clear filters",
+    s_h: "Everything in stock", s_p: "Search by name or spec, and filter by section, condition, availability and budget.", reset: "Clear filters",
     h_h: "Four steps, and you pay last", st1h: "Pick a device", st1p: "From the shop, or request one we don't list and we'll source it.", st2h: "Order on WhatsApp", st2p: "The message is ready with the device and its price. Just tap send.",
     st3h: "Delivered to your door", st3p: "3 JD inside Amman, 5 JD to every other governorate.", st4h: "Check it, then pay", st4p: "You only pay once you've seen the device and you're happy with it.",
     r_h: "Can't find it? We'll source it", r_p: "Pick what you need and you'll get a tidy WhatsApp message. We reply with options and prices.", r_t: "Type", r_t1: "Laptop", r_t2: "Desktop", r_t3: "Monitor", r_c: "Condition", r_c1: "New", r_c2: "Used", r_c3: "Either",
@@ -1105,7 +1113,7 @@ footer .lat{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
       e.preventDefault();
       if (qv.open) qv.close();
       if (!sheet.hidden) closeSheet();
-      S.cat = S.cond = S.price = "all"; S.sort = "new"; fillSort(); setQ("");
+      S.cat = S.cond = S.stock = S.price = "all"; S.sort = "new"; fillSort(); setQ("");
       try { history.replaceState(null, "", location.pathname + location.search); } catch (x) {}
       window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     });
