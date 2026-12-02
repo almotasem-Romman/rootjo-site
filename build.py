@@ -82,8 +82,13 @@ def bi(ar, en, tag="span"):
     return f'<{tag} class="t-ar">{ar}</{tag}><{tag} class="t-en">{en}</{tag}>'
 
 
+HEARD_AR = "\n\nكيف عرفت عنّا؟ (Google / Instagram / ذكاء اصطناعي مثل ChatGPT أو Gemini / صديق): "
+HEARD_EN = "\n\nHow did you hear about us? (Google / Instagram / AI like ChatGPT or Gemini / a friend): "
+
 def wa_link(text):
-    return f"https://wa.me/{WA}?text={quote(text)}"
+    # every WhatsApp message ends with "how did you hear about us?" so the owner can see where customers come from
+    heard = HEARD_AR if any("\u0600" <= ch <= "\u06ff" for ch in text) else HEARD_EN
+    return f"https://wa.me/{WA}?text={quote(text.rstrip() + heard)}"
 
 
 def is_new(p):

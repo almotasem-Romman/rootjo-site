@@ -707,7 +707,9 @@ __CUR_CSS__
   var en = function () { return lang === "en"; };
   var T = function (a, e) { return en() ? e : a; };
   function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function wa(msg) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); }
+  var HEARD_AR = "\n\nكيف عرفت عنّا؟ (Google / Instagram / ذكاء اصطناعي مثل ChatGPT أو Gemini / صديق): ";
+  var HEARD_EN = "\n\nHow did you hear about us? (Google / Instagram / AI like ChatGPT or Gemini / a friend): ";
+  function wa(msg) { var heard = /[\u0600-\u06ff]/.test(msg) ? HEARD_AR : HEARD_EN; return "https://wa.me/" + WA + "?text=" + encodeURIComponent(String(msg).replace(/\s+$/, "") + heard); }
 
   var CATS = [
     { id: "all", ar: "الكل", en: "All", big: "All" },
