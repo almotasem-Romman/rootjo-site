@@ -386,8 +386,8 @@ def product_page(p, others):
     crumb = (f'<nav class="crumbs" aria-label="breadcrumb"><a href="../index.html">{bi("الرئيسية", "Home")}</a>'
              + (f'<a href="../{CSLUG[p["category"]]}.html">{bi(E(sec[1]), E(sec[2]))}</a>' if sec else "") + "</nav>")
     img_abs = f"{BASE}/img/og/{p['slug']}.jpg"
-    _ct = {"new": "جديد", "open-box": "جديد", "used": "مستعمل", "like-new": "مستعمل"}.get(p.get("condition"), "")
-    title = f"{name}{' ' + _ct if _ct else ''} - {p['price']} JD | Root"
+    _ct = {"new": "جديد", "open-box": "جديد", "used": "مستعمل", "like-new": "مستعمل بحالة الجديد", "digital": "ترخيص أصلي"}.get(p.get("condition"), "")
+    title = f"{name} – {_ct + ' ' if _ct else ''}بسعر {p['price']} دينار | Root"
     desc = ((p.get("about_ar") or "") + " " + (p.get("about_en") or "")).strip() or name
     ld = {"@context": "https://schema.org", "@type": "Product", "name": name, "image": [img_abs],
           "description": p.get("about_en") or name, "brand": {"@type": "Brand", "name": p.get("brand") or name.split()[0]},
@@ -623,4 +623,24 @@ _ll = [f"# Root Computers (روت)\n",
 open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write("\n".join(_ll) + "\n")
 open(os.path.join(OUT, "CNAME"), "w").write("rootjo.com\n")
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
+
+# Live build: internal links point at the clean URLs (/p/slug, /laptops) that the canonical tags and the
+# sitemap use, so Google sees one URL per page. Set PREVIEW=1 for the claude.ai preview, which needs .html links.
+if not os.environ.get("PREVIEW"):
+    import re as _re, glob as _glob
+    _PAGES = r"(?:p/[a-z0-9-]+|laptops|desktops|monitors|licenses|repair|warranty|feedback|index)"
+    def _clean(m):
+        path, frag = m.group(2), m.group(3) or ""
+        path = "" if path == "index" else path
+        return m.group(1) + "/" + path + frag + '"'
+    for _f in _glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
+        if _f.endswith("index.preview.html"):
+            continue
+        _h = open(_f, encoding="utf-8").read()
+        _h2 = _re.sub(r'(href=")(?:\.\./|/)?(' + _PAGES + r')\.html(#[^"]*)?"', _clean, _h)
+        _h2 = _h2.replace("""href="p/' + esc(p.slug) + '.html\"""", """href="/p/' + esc(p.slug) + '\"""")
+        _h2 = _re.sub(r'href=\\"(' + _PAGES + r')\.html\\"', lambda m: 'href=\\"/' + ("" if m.group(1) == "index" else m.group(1)) + '\\"', _h2)
+        if _h2 != _h:
+            open(_f, "w", encoding="utf-8").write(_h2)
+
 print(f"built {len(visible)} products -> {OUT}")
