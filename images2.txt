@@ -58,3 +58,4 @@ hp-probook-460-g11 https://images.icecat.biz/img/gallery/03b51fac2806ffcda5bc2b4
 thinkpad-e15-gen2-intel https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E15_Gen_2_Intel/ThinkPad_E15_Gen_2_Intel_CT1_01.png rawalpha
 thinkpad-e16-gen2-intel https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E16_Gen_2_Intel/ThinkPad_E16_Gen_2_Intel_CT1_01.png rawalpha
 thinkpad-e16-gen1-intel https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E16_Gen_1_Intel/ThinkPad_E16_Gen_1_Intel_CT1_01.png rawalpha
+ideapad-slim-3-15iru8-grey https://psref.lenovo.com/syspool/Sys/Image/IdeaPad/IdeaPad_Slim_3_15IRU8/IdeaPad_Slim_3_15IRU8_CT1_06.png rawalpha
