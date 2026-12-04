@@ -193,7 +193,7 @@ STORE_LD = json.dumps({"@context": "https://schema.org", "@type": ["Store", "Com
     "address": {"@type": "PostalAddress", "addressCountry": "JO"},
     "areaServed": {"@type": "Country", "name": "Jordan"}, "currenciesAccepted": "JOD", "paymentAccepted": "Cash on delivery",
     "knowsAbout": ["used laptops", "new laptops", "gaming laptops", "business laptops", "Windows licenses", "Microsoft Office licenses", "laptop repair"],
-    "sameAs": ["https://www.instagram.com/rootcomputers/"]}, ensure_ascii=False)
+    "sameAs": ["https://www.instagram.com/rootcomputers/", "https://maps.google.com/?cid=13142959769482303562"]}, ensure_ascii=False)
 LIST_LD = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
     {"@type": "ListItem", "position": k + 1, "url": f"{BASE}/p/{p['slug']}", "name": p["name"]} for k, p in enumerate([q for q in visible if q.get("status") != "sold"])]}, ensure_ascii=False)
 head = f'''<!doctype html>
@@ -313,7 +313,7 @@ def shell(*, pre, title, desc, canonical, og_image, og_type, ld, css, main, wher
 <main class="wrap">
 {main}
 </main>
-<footer class="foot"><div class="wrap"><span class="lat">Root · Your Tech Partner · <a href="{pre}index.html">rootjo.com</a> · <a href="{pre}warranty.html">{bi("سياسة الكفالة", "Warranty policy")}</a> · <a href="{pre}feedback.html">{bi("آراء الزبائن", "Feedback")}</a></span><span><a href="https://www.instagram.com/rootcomputers/" target="_blank" rel="noopener">@rootcomputers</a> · info@rootjo.com · +962 7 9916 7971</span></div></footer>
+<footer class="foot"><div class="wrap"><span class="lat">Root · Your Tech Partner · <a href="{pre}index.html">rootjo.com</a> · <a href="{pre}warranty.html">{bi("سياسة الكفالة", "Warranty policy")}</a> · <a href="{pre}feedback.html">{bi("آراء الزبائن", "Feedback")}</a> · <a href="https://g.page/r/CftHztVLJC8HEBM/review" target="_blank" rel="noopener">{bi("قيّمنا على Google", "Review us on Google")}</a></span><span><a href="https://www.instagram.com/rootcomputers/" target="_blank" rel="noopener">@rootcomputers</a> · info@rootjo.com · +962 7 9916 7971</span></div></footer>
 {WA_SYMBOL}
 <script>
 (function(){{
@@ -583,7 +583,7 @@ shots = "".join(f'<a class="shot" href="img/feedback/{f}" target="_blank" rel="n
 fmain = f'''  <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">{bi("الرئيسية", "Home")}</a></nav>
   <div class="fbhead"><span class="k">Feedback</span><h1>{bi("آراء زبائن Root", "Root customer feedback")}</h1><p>{bi("رسائل حقيقية وصلتنا من زبائننا على انستغرام بعد ما استلموا أجهزتهم.", "Real messages our customers sent us on Instagram after receiving their devices.")}</p></div>
   <div class="shots">{shots}</div>
-  <div class="fbcta"><a class="btn pri" href="index.html#shop">{bi("تصفّح المتجر", "Browse the shop")}</a><a class="btn sec" href="https://www.instagram.com/rootcomputers/" target="_blank" rel="noopener">{bi("المزيد على انستغرام", "More on Instagram")}</a></div>'''
+  <div class="fbcta"><a class="btn pri" href="https://g.page/r/CftHztVLJC8HEBM/review" target="_blank" rel="noopener">{bi("اشتريت منّا؟ قيّمنا على Google", "Bought from us? Review us on Google")}</a><a class="btn sec" href="index.html#shop">{bi("تصفّح المتجر", "Browse the shop")}</a><a class="btn sec" href="https://www.instagram.com/rootcomputers/" target="_blank" rel="noopener">{bi("المزيد على انستغرام", "More on Instagram")}</a></div>'''
 open(os.path.join(OUT, "feedback.html"), "w", encoding="utf-8").write(shell(pre="", title="آراء الزبائن | Feedback - Root Computers",
     desc="آراء حقيقية من زبائن Root بعد استلام أجهزتهم. Real feedback from Root customers.", canonical=f"{BASE}/feedback",
     og_image=f"{BASE}/img/og-image.jpg", og_type="website", ld={"@context": "https://schema.org", "@type": "WebPage", "name": "Feedback - Root", "url": f"{BASE}/feedback"},
