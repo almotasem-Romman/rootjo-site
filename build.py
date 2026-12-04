@@ -193,7 +193,9 @@ STORE_LD = json.dumps({"@context": "https://schema.org", "@type": ["Store", "Com
     "address": {"@type": "PostalAddress", "addressCountry": "JO"},
     "areaServed": {"@type": "Country", "name": "Jordan"}, "currenciesAccepted": "JOD", "paymentAccepted": "Cash on delivery",
     "knowsAbout": ["used laptops", "new laptops", "gaming laptops", "business laptops", "Windows licenses", "Microsoft Office licenses", "laptop repair"],
-    "sameAs": ["https://www.instagram.com/rootcomputers/", "https://maps.google.com/?cid=13142959769482303562"]}, ensure_ascii=False)
+    "sameAs": ["https://www.instagram.com/rootcomputers/", "https://maps.google.com/?cid=13142959769482303562"],
+    "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "JO",
+                                "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted", "url": BASE + "/warranty"}}, ensure_ascii=False)
 LIST_LD = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
     {"@type": "ListItem", "position": k + 1, "url": f"{BASE}/p/{p['slug']}", "name": p["name"]} for k, p in enumerate([q for q in visible if q.get("status") != "sold"])]}, ensure_ascii=False)
 head = f'''<!doctype html>
@@ -407,7 +409,10 @@ def product_page(p, others):
                           "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "JO", "addressRegion": "Amman"}},
                          {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "5", "currency": "JOD"},
                           "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}},
-                          "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "JO"}}]}}
+                          "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "JO"}}],
+                     "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "JO",
+                                                 "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+                                                 "url": f"{BASE}/warranty"}}}
     if p.get("category") == "license":
         ld["offers"].pop("shippingDetails")
     ld["sku"] = p["slug"]; ld["url"] = f"{BASE}/p/{p['slug']}"
