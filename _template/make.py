@@ -18,6 +18,11 @@ FS = _fonts()
 L = D.get('layout', {})
 
 ICON = {
+ 'key': '<circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l2.5 2.5M14 9l2 2"/>',
+ 'inf': '<path d="M12 12c-2-2.7-3.7-4-5.5-4a4 4 0 0 0 0 8c1.8 0 3.5-1.3 5.5-4zm0 0c2 2.7 3.7 4 5.5 4a4 4 0 0 0 0-8c-1.8 0-3.5 1.3-5.5 4z"/>',
+ 'headset': '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="7" rx="1.5"/><rect x="17.5" y="13" width="4" height="7" rx="1.5"/>',
+ 'chart': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6M7 13h9M7 17h4"/>',
+ 'pc': '<rect x="2" y="4" width="20" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
  'bolt': '<rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10.5v3"/><path d="M11.5 8.5l-2.5 4h4l-2.5 4"/>',
  'ai': '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
  'cam': '<rect x="2" y="6" width="15" height="12" rx="2.5"/><path d="M17 10.5l5-3v9l-5-3"/><circle cx="9.5" cy="12" r="2.5"/>',
@@ -175,7 +180,7 @@ body{{font-family:Poppins,Cairo,sans-serif;color:var(--ink);position:relative;ba
 <div class="abs card">{specs}</div>
 <div class="abs price"><span class="old">{d["old"]} JD</span><div class="new"><b>{d["price"]}</b><small>JD</small></div></div>
 <div class="abs extras">{extras}</div>
-<div class="abs foot"><div class="rib">{ic("box")}<div><b>{d["rib_t"]}</b><small>{d["rib_s"]}</small></div></div>
+<div class="abs foot"><div class="rib">{ic(d.get("rib_icon","box"))}<div><b>{d["rib_t"]}</b><small>{d["rib_s"]}</small></div></div>
 <div class="contact"><div class="ci">{ic("wa")}<div><small>واتساب فقط</small><b>{d["wa"]}</b></div></div>
 <div class="ci">{ic("phone")}<div><small>للاتصال</small><b>{d["tel"]}</b></div></div>
 <div class="ci">{ic("globe")}<div><small>الموقع الإلكتروني</small><b class="sm">{d.get("web","www.rootjo.com")}</b></div></div>
