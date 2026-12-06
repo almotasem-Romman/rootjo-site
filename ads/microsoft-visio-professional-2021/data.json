@@ -1,0 +1,76 @@
+{
+ "brand": "<span style=\"display:inline-flex;align-items:center;gap:9px\"><svg viewBox=\"0 0 23 23\" style=\"height:22px;width:22px;display:block\"><path fill=\"#F25022\" d=\"M0 0h11v11H0z\"/><path fill=\"#7FBA00\" d=\"M12 0h11v11H12z\"/><path fill=\"#00A4EF\" d=\"M0 12h11v11H0z\"/><path fill=\"#FFB900\" d=\"M12 12h11v11H12z\"/></svg><span style=\"color:#5E5E5E;font:600 24px Poppins;letter-spacing:-.01em\">Microsoft</span></span>",
+ "brand_bg": "#FFFFFF",
+ "model": "Visio<br><em>Professional 2021</em>",
+ "sub": "Original License · Lifetime Activation",
+ "specs": [
+  {
+   "icon": "visio",
+   "label": "Product",
+   "value": "Visio Professional 2021"
+  },
+  {
+   "icon": "win",
+   "label": "Platform",
+   "value": "Windows Only"
+  },
+  {
+   "icon": "pc",
+   "label": "Devices",
+   "value": "1 PC"
+  },
+  {
+   "icon": "key",
+   "label": "License",
+   "value": "Original 100%"
+  },
+  {
+   "icon": "inf",
+   "label": "Activation",
+   "value": "One-time · Lifetime"
+  }
+ ],
+ "extras": [
+  {
+   "icon": "visio",
+   "t": "Visio 2021",
+   "s": "رسم المخططات والرسوم البيانية"
+  },
+  {
+   "icon": "key",
+   "t": "Original 100%",
+   "s": "ترخيص أصلي من <span style=\"font-family:Poppins\">Microsoft</span>"
+  },
+  {
+   "icon": "inf",
+   "t": "مدى الحياة",
+   "s": "تفعيل مرة واحدة"
+  },
+  {
+   "icon": "headset",
+   "t": "تواصل مباشر",
+   "s": "واتساب ومكالمات"
+  }
+ ],
+ "price": "19",
+ "old": "49",
+ "rib_t": "ترخيص أصلي",
+ "rib_s": "تفعيل مدى الحياة",
+ "rib_icon": "key",
+ "contact": "للاستفسار والتواصل",
+ "handle": "@rootcomputers",
+ "wa": "0799167971",
+ "tel": "0791851390",
+ "wm": "",
+ "layout": {
+  "lap_w": 420,
+  "lap_x": 140,
+  "lap_y": 270,
+  "card_x": 640,
+  "card_y": 320,
+  "spv": 14,
+  "sp_pad": 13,
+  "model_fs": 52,
+  "price_y": 830
+ }
+}
