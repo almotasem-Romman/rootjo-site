@@ -3632,6 +3632,52 @@
     "added": "2026-10-13"
   },
   {
+    "slug": "microsoft-project-professional-2021",
+    "status": "available",
+    "category": "license",
+    "condition": "digital",
+    "condition_note_ar": "",
+    "condition_note_en": "",
+    "name": "Microsoft Project Professional 2021",
+    "price": 19,
+    "old_price": 49,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/microsoft-project-professional-2021.webp",
+    "card_specs": [
+      "Lifetime",
+      "1 PC",
+      "Windows",
+      "Genuine"
+    ],
+    "specs": [
+      [
+        "other",
+        "Microsoft Project Professional 2021"
+      ],
+      [
+        "license",
+        "Original Microsoft license (100% genuine)"
+      ],
+      [
+        "duration",
+        "Lifetime license"
+      ],
+      [
+        "devices",
+        "Activates once on one device"
+      ],
+      [
+        "platforms",
+        "Windows only"
+      ]
+    ],
+    "perks": [],
+    "about_ar": "ترخيص Microsoft Project Professional 2021 أصلي 100%، تفعيل مرة واحدة مدى الحياة على جهاز واحد (ويندوز فقط)، لإدارة المشاريع والجداول الزمنية.",
+    "about_en": "A 100% genuine Microsoft Project Professional 2021 license: activate once for life on one PC (Windows only), for planning projects and schedules.",
+    "added": "2026-12-06"
+  },
+  {
     "slug": "microsoft-365-personal",
     "status": "available",
     "category": "license",
