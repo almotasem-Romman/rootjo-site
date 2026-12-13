@@ -796,7 +796,7 @@
   },
   {
     "slug": "dell-latitude-7430",
-    "status": "sold",
+    "status": "available",
     "category": "laptop",
     "condition": "used",
     "condition_note_ar": "كفالة شهرين",
@@ -856,7 +856,7 @@
     ],
     "about_ar": "لابتوب Dell Latitude 7430 مستعمل بحالة ممتازة، بمعالج Core i7-1265U vPro الجيل 12 ورام 32GB بسرعة 3200MT/s وتخزين SSD سعة 500GB وشاشة 14 إنش FHD ورسوميات Intel Iris Xe. فيه قارئ بصمة وكيبورد مضيء. مستعمل بكفالة شهرين.",
     "about_en": "A Dell Latitude 7430 in excellent used condition, with a 12th Gen Intel Core i7-1265U vPro, 32GB of RAM at 3200MT/s, a 500GB SSD, a 14-inch FHD display and Intel Iris Xe graphics. Includes a fingerprint reader and a backlit keyboard. Used, with a 2-month warranty.",
-    "added": "2026-11-17"
+    "added": "2026-12-13"
   },
   {
     "slug": "lenovo-ideapad-1-15ijl7",
