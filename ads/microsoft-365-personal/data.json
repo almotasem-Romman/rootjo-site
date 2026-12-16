@@ -1,0 +1,81 @@
+{
+ "brand": "<span style=\"display:inline-flex;align-items:center;gap:9px\"><svg viewBox=\"0 0 23 23\" style=\"height:22px;width:22px;display:block\"><path fill=\"#F25022\" d=\"M0 0h11v11H0z\"/><path fill=\"#7FBA00\" d=\"M12 0h11v11H12z\"/><path fill=\"#00A4EF\" d=\"M0 12h11v11H0z\"/><path fill=\"#FFB900\" d=\"M12 12h11v11H12z\"/></svg><span style=\"color:#5E5E5E;font:600 24px Poppins;letter-spacing:-.01em\">Microsoft</span></span>",
+ "brand_bg": "#FFFFFF",
+ "model": "Microsoft 365<br><em>Personal</em>",
+ "sub": "Official Subscription · 12 Months",
+ "specs": [
+  {
+   "icon": "office",
+   "label": "Plan",
+   "value": "Microsoft 365 Personal"
+  },
+  {
+   "icon": "user",
+   "label": "Users",
+   "value": "1 Person"
+  },
+  {
+   "icon": "cal",
+   "label": "Duration",
+   "value": "12 Months"
+  },
+  {
+   "icon": "pc",
+   "label": "Devices",
+   "value": "Up to 5 Devices"
+  },
+  {
+   "icon": "cloud",
+   "label": "Cloud",
+   "value": "1TB OneDrive"
+  },
+  {
+   "icon": "apps",
+   "label": "Apps",
+   "value": "Word · Excel · PowerPoint · Outlook"
+  }
+ ],
+ "extras": [
+  {
+   "icon": "office",
+   "t": "Microsoft 365",
+   "s": "اشتراك سنة كاملة"
+  },
+  {
+   "icon": "cloud",
+   "t": "1TB OneDrive",
+   "s": "تخزين سحابي"
+  },
+  {
+   "icon": "pc",
+   "t": "<span style=\"font-family:Poppins\">5</span> أجهزة",
+   "s": "<span style=\"font-family:Poppins\">Windows · Mac · iPhone · Android</span>"
+  },
+  {
+   "icon": "headset",
+   "t": "تواصل مباشر",
+   "s": "واتساب ومكالمات"
+  }
+ ],
+ "price": "25",
+ "old": "70",
+ "rib_t": "اشتراك سنة",
+ "rib_s": "ترخيص أصلي",
+ "rib_icon": "cal",
+ "contact": "للاستفسار والتواصل",
+ "handle": "@rootcomputers",
+ "wa": "0799167971",
+ "tel": "0791851390",
+ "wm": "",
+ "layout": {
+  "lap_w": 420,
+  "lap_x": 140,
+  "lap_y": 270,
+  "card_x": 640,
+  "card_y": 320,
+  "spv": 12,
+  "sp_pad": 11,
+  "model_fs": 52,
+  "price_y": 830
+ }
+}
