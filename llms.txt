@@ -26,7 +26,7 @@
 - [Software licenses](https://rootjo.com/licenses): Genuine Windows, Office and Microsoft 365, with the key sent right after payment.
 - [Repair & setup](https://rootjo.com/repair): Diagnosis, repair, upgrades and setup for your device, with the cost quoted before any work.
 
-## Devices in stock (updated 2026-12-13, prices in Jordanian dinars)
+## Devices in stock (updated 2026-12-17, prices in Jordanian dinars)
 
 - [Dell Latitude 7430](https://rootjo.com/p/dell-latitude-7430): 379 JD (was 409 JD), Used, 2-month warranty. Intel Core i7-1265U vPro (12th Gen), 32GB 3200MT/s, 500GB SSD, 14" FHD
 - [Microsoft Project Professional 2021](https://rootjo.com/p/microsoft-project-professional-2021): 19 JD (was 49 JD), Digital license. Microsoft Project Professional 2021, Original Microsoft license (100% genuine), Lifetime license, Activates once on one device
@@ -58,6 +58,7 @@
 - [ASUS Vivobook 15 X1504VA](https://rootjo.com/p/asus-vivobook-15-x1504va): 449 JD (was 479 JD), New in box, 1-year warranty. Intel Core i3-1315U (13th Gen), 6 cores / 8 threads, up to 4.5GHz, 10MB cache, 8GB DDR4, 512GB M.2 PCIe NVMe SSD, 15.6" FHD (1920×1080) anti-glare
 - [Ultra 5 Gaming Desktop · RTX 5070 Ti](https://rootjo.com/p/ultra5-gaming-desktop-rtx5070ti): 2489 JD (was 2519 JD), New in box, 1-year warranty. Intel Core Ultra 5 250K Plus, 18 cores, up to 5.3GHz, 30MB cache, NVIDIA GeForce RTX 5070 Ti 16GB GDDR7, 32GB DDR5 6000MHz (2×16GB) Kingston FURY Beast RGB, 1TB NV3 M.2 NVMe SSD (up to 6000MB/s)
 - [Dell Pro 27 P2726H](https://rootjo.com/p/dell-pro-p2726h): 189 JD (was 219 JD), New in box, 3-year warranty. 27" FHD (1920×1080) IPS, 120Hz, 5ms GtG, 99% sRGB, 1500:1, 300 nits, HDMI 1.4, DisplayPort 1.4
+- [HP EliteBook 840 G10](https://rootjo.com/p/hp-elitebook-840-g10): 519 JD (was 549 JD), Used, like new, Official warranty. Intel Core i7-1355U (13th Gen), 16GB DDR5-5200MHz, 512GB NVMe M.2 SSD, 14" FHD IPS, 400 nits, 100% sRGB
 - [Dell Latitude 7650](https://rootjo.com/p/dell-latitude-7650): 779 JD (was 809 JD), Used, like new, Boxed · Dell warranty to 11/2027. Intel Core Ultra 7 165U, Intel NPU AI accelerator, 32GB LPDDR5x 6400MHz, 512GB NVMe SSD
 - [Dell Latitude 5550](https://rootjo.com/p/dell-latitude-5550): 619 JD (was 649 JD), Used, like new, Dell warranty to 2028. Intel Core Ultra 7 155U, Intel NPU AI accelerator, 16GB DDR5, 512GB NVMe SSD
 - [MSI PRO MP341CQW E12](https://rootjo.com/p/msi-pro-mp341cqw-e12): 309 JD (was 339 JD), New in box, 2-year warranty. 34" UWQHD 3440×1440, curved 1500R, VA, 21:9 UltraWide, 120Hz, 1ms (MPRT), HDR Ready, 91% DCI-P3
