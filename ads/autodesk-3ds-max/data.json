@@ -1,0 +1,76 @@
+{
+ "brand": "<span style=\"color:#000;font:800 24px Poppins;letter-spacing:.08em\">AUTODESK</span>",
+ "brand_bg": "#FFFFFF",
+ "model": "3ds Max<br><em>1-Year Subscription</em>",
+ "sub": "Original · Guaranteed · 3D Modeling & Rendering",
+ "specs": [
+  {
+   "icon": "chart",
+   "label": "Product",
+   "value": "Autodesk 3ds Max"
+  },
+  {
+   "icon": "cal",
+   "label": "Duration",
+   "value": "1-Year Subscription"
+  },
+  {
+   "icon": "user",
+   "label": "Users",
+   "value": "1 Person"
+  },
+  {
+   "icon": "mail",
+   "label": "Activation",
+   "value": "Invite sent to your own email"
+  },
+  {
+   "icon": "shield",
+   "label": "License",
+   "value": "Original 100% · Guaranteed"
+  }
+ ],
+ "extras": [
+  {
+   "icon": "chart",
+   "t": "<span style=\"font-family:Poppins\">3ds Max</span>",
+   "s": "نمذجة وتصميم وريندر ثلاثي الأبعاد"
+  },
+  {
+   "icon": "key",
+   "t": "Original 100%",
+   "s": "اشتراك أصلي مكفول"
+  },
+  {
+   "icon": "mail",
+   "t": "على إيميلك",
+   "s": "بنبعتلك دعوة تفعيل"
+  },
+  {
+   "icon": "headset",
+   "t": "تواصل مباشر",
+   "s": "واتساب ومكالمات"
+  }
+ ],
+ "price": "18",
+ "old": "48",
+ "rib_t": "اشتراك أصلي",
+ "rib_s": "مكفول طول المدة",
+ "rib_icon": "shield",
+ "contact": "للاستفسار والتواصل",
+ "handle": "@rootcomputers",
+ "wa": "0799167971",
+ "tel": "0791851390",
+ "wm": "",
+ "layout": {
+  "lap_w": 430,
+  "lap_x": 130,
+  "lap_y": 330,
+  "card_x": 640,
+  "card_y": 320,
+  "spv": 14,
+  "sp_pad": 13,
+  "model_fs": 52,
+  "price_y": 830
+ }
+}
