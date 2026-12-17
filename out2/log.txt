@@ -26,6 +26,6 @@ OK thinkpad-e16-gen1-intel rawalpha -> (1600, 1358)
 OK ideapad-slim-3-15iru8-grey rawalpha -> (797, 756)
 OK dell-latitude-5440 rawalpha -> (1600, 910)
 OK matlab-logo rawalpha -> (1600, 1433)
-FAIL max-logo HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
+OK max-logo rawalpha -> (1033, 942)
 OK maya-icon-raw rawalpha -> (400, 400)
 OK office-2024-raw rawalpha -> (1144, 1144)
