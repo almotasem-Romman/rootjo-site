@@ -1,0 +1,76 @@
+{
+ "brand": "<span style=\"display:inline-flex;align-items:center;gap:8px\"><span style=\"color:#0076A8;font:700 25px Poppins;letter-spacing:-.01em\">Math</span><span style=\"color:#E16737;font:700 25px Poppins;letter-spacing:-.01em;margin-left:-8px\">Works</span></span>",
+ "brand_bg": "#FFFFFF",
+ "model": "MATLAB<br><em>1-Year Subscription</em>",
+ "sub": "Full Access · Guaranteed for 12 Months",
+ "specs": [
+  {
+   "icon": "chart",
+   "label": "Product",
+   "value": "MATLAB by MathWorks"
+  },
+  {
+   "icon": "cal",
+   "label": "Duration",
+   "value": "12 Months Subscription"
+  },
+  {
+   "icon": "user",
+   "label": "Users",
+   "value": "1 Person"
+  },
+  {
+   "icon": "mail",
+   "label": "Activation",
+   "value": "New account email we create for you"
+  },
+  {
+   "icon": "shield",
+   "label": "Guarantee",
+   "value": "Full year, guaranteed by Root"
+  }
+ ],
+ "extras": [
+  {
+   "icon": "chart",
+   "t": "<span style=\"font-family:Poppins\">MATLAB</span>",
+   "s": "برمجة وحسابات هندسية"
+  },
+  {
+   "icon": "cal",
+   "t": "اشتراك سنة",
+   "s": "مضمون السنة كاملة"
+  },
+  {
+   "icon": "mail",
+   "t": "حساب جاهز",
+   "s": "إيميل خاص بنجهزه إلك"
+  },
+  {
+   "icon": "headset",
+   "t": "تواصل مباشر",
+   "s": "واتساب ومكالمات"
+  }
+ ],
+ "price": "18",
+ "old": "48",
+ "rib_t": "اشتراك سنة",
+ "rib_s": "مضمون السنة كاملة",
+ "rib_icon": "cal",
+ "contact": "للاستفسار والتواصل",
+ "handle": "@rootcomputers",
+ "wa": "0799167971",
+ "tel": "0791851390",
+ "wm": "",
+ "layout": {
+  "lap_w": 470,
+  "lap_x": 110,
+  "lap_y": 360,
+  "card_x": 640,
+  "card_y": 320,
+  "spv": 14,
+  "sp_pad": 13,
+  "model_fs": 52,
+  "price_y": 830
+ }
+}
