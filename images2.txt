@@ -61,6 +61,6 @@ thinkpad-e16-gen1-intel https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/Thin
 ideapad-slim-3-15iru8-grey https://psref.lenovo.com/syspool/Sys/Image/IdeaPad/IdeaPad_Slim_3_15IRU8/IdeaPad_Slim_3_15IRU8_CT1_06.png rawalpha
 dell-latitude-5440 https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/latitude-14-5440-laptop/media-gallery/gray/notebook-latitude-14-5440-t-emza-gray-gallery-1.psd?fmt=png-alpha&wid=2000 rawalpha
 matlab-logo https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png rawalpha noup
-max-logo https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Autodesk_3ds_Max_Logo.svg/3000px-Autodesk_3ds_Max_Logo.svg.png rawalpha noup
+max-logo https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Autodesk_3ds_Max_Logo.svg/2560px-Autodesk_3ds_Max_Logo.svg.png rawalpha noup
 maya-icon-raw https://upload.wikimedia.org/wikipedia/commons/0/0f/Autodesk_Maya_version_2023_icon.jpg rawalpha noup
 office-2024-raw https://alteqanijordan.com/cdn/shop/files/WhatsAppImage2026-12-02at11.07.42AM.jpg rawalpha noup
