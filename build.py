@@ -414,7 +414,11 @@ def product_page(p, others):
                                                  "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
                                                  "url": f"{BASE}/warranty"}}}
     if p.get("category") == "license":
-        ld["offers"].pop("shippingDetails")
+        # Licenses are delivered digitally (key sent right after payment): free, same day, anywhere in Jordan.
+        ld["offers"]["shippingDetails"] = [
+            {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "JOD"},
+             "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}},
+             "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "JO"}}]
     ld["sku"] = p["slug"]; ld["url"] = f"{BASE}/p/{p['slug']}"
     ld["category"] = CAT_LAT.get(p["category"], "")
     ld["itemCondition"] = ld["offers"]["itemCondition"]
@@ -603,7 +607,19 @@ open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(shell(pre="/", 
     css=TCSS, main=nmain, where="404").replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"'))
 
 # ---------- sitemap / robots / pages files ----------
-urls = [(BASE + "/", today), (f"{BASE}/warranty", today), (f"{BASE}/feedback", today)] + [(f"{BASE}/{CSLUG[c[0]]}", today) for c in SECTIONS] + [(f"{BASE}/p/{p['slug']}", p.get("added", today)) for p in visible]
+# Per-product lastmod: lastmod.json (in site-src) keeps a fingerprint of each product entry and the day it last
+# changed. When price, stock status or any other field changes, the day moves to today, so Google re-reads that
+# page soon instead of trusting an old date (keeps Merchant Center stock and prices in step with the site).
+import hashlib
+LM_PATH = os.path.join(HERE, "lastmod.json")
+lm = json.load(open(LM_PATH, encoding="utf-8")) if os.path.exists(LM_PATH) else {}
+for p in visible:
+    fp = hashlib.sha1(json.dumps(p, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
+    if lm.get(p["slug"], {}).get("fp") != fp:
+        lm[p["slug"]] = {"fp": fp, "date": today}
+lm = {k: v for k, v in lm.items() if any(p["slug"] == k for p in visible)}
+open(LM_PATH, "w", encoding="utf-8").write(json.dumps(lm, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
+urls = [(BASE + "/", today), (f"{BASE}/warranty", today), (f"{BASE}/feedback", today)] + [(f"{BASE}/{CSLUG[c[0]]}", today) for c in SECTIONS] + [(f"{BASE}/p/{p['slug']}", lm[p["slug"]]["date"]) for p in visible]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
      "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n"
 open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)

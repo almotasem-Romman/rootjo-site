@@ -1,0 +1,262 @@
+{
+  "apple-macbook-neo-13": {
+    "date": "2026-12-17",
+    "fp": "24ad1e84b7d0f540"
+  },
+  "asus-rog-strix-scar-18": {
+    "date": "2026-12-17",
+    "fp": "7a60003764cb3536"
+  },
+  "asus-rog-zephyrus-g14-oled": {
+    "date": "2026-12-17",
+    "fp": "f8b2fe8d0d7363a3"
+  },
+  "asus-tuf-gaming-a15": {
+    "date": "2026-12-17",
+    "fp": "14791282a1f37826"
+  },
+  "asus-tuf-gaming-a16": {
+    "date": "2026-12-17",
+    "fp": "a5e05316dcd07e16"
+  },
+  "asus-vivobook-15-x1504va": {
+    "date": "2026-12-17",
+    "fp": "956e657bc3714641"
+  },
+  "asus-vivobook-pro-15-oled-ultra9-1tb": {
+    "date": "2026-12-17",
+    "fp": "53420db13de8a775"
+  },
+  "asus-vivobook-pro-15-oled-ultra9-2tb": {
+    "date": "2026-12-17",
+    "fp": "ec3f6b164c8c638f"
+  },
+  "autodesk-3ds-max-1-year": {
+    "date": "2026-12-17",
+    "fp": "27cbe91fe7fab2e9"
+  },
+  "autodesk-maya-1-year": {
+    "date": "2026-12-17",
+    "fp": "6c41295fd71b94f0"
+  },
+  "dell-alienware-16-aurora": {
+    "date": "2026-12-17",
+    "fp": "06da550450cac253"
+  },
+  "dell-latitude-5410": {
+    "date": "2026-12-17",
+    "fp": "19a7ac8a69521b9a"
+  },
+  "dell-latitude-5410-touch": {
+    "date": "2026-12-17",
+    "fp": "25d789281e849c36"
+  },
+  "dell-latitude-5440": {
+    "date": "2026-12-17",
+    "fp": "ec26654ed2a22647"
+  },
+  "dell-latitude-5550": {
+    "date": "2026-12-17",
+    "fp": "b10bbc750c21126a"
+  },
+  "dell-latitude-7320": {
+    "date": "2026-12-17",
+    "fp": "3c5e694e149dd9a1"
+  },
+  "dell-latitude-7340": {
+    "date": "2026-12-17",
+    "fp": "4f3ed6afbd342432"
+  },
+  "dell-latitude-7430": {
+    "date": "2026-12-17",
+    "fp": "0dde48f863584ce2"
+  },
+  "dell-latitude-7650": {
+    "date": "2026-12-17",
+    "fp": "3115f9957c521cc0"
+  },
+  "dell-pro-max-14-mc14250": {
+    "date": "2026-12-17",
+    "fp": "da988ffd6d3800aa"
+  },
+  "dell-pro-p2726h": {
+    "date": "2026-12-17",
+    "fp": "79303024d4442c81"
+  },
+  "gaming-pc-i5-14400f-rtx5060ti": {
+    "date": "2026-12-17",
+    "fp": "5683e6f7b42eefdf"
+  },
+  "gaming-pc-ryzen5-5500-rtx3050": {
+    "date": "2026-12-17",
+    "fp": "9c24a778b6147823"
+  },
+  "hp-elitebook-840-g10": {
+    "date": "2026-12-17",
+    "fp": "2cd715af81e52157"
+  },
+  "hp-elitebook-840-g10-i7-1370p": {
+    "date": "2026-12-17",
+    "fp": "054efae9fc37fe9a"
+  },
+  "hp-envy-x360-15": {
+    "date": "2026-12-17",
+    "fp": "bf1bd066044a6e97"
+  },
+  "hp-omnibook-3-16-bu0038ne": {
+    "date": "2026-12-17",
+    "fp": "db044fc8b0323a22"
+  },
+  "hp-omnibook-x-flip-14": {
+    "date": "2026-12-17",
+    "fp": "f49cfc12a6086b75"
+  },
+  "hp-pro-tower-290-g9": {
+    "date": "2026-12-17",
+    "fp": "72556469d4b5c44e"
+  },
+  "hp-probook-460-g11": {
+    "date": "2026-12-17",
+    "fp": "6468b2e1e730cb79"
+  },
+  "hp-prodesk-2-tower-g1i": {
+    "date": "2026-12-17",
+    "fp": "683e503aeefcfb89"
+  },
+  "hp-zbook-15u-g5": {
+    "date": "2026-12-17",
+    "fp": "7e857d2bee7efa6b"
+  },
+  "hp-zbook-firefly-14-g7": {
+    "date": "2026-12-17",
+    "fp": "aafe2179562189a5"
+  },
+  "lenovo-ideapad-1-15ijl7": {
+    "date": "2026-12-17",
+    "fp": "4bdc15c0f627e413"
+  },
+  "lenovo-ideapad-flex-5-16iau7": {
+    "date": "2026-12-17",
+    "fp": "d02ed52c66f0663d"
+  },
+  "lenovo-ideapad-slim-3-15irh10": {
+    "date": "2026-12-17",
+    "fp": "dacc7ac90f487cec"
+  },
+  "lenovo-ideapad-slim-3-15irh10-i7": {
+    "date": "2026-12-17",
+    "fp": "8b4dfa0d46db1b95"
+  },
+  "lenovo-ideapad-slim-3i-i3-1315u": {
+    "date": "2026-12-17",
+    "fp": "3fcd1f96b37d791e"
+  },
+  "lenovo-loq-15irx10": {
+    "date": "2026-12-17",
+    "fp": "0794314e4eadfbfb"
+  },
+  "lenovo-thinkpad-e14-gen6": {
+    "date": "2026-12-17",
+    "fp": "924cc1d992dd77a7"
+  },
+  "lenovo-thinkpad-e15-gen2": {
+    "date": "2026-12-17",
+    "fp": "6b42f2357c045223"
+  },
+  "lenovo-thinkpad-e16-gen2": {
+    "date": "2026-12-17",
+    "fp": "33bb919530834aa4"
+  },
+  "lenovo-thinkpad-e16-gen4": {
+    "date": "2026-12-17",
+    "fp": "ad36e8f0af56b9ac"
+  },
+  "lenovo-thinkpad-p1-workstation": {
+    "date": "2026-12-17",
+    "fp": "47f62a7bd9e60d33"
+  },
+  "lenovo-thinkpad-t14-gen2-touch": {
+    "date": "2026-12-17",
+    "fp": "012e7aa7c4799a44"
+  },
+  "lenovo-v14-gen4-i7": {
+    "date": "2026-12-17",
+    "fp": "410e751a2f20bfb6"
+  },
+  "lenovo-v15-gen5": {
+    "date": "2026-12-17",
+    "fp": "a595d7492dc3ce05"
+  },
+  "macbook-pro-14-m5-pro": {
+    "date": "2026-12-17",
+    "fp": "91699af6761b4c93"
+  },
+  "matlab-subscription-1-year": {
+    "date": "2026-12-17",
+    "fp": "94f6f54a498cf4d3"
+  },
+  "microsoft-365-personal": {
+    "date": "2026-12-17",
+    "fp": "89a871de133aab82"
+  },
+  "microsoft-project-professional-2021": {
+    "date": "2026-12-17",
+    "fp": "ec59a4ce4d96971a"
+  },
+  "microsoft-visio-professional-2021": {
+    "date": "2026-12-17",
+    "fp": "a64d578037fb51d5"
+  },
+  "msi-cubi-5-1m-pro-mp225v": {
+    "date": "2026-12-17",
+    "fp": "a9eef892314c059e"
+  },
+  "msi-mag-276cf-e20": {
+    "date": "2026-12-17",
+    "fp": "bd7d5fe070c8d1e7"
+  },
+  "msi-pro-mp251-e14l": {
+    "date": "2026-12-17",
+    "fp": "2988513d4dd89b42"
+  },
+  "msi-pro-mp272-e14c": {
+    "date": "2026-12-17",
+    "fp": "c5110cd3b2cc8a08"
+  },
+  "msi-pro-mp275q": {
+    "date": "2026-12-17",
+    "fp": "3f19b097f956e958"
+  },
+  "msi-pro-mp341cqw-e12": {
+    "date": "2026-12-17",
+    "fp": "3ffda01330145f5c"
+  },
+  "office-2021-pro-plus": {
+    "date": "2026-12-17",
+    "fp": "02c28664464c8c65"
+  },
+  "office-2024-pro-plus": {
+    "date": "2026-12-17",
+    "fp": "e69f22164c0adcd5"
+  },
+  "thinkpad-e16-gen1": {
+    "date": "2026-12-17",
+    "fp": "fd402f1e6e7b6b57"
+  },
+  "thinkpad-x1-carbon-gen9": {
+    "date": "2026-12-17",
+    "fp": "411a71d042a478f2"
+  },
+  "ultra5-gaming-desktop-rtx5070ti": {
+    "date": "2026-12-17",
+    "fp": "ae44617aba4da051"
+  },
+  "windows-11-pro": {
+    "date": "2026-12-17",
+    "fp": "7c1b53bd01a9d5fa"
+  },
+  "windows-server-2019-standard": {
+    "date": "2026-12-17",
+    "fp": "589d1fdbb0b19e24"
+  }
+}
