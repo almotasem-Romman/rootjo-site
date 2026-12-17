@@ -3632,6 +3632,53 @@
     "added": "2026-10-13"
   },
   {
+    "slug": "matlab-subscription-1-year",
+    "status": "available",
+    "category": "license",
+    "condition": "digital",
+    "condition_note_ar": "",
+    "condition_note_en": "",
+    "name": "MATLAB 1-Year Subscription",
+    "brand": "MathWorks",
+    "price": 18,
+    "old_price": 48,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/matlab-subscription-1-year.webp",
+    "card_specs": [
+      "12 Months",
+      "1 User",
+      "Ready account",
+      "Guaranteed"
+    ],
+    "specs": [
+      [
+        "other",
+        "MATLAB by MathWorks"
+      ],
+      [
+        "duration",
+        "1-year subscription"
+      ],
+      [
+        "users",
+        "1 person"
+      ],
+      [
+        "license",
+        "Activated on a new email account that we create and hand to you"
+      ],
+      [
+        "warranty",
+        "Guaranteed by Root for the full year"
+      ]
+    ],
+    "perks": [],
+    "about_ar": "اشتراك MATLAB لمدة سنة كاملة: بنجهزلك إيميل جديد خاص فيك ومفعّل عليه الاشتراك، وبنسلّمك ياه جاهز للاستخدام، والاشتراك مضمون من Root طول السنة.",
+    "about_en": "A full-year MATLAB subscription: we create a new email account for you with the subscription activated on it and hand it over ready to use, guaranteed by Root for the whole year.",
+    "added": "2026-12-17"
+  },
+  {
     "slug": "microsoft-project-professional-2021",
     "status": "available",
     "category": "license",
