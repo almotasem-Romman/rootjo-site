@@ -3632,6 +3632,147 @@
     "added": "2026-10-13"
   },
   {
+    "slug": "autodesk-3ds-max-1-year",
+    "status": "available",
+    "category": "license",
+    "condition": "digital",
+    "condition_note_ar": "",
+    "condition_note_en": "",
+    "name": "Autodesk 3ds Max 1-Year Subscription",
+    "brand": "Autodesk",
+    "price": 18,
+    "old_price": 48,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/autodesk-3ds-max-1-year.webp",
+    "card_specs": [
+      "12 Months",
+      "1 User",
+      "Your email",
+      "Original"
+    ],
+    "specs": [
+      [
+        "other",
+        "Autodesk 3ds Max"
+      ],
+      [
+        "duration",
+        "1-year subscription"
+      ],
+      [
+        "users",
+        "1 person"
+      ],
+      [
+        "license",
+        "Original subscription, activated by an invite sent to your own email"
+      ],
+      [
+        "warranty",
+        "Guaranteed by Root for the subscription period"
+      ]
+    ],
+    "perks": [],
+    "about_ar": "اشتراك Autodesk 3ds Max أصلي لمدة سنة للنمذجة والتصميم والريندر ثلاثي الأبعاد: بتعطينا إيميلك وبنبعتلك دعوة تفعيل عليه، والاشتراك مكفول من Root طول المدة.",
+    "about_en": "An original one-year Autodesk 3ds Max subscription for 3D modeling, design and rendering: you give us your email, we send the activation invite to it, and Root guarantees it for the whole period.",
+    "added": "2026-12-17"
+  },
+  {
+    "slug": "autodesk-maya-1-year",
+    "status": "available",
+    "category": "license",
+    "condition": "digital",
+    "condition_note_ar": "",
+    "condition_note_en": "",
+    "name": "Autodesk Maya 1-Year Subscription",
+    "brand": "Autodesk",
+    "price": 18,
+    "old_price": 48,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/autodesk-maya-1-year.webp",
+    "card_specs": [
+      "12 Months",
+      "1 User",
+      "Your email",
+      "Original"
+    ],
+    "specs": [
+      [
+        "other",
+        "Autodesk Maya"
+      ],
+      [
+        "duration",
+        "1-year subscription"
+      ],
+      [
+        "users",
+        "1 person"
+      ],
+      [
+        "license",
+        "Original subscription, activated by an invite sent to your own email"
+      ],
+      [
+        "warranty",
+        "Guaranteed by Root for the subscription period"
+      ]
+    ],
+    "perks": [],
+    "about_ar": "اشتراك Autodesk Maya أصلي لمدة سنة للتصميم والتحريك ثلاثي الأبعاد: بتعطينا إيميلك وبنبعتلك دعوة تفعيل عليه، والاشتراك مكفول من Root طول المدة.",
+    "about_en": "An original one-year Autodesk Maya subscription for 3D animation and modeling: you give us your email, we send the activation invite to it, and Root guarantees it for the whole period.",
+    "added": "2026-12-17"
+  },
+  {
+    "slug": "office-2024-pro-plus",
+    "status": "available",
+    "category": "license",
+    "condition": "digital",
+    "condition_note_ar": "",
+    "condition_note_en": "",
+    "name": "Office 2024 Professional Plus",
+    "brand": "Microsoft",
+    "price": 20,
+    "old_price": 50,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/office-2024-pro-plus.webp",
+    "card_specs": [
+      "Lifetime",
+      "1 PC",
+      "Windows",
+      "Genuine"
+    ],
+    "specs": [
+      [
+        "other",
+        "Microsoft Office 2024 Professional Plus"
+      ],
+      [
+        "license",
+        "Original Microsoft license (100% genuine), activation code"
+      ],
+      [
+        "duration",
+        "Lifetime license"
+      ],
+      [
+        "devices",
+        "Activates once on one device"
+      ],
+      [
+        "platforms",
+        "Windows"
+      ]
+    ],
+    "perks": [],
+    "about_ar": "ترخيص Office 2024 Professional Plus أصلي 100%: كود تفعيل لجهاز واحد مدى الحياة، وفيه برامج أوفيس كاملة مثل Word وExcel وPowerPoint وOutlook.",
+    "about_en": "A 100% genuine Office 2024 Professional Plus license: an activation code for one PC for life, with the full Office apps including Word, Excel, PowerPoint and Outlook.",
+    "added": "2026-12-17"
+  },
+  {
     "slug": "matlab-subscription-1-year",
     "status": "available",
     "category": "license",
