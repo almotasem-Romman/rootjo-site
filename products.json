@@ -129,7 +129,7 @@
   },
   {
     "slug": "lenovo-ideapad-slim-3i-i3-1315u",
-    "status": "available",
+    "status": "sold",
     "category": "laptop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -860,7 +860,7 @@
   },
   {
     "slug": "lenovo-ideapad-1-15ijl7",
-    "status": "available",
+    "status": "sold",
     "category": "laptop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -1180,7 +1180,7 @@
   },
   {
     "slug": "lenovo-loq-15irx10",
-    "status": "available",
+    "status": "sold",
     "category": "laptop",
     "condition": "new",
     "condition_note_ar": "كفالة سنتين",
@@ -1260,7 +1260,7 @@
   },
   {
     "slug": "asus-tuf-gaming-a16",
-    "status": "available",
+    "status": "sold",
     "category": "laptop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -1392,7 +1392,7 @@
   },
   {
     "slug": "hp-omnibook-3-16-bu0038ne",
-    "status": "available",
+    "status": "sold",
     "category": "laptop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -1468,7 +1468,7 @@
   },
   {
     "slug": "lenovo-v14-gen4-i7",
-    "status": "available",
+    "status": "sold",
     "category": "laptop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -1540,7 +1540,7 @@
   },
   {
     "slug": "apple-macbook-neo-13",
-    "status": "available",
+    "status": "sold",
     "category": "laptop",
     "condition": "new",
     "condition_note_ar": "",
@@ -1599,7 +1599,7 @@
   },
   {
     "slug": "lenovo-ideapad-slim-3-15irh10-i7",
-    "status": "available",
+    "status": "sold",
     "category": "laptop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -1891,7 +1891,7 @@
   },
   {
     "slug": "hp-omnibook-x-flip-14",
-    "status": "available",
+    "status": "sold",
     "category": "laptop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -1959,7 +1959,7 @@
   },
   {
     "slug": "lenovo-ideapad-slim-3-15irh10",
-    "status": "available",
+    "status": "sold",
     "category": "laptop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -2027,7 +2027,7 @@
   },
   {
     "slug": "dell-alienware-16-aurora",
-    "status": "available",
+    "status": "sold",
     "category": "laptop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -2265,7 +2265,7 @@
   },
   {
     "slug": "asus-rog-strix-scar-18",
-    "status": "available",
+    "status": "sold",
     "category": "laptop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -2332,7 +2332,7 @@
   },
   {
     "slug": "asus-vivobook-15-x1504va",
-    "status": "available",
+    "status": "sold",
     "category": "laptop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -2395,7 +2395,7 @@
   },
   {
     "slug": "asus-rog-zephyrus-g14-oled",
-    "status": "available",
+    "status": "sold",
     "category": "laptop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -2458,7 +2458,7 @@
   },
   {
     "slug": "lenovo-thinkpad-e16-gen4",
-    "status": "available",
+    "status": "sold",
     "category": "laptop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -2521,7 +2521,7 @@
   },
   {
     "slug": "asus-tuf-gaming-a15",
-    "status": "available",
+    "status": "sold",
     "category": "laptop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -3272,7 +3272,7 @@
   },
   {
     "slug": "msi-mag-276cf-e20",
-    "status": "available",
+    "status": "sold",
     "category": "monitor",
     "condition": "new",
     "condition_note_ar": "كفالة 3 سنوات",
@@ -3333,7 +3333,7 @@
   },
   {
     "slug": "dell-pro-p2726h",
-    "status": "available",
+    "status": "sold",
     "category": "monitor",
     "condition": "new",
     "condition_note_ar": "كفالة 3 سنوات",
@@ -3393,7 +3393,7 @@
   },
   {
     "slug": "msi-pro-mp341cqw-e12",
-    "status": "available",
+    "status": "sold",
     "category": "monitor",
     "condition": "new",
     "condition_note_ar": "كفالة سنتين",
@@ -3457,7 +3457,7 @@
   },
   {
     "slug": "msi-pro-mp275q",
-    "status": "available",
+    "status": "sold",
     "category": "monitor",
     "condition": "new",
     "condition_note_ar": "كفالة سنتين",
@@ -3521,7 +3521,7 @@
   },
   {
     "slug": "msi-pro-mp272-e14c",
-    "status": "available",
+    "status": "sold",
     "category": "monitor",
     "condition": "new",
     "condition_note_ar": "كفالة سنتين",
@@ -3577,7 +3577,7 @@
   },
   {
     "slug": "msi-pro-mp251-e14l",
-    "status": "available",
+    "status": "sold",
     "category": "monitor",
     "condition": "new",
     "condition_note_ar": "كفالة سنتين",
