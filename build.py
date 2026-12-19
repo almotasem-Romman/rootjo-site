@@ -184,8 +184,10 @@ GA_SNIPPET = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={
     f'<script>window.__gaHead=1;window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{cfg["ga_id"]}");</script>\n') if cfg["ga_id"] else ""
 THEME = "#eef0f3"
 STORE_LD = json.dumps({"@context": "https://schema.org", "@type": ["Store", "ComputerStore"], "@id": BASE + "/#store",
-    "name": "Root Computers", "alternateName": ["Root", "روت", "روت للكمبيوتر", "Root - Your Tech Partner"], "url": BASE + "/",
-    "logo": BASE + "/img/logo.png", "image": BASE + "/img/og-image.jpg",
+    "name": "Root Computers", "alternateName": ["Root", "روت", "روت للكمبيوتر", "Root Jordan", "روت الأردن", "Root - Your Tech Partner"], "url": BASE + "/",
+    "logo": {"@type": "ImageObject", "@id": BASE + "/#logo", "url": BASE + "/img/logo.png", "contentUrl": BASE + "/img/logo.png",
+             "width": 509, "height": 333, "caption": "Root Computers logo"},
+    "image": [BASE + "/img/og-image.jpg", BASE + "/img/logo.png", BASE + "/img/favicon.png"],
     "description": "Online store in Jordan selling new and used laptops, desktops, monitors and genuine software licenses, with warranty, delivery across Jordan and payment after the customer receives and checks the device. متجر إلكتروني أردني للابتوبات والكمبيوترات الجديدة والمستعملة بكفالة.",
     "telephone": "+" + WA, "email": "info@rootjo.com",
     "contactPoint": [{"@type": "ContactPoint", "telephone": "+962799167971", "contactType": "sales", "availableLanguage": ["ar", "en"]},
@@ -196,6 +198,9 @@ STORE_LD = json.dumps({"@context": "https://schema.org", "@type": ["Store", "Com
     "sameAs": ["https://www.instagram.com/rootcomputers/", "https://maps.google.com/?cid=13142959769482303562"],
     "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "JO",
                                 "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted", "url": BASE + "/warranty"}}, ensure_ascii=False)
+SITE_LD = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/",
+    "name": "Root Computers", "alternateName": ["Root", "روت", "Root Jordan"], "inLanguage": ["ar", "en"],
+    "publisher": {"@id": BASE + "/#store"}}, ensure_ascii=False)
 LIST_LD = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
     {"@type": "ListItem", "position": k + 1, "url": f"{BASE}/p/{p['slug']}", "name": p["name"]} for k, p in enumerate([q for q in visible if q.get("status") != "sold"])]}, ensure_ascii=False)
 head = f'''<!doctype html>
@@ -211,10 +216,19 @@ head = f'''<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:url" content="{BASE}/">
 <meta property="og:image" content="{BASE}/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Root Computers logo - Your Tech Partner">
+<meta property="og:site_name" content="Root Computers">
+<meta property="og:locale" content="ar_JO">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Root | لابتوبات جديدة ومستعملة بكفالة في الأردن">
+<meta name="twitter:image" content="{BASE}/img/og-image.jpg">
+<meta name="twitter:image:alt" content="Root Computers logo - Your Tech Partner">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <script>(function(){{var l="ar";try{{l=localStorage.getItem("root-lang")||l}}catch(e){{}}if(location.hash==="#en")l="en";if(location.hash==="#ar")l="ar";document.documentElement.lang=l;try{{if(localStorage.getItem("root-theme")==="dark"){{document.documentElement.dataset.theme="dark";var tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content="#0a0f1f"}}}}catch(e){{}};document.documentElement.dir=l==="en"?"ltr":"rtl"}})();</script>
 <script type="application/ld+json">{STORE_LD}</script>
+<script type="application/ld+json">{SITE_LD}</script>
 <script type="application/ld+json">{FAQ_LD}</script>
 <script type="application/ld+json">{LIST_LD}</script>
 '''
@@ -292,7 +306,11 @@ def shell(*, pre, title, desc, canonical, og_image, og_type, ld, css, main, wher
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:image" content="{og_image}">
 <meta property="og:url" content="{canonical}">
+<meta property="og:site_name" content="Root Computers">
+<meta property="og:locale" content="ar_JO">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{E(title)}">
+<meta name="twitter:image" content="{og_image}">
 <meta name="theme-color" content="{THEME}">
 <link rel="icon" type="image/png" href="{pre}img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -304,7 +322,7 @@ def shell(*, pre, title, desc, canonical, og_image, og_type, ld, css, main, wher
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
 <header class="top"><div class="wrap bar">
-  <a class="logo" href="{pre}index.html" aria-label="Root"><img class="lg-l" src="{pre}img/logo.png" alt=""><img class="lg-d" src="{pre}img/logo-light-on-dark.png" alt=""><span class="lname">Root</span></a>
+  <a class="logo" href="{pre}index.html" aria-label="Root"><img class="lg-l" src="{pre}img/logo.png" alt="Root Computers logo"><img class="lg-d" src="{pre}img/logo-light-on-dark.png" alt="Root Computers logo"><span class="lname">Root</span></a>
   <div class="tools">
     {CUR_BTN}
     <button type="button" class="ibtn" id="langBtn"><span class="t-ar">EN</span><span class="t-en lang-ar">عربي</span></button>
@@ -430,7 +448,7 @@ def product_page(p, others):
         ld["offers"]["warranty"] = {"@type": "WarrantyPromise", "description": _w}
     main = f'''  {crumb}
   <div class="prod{' sold' if sold else ''}">
-    <div class="gal glass"><div class="cmeta"><span>{CAT_LAT.get(p["category"], "")} · {E(p.get("brand") or "")}</span>{tag}</div><img src="../{E(p['image'])}" alt="{E(name)}"></div>
+    <div class="gal glass"><div class="cmeta"><span>{CAT_LAT.get(p["category"], "")} · {E(p.get("brand") or "")}</span>{tag}</div><img src="../{E(p['image'])}" alt="{E(name)} - Root Jordan"></div>
     <div class="info">
       <div class="ccond {E(p.get('condition', ''))}">{cond_html}</div>
       <h1 class="pname">{E(name)}</h1>
@@ -620,8 +638,10 @@ for p in visible:
 lm = {k: v for k, v in lm.items() if any(p["slug"] == k for p in visible)}
 open(LM_PATH, "w", encoding="utf-8").write(json.dumps(lm, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
 urls = [(BASE + "/", today), (f"{BASE}/warranty", today), (f"{BASE}/feedback", today)] + [(f"{BASE}/{CSLUG[c[0]]}", today) for c in SECTIONS] + [(f"{BASE}/p/{p['slug']}", lm[p["slug"]]["date"]) for p in visible]
-sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
-     "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n"
+SM_IMG = {BASE + "/": [BASE + "/img/logo.png", BASE + "/img/og-image.jpg"]}
+SM_IMG.update({f"{BASE}/p/{p['slug']}": [f"{BASE}/{p['image']}"] for p in visible if p.get("image")})
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + \
+     "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod>" + "".join(f"<image:image><image:loc>{E(i)}</image:loc></image:image>" for i in SM_IMG.get(u, [])) + "</url>\n" for u, d in urls) + "</urlset>\n"
 open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
 AI_BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "PerplexityBot", "Perplexity-User",
            "Google-Extended", "Googlebot", "Bingbot", "Applebot", "Applebot-Extended", "meta-externalagent"]
