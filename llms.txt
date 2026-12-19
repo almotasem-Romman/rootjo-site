@@ -28,6 +28,7 @@
 
 ## Devices in stock (updated 2026-12-19, prices in Jordanian dinars)
 
+- [Dell Latitude 5510](https://rootjo.com/p/dell-latitude-5510): 330 JD (was 360 JD), Used, 2-month warranty. Intel Core i7-10810U (6 cores, up to 4.9GHz), 16GB, 512GB NVMe SSD, 15.6" FHD (1920x1080)
 - [Autodesk 3ds Max 1-Year Subscription](https://rootjo.com/p/autodesk-3ds-max-1-year): 18 JD (was 48 JD), Digital license. Autodesk 3ds Max, 1-year subscription, 1 person, Original subscription, activated by an invite sent to your own email
 - [Autodesk Maya 1-Year Subscription](https://rootjo.com/p/autodesk-maya-1-year): 18 JD (was 48 JD), Digital license. Autodesk Maya, 1-year subscription, 1 person, Original subscription, activated by an invite sent to your own email
 - [Office 2024 Professional Plus](https://rootjo.com/p/office-2024-pro-plus): 20 JD (was 50 JD), Digital license. Microsoft Office 2024 Professional Plus, Original Microsoft license (100% genuine), activation code, Lifetime license, Activates once on one device
