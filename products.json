@@ -1,5 +1,65 @@
 [
   {
+    "slug": "dell-latitude-5510",
+    "status": "available",
+    "category": "laptop",
+    "condition": "used",
+    "condition_note_ar": "كفالة شهرين",
+    "condition_note_en": "2-month warranty",
+    "name": "Dell Latitude 5510",
+    "brand": "Dell",
+    "price": 330,
+    "old_price": 360,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/dell-latitude-5510.webp",
+    "card_specs": [
+      "Core i7-10810U",
+      "16GB RAM",
+      "512GB SSD",
+      "15.6\" FHD"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Intel Core i7-10810U (6 cores, up to 4.9GHz)"
+      ],
+      [
+        "ram",
+        "16GB"
+      ],
+      [
+        "storage",
+        "512GB NVMe SSD"
+      ],
+      [
+        "display",
+        "15.6\" FHD (1920x1080)"
+      ],
+      [
+        "gpu",
+        "Intel UHD Graphics"
+      ],
+      [
+        "keyboard",
+        "Backlit keyboard"
+      ],
+      [
+        "warranty",
+        "2-month warranty"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب Dell Latitude 5510 مستعمل، بمعالج Core i7-10810U بـ6 أنوية (حتى 4.9GHz) ورام 16GB وتخزين SSD NVMe سعة 512GB وشاشة 15.6 إنش FHD ورسوميات Intel UHD، مع كيبورد مضيء. مستعمل بكفالة شهرين.",
+    "about_en": "A used Dell Latitude 5510 with a 6-core Intel Core i7-10810U (up to 4.9GHz), 16GB of RAM, a 512GB NVMe SSD, a 15.6-inch FHD display, Intel UHD graphics and a backlit keyboard. Used, with a 2-month warranty.",
+    "added": "2026-12-19"
+  },
+  {
     "slug": "dell-latitude-5440",
     "status": "available",
     "category": "laptop",
