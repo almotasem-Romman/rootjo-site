@@ -65,3 +65,13 @@ max-logo https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Autodesk_3ds_
 maya-icon-raw https://upload.wikimedia.org/wikipedia/commons/0/0f/Autodesk_Maya_version_2023_icon.jpg rawalpha noup
 office-2024-raw https://alteqanijordan.com/cdn/shop/files/WhatsAppImage2026-12-02at11.07.42AM.jpg rawalpha noup
 dell-latitude-5510 https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/latitude-5510/media-gallery/laptop_latitude_15_5510_gallery_1.psd?fmt=png-alpha&wid=2000 rawalpha noup
+asus-fx607-mecha https://dlcdnwebimgs.asus.com/gain/3eb89add-c844-4c13-aa49-f4441f5dbbef/ rawalpha
+asus-fx608-jaeger https://dlcdnwebimgs.asus.com/gain/262d232f-cf69-4ea2-84fa-5dc2f3e3a9d2/ rawalpha
+asus-strix-g16-2025 https://dlcdnwebimgs.asus.com/gain/BFBA7201-AD51-4679-B179-02DE5C424490/ rawalpha
+asus-x1502-quietblue https://dlcdnwebimgs.asus.com/gain/8d6829ab-451f-402a-839a-adf0e9f57905/ rawalpha
+asus-m1407-gold https://dlcdnwebimgs.asus.com/gain/48403572-01e7-42e1-9017-9060f6dd851f/ rawalpha
+asus-tp3407-mattegray https://dlcdnwebimgs.asus.com/gain/dcf66a7e-70c6-4622-84a2-fc918dafb465/ rawalpha
+asus-x1407q-silver https://dlcdnwebimgs.asus.com/gain/8157ce6a-43bb-4756-9c2b-936dbf0f0bf7/ rawalpha
+asus-s3607-silver https://dlcdnwebimgs.asus.com/gain/113f30d4-465a-48f4-9cf6-28b3dbee393a/ rawalpha
+asus-s3607-mattegray https://dlcdnwebimgs.asus.com/gain/6fb51bf9-dd2b-4e20-b6a8-04da26e2fb40/ rawalpha
+asus-x1504-coolsilver https://dlcdnwebimgs.asus.com/gain/749f4ca8-435c-4a3e-b24f-d05e8e96603c/ rawalpha
