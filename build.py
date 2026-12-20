@@ -607,11 +607,27 @@ html[lang="en"] .fbhead h1{font-family:var(--f-lat);font-weight:500;text-transfo
 .shot:hover{transform:translateY(-3px)}
 .shot img{display:block;width:100%;height:auto}
 .fbcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.fbsec{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin:8px 0 16px}
+.fbsec h2{margin:0;font-weight:600;font-size:clamp(22px,3vw,30px)}
+.fbsec a{font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.grev{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin:0 0 40px}
+.gr{margin:0;background:var(--paper);border:1px solid rgba(26,44,80,.10);border-radius:20px;padding:18px 18px 16px;display:grid;gap:10px;align-content:start;box-shadow:0 20px 40px -32px rgba(15,23,48,.45);min-width:0}
+.gr .st{color:#F5B301;letter-spacing:2px;font-size:16px;line-height:1}
+.gr p{margin:0;line-height:1.75;overflow-wrap:anywhere}
+.gr .who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.gr .who b{color:inherit;font-weight:600}
+.gr .who .g{margin-inline-start:auto;font-family:var(--f-lat);font-size:12px;letter-spacing:.04em;opacity:.8}
 '''
 FB = sorted(f for f in os.listdir(os.path.join(HERE, "img", "feedback")) if f.endswith(".webp"))
 shots = "".join(f'<a class="shot" href="img/feedback/{f}" target="_blank" rel="noopener"><img src="img/feedback/{f}" alt="" loading="lazy"></a>' for f in FB)
+GREV = json.load(open(os.path.join(HERE, "google_reviews.json"), encoding="utf-8"))
+grev = "".join(f'<figure class="gr"><span class="st" aria-label="5/5">★★★★★</span><p dir="auto">{html.escape(r["text"])}</p><figcaption class="who"><b dir="auto">{html.escape(r["name"])}</b>{(" · " + html.escape(r["badge"])) if r.get("badge") else ""}<span class="g">Google</span></figcaption></figure>' for r in GREV)
+MAPS = "https://maps.google.com/?cid=13142959769482303562"
 fmain = f'''  <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">{bi("الرئيسية", "Home")}</a></nav>
-  <div class="fbhead"><span class="k">Feedback</span><h1>{bi("آراء زبائن Root", "Root customer feedback")}</h1><p>{bi("رسائل حقيقية وصلتنا من زبائننا على انستغرام بعد ما استلموا أجهزتهم.", "Real messages our customers sent us on Instagram after receiving their devices.")}</p></div>
+  <div class="fbhead"><span class="k">Feedback</span><h1>{bi("آراء زبائن Root", "Root customer feedback")}</h1><p>{bi("تقييمات زبائننا على Google، ورسائل حقيقية وصلتنا منهم على انستغرام بعد ما استلموا أجهزتهم.", "Our customers' Google reviews, and real messages they sent us on Instagram after receiving their devices.")}</p></div>
+  <div class="fbsec"><h2>{bi("تقييماتنا على Google", "Our Google reviews")}</h2><a href="{MAPS}" target="_blank" rel="noopener">{bi("شوف كل التقييمات على Google", "See all reviews on Google")}</a></div>
+  <div class="grev">{grev}</div>
+  <div class="fbsec"><h2>{bi("رسائل الزبائن على انستغرام", "Customer messages on Instagram")}</h2></div>
   <div class="shots">{shots}</div>
   <div class="fbcta"><a class="btn pri" href="https://g.page/r/CftHztVLJC8HEBM/review" target="_blank" rel="noopener">{bi("اشتريت منّا؟ قيّمنا على Google", "Bought from us? Review us on Google")}</a><a class="btn sec" href="index.html#shop">{bi("تصفّح المتجر", "Browse the shop")}</a><a class="btn sec" href="https://www.instagram.com/rootcomputers/" target="_blank" rel="noopener">{bi("المزيد على انستغرام", "More on Instagram")}</a></div>'''
 open(os.path.join(OUT, "feedback.html"), "w", encoding="utf-8").write(shell(pre="", title="آراء الزبائن | Feedback - Root Computers",
