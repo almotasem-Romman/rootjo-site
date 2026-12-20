@@ -3,6 +3,10 @@
     "date": "2026-12-17",
     "fp": "24ad1e84b7d0f540"
   },
+  "asus-rog-strix-g16-rtx5050": {
+    "date": "2026-12-20",
+    "fp": "f7cfc68df2af601d"
+  },
   "asus-rog-strix-scar-18": {
     "date": "2026-12-17",
     "fp": "7a60003764cb3536"
@@ -12,16 +16,60 @@
     "fp": "f8b2fe8d0d7363a3"
   },
   "asus-tuf-gaming-a15": {
-    "date": "2026-12-17",
-    "fp": "14791282a1f37826"
+    "date": "2026-12-20",
+    "fp": "0c97eb809e5cfd5c"
+  },
+  "asus-tuf-gaming-a15-ryzen7-8845hs": {
+    "date": "2026-12-20",
+    "fp": "d1460c28e9e180fc"
   },
   "asus-tuf-gaming-a16": {
     "date": "2026-12-17",
     "fp": "a5e05316dcd07e16"
   },
+  "asus-tuf-gaming-f16-core5-210h": {
+    "date": "2026-12-20",
+    "fp": "3d6ca25700d72ae6"
+  },
+  "asus-tuf-gaming-f16-i7-14650hx-rtx5050": {
+    "date": "2026-12-20",
+    "fp": "c9a534775c64c7f5"
+  },
+  "asus-vivobook-14-flip-ultra5-226v": {
+    "date": "2026-12-20",
+    "fp": "bde7a0a6c26d0238"
+  },
+  "asus-vivobook-14-flip-ultra7-256v": {
+    "date": "2026-12-20",
+    "fp": "2015acd185b200f1"
+  },
+  "asus-vivobook-14-ryzen-ai-5-330": {
+    "date": "2026-12-20",
+    "fp": "1303957da3ddf319"
+  },
+  "asus-vivobook-14-ryzen-ai-7-445": {
+    "date": "2026-12-20",
+    "fp": "fd5405d2e2592257"
+  },
+  "asus-vivobook-14-snapdragon-x": {
+    "date": "2026-12-20",
+    "fp": "5bef412a7086a8ae"
+  },
+  "asus-vivobook-15-core5-120u": {
+    "date": "2026-12-20",
+    "fp": "36a53a1ed4ad5a59"
+  },
+  "asus-vivobook-15-core7-150u": {
+    "date": "2026-12-20",
+    "fp": "0fa31a4d8790ad38"
+  },
+  "asus-vivobook-15-i7-13620h": {
+    "date": "2026-12-20",
+    "fp": "2eb3e5fd894d3c96"
+  },
   "asus-vivobook-15-x1504va": {
-    "date": "2026-12-17",
-    "fp": "956e657bc3714641"
+    "date": "2026-12-20",
+    "fp": "c9516622c902cac4"
   },
   "asus-vivobook-pro-15-oled-ultra9-1tb": {
     "date": "2026-12-17",
@@ -30,6 +78,14 @@
   "asus-vivobook-pro-15-oled-ultra9-2tb": {
     "date": "2026-12-17",
     "fp": "ec3f6b164c8c638f"
+  },
+  "asus-vivobook-s16-core7-240h": {
+    "date": "2026-12-20",
+    "fp": "e98fad95d912fedb"
+  },
+  "asus-vivobook-s16-ultra7-355": {
+    "date": "2026-12-20",
+    "fp": "4766b6c8b11920cc"
   },
   "autodesk-3ds-max-1-year": {
     "date": "2026-12-17",
@@ -54,6 +110,10 @@
   "dell-latitude-5440": {
     "date": "2026-12-17",
     "fp": "ec26654ed2a22647"
+  },
+  "dell-latitude-5510": {
+    "date": "2026-12-19",
+    "fp": "f09f4fcd92cb8f2c"
   },
   "dell-latitude-5550": {
     "date": "2026-12-17",
@@ -160,8 +220,8 @@
     "fp": "924cc1d992dd77a7"
   },
   "lenovo-thinkpad-e15-gen2": {
-    "date": "2026-12-17",
-    "fp": "6b42f2357c045223"
+    "date": "2026-12-19",
+    "fp": "731bf9d868ccfd43"
   },
   "lenovo-thinkpad-e16-gen2": {
     "date": "2026-12-17",

@@ -1,5 +1,985 @@
 [
   {
+    "slug": "asus-tuf-gaming-f16-core5-210h",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS TUF Gaming F16",
+    "price": 844,
+    "old_price": 874,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/asus-tuf-gaming-f16-mecha-gray.webp",
+    "card_specs": [
+      "Core 5 210H",
+      "RTX 3050 6GB",
+      "8GB DDR5",
+      "16\" 144Hz"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Intel Core 5 210H"
+      ],
+      [
+        "ram",
+        "8GB DDR5"
+      ],
+      [
+        "storage",
+        "512GB NVMe SSD"
+      ],
+      [
+        "display",
+        "16\" FHD+ 144Hz"
+      ],
+      [
+        "gpu",
+        "NVIDIA GeForce RTX 3050 6GB"
+      ],
+      [
+        "color",
+        "Mecha Gray"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب ألعاب بشاشة 16 إنش 144Hz وكرت RTX 3050 6GB. جديد بالكرتونة مع كفالة سنة.",
+    "about_en": "A 16-inch 144Hz gaming laptop with an RTX 3050 6GB. New in the box with a 1-year warranty.",
+    "added": "2026-12-20"
+  },
+  {
+    "slug": "asus-tuf-gaming-a15-ryzen7-8845hs",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS TUF Gaming A15",
+    "price": 914,
+    "old_price": 944,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/asus-tuf-gaming-a15.webp",
+    "card_specs": [
+      "Ryzen 7 8845HS",
+      "RTX 3050 4GB",
+      "16GB DDR5",
+      "15.6\" 144Hz"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "AMD Ryzen 7 8845HS"
+      ],
+      [
+        "ram",
+        "16GB DDR5"
+      ],
+      [
+        "storage",
+        "512GB NVMe SSD"
+      ],
+      [
+        "display",
+        "15.6\" FHD 144Hz"
+      ],
+      [
+        "gpu",
+        "NVIDIA GeForce RTX 3050 4GB"
+      ],
+      [
+        "color",
+        "Graphite Black"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب ألعاب بمعالج Ryzen 7 8845HS و16GB رام وشاشة 144Hz. جديد بالكرتونة مع كفالة سنة.",
+    "about_en": "A gaming laptop with a Ryzen 7 8845HS, 16GB RAM and a 144Hz display. New in the box with a 1-year warranty.",
+    "added": "2026-12-20"
+  },
+  {
+    "slug": "asus-tuf-gaming-a15",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS TUF Gaming A15",
+    "price": 814,
+    "old_price": 844,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/asus-tuf-gaming-a15.webp",
+    "card_specs": [
+      "Ryzen 7 170",
+      "RTX 3050 4GB",
+      "8GB DDR5",
+      "15.6\" 144Hz"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "AMD Ryzen 7 170 (8C/16T, up to 4.75GHz)"
+      ],
+      [
+        "ram",
+        "8GB DDR5"
+      ],
+      [
+        "storage",
+        "512GB PCIe 4.0 NVMe SSD"
+      ],
+      [
+        "display",
+        "15.6\" FHD IPS, 144Hz"
+      ],
+      [
+        "gpu",
+        "NVIDIA GeForce RTX 3050 4GB GDDR6"
+      ],
+      [
+        "keyboard",
+        "Backlit RGB keyboard"
+      ],
+      [
+        "color",
+        "Graphite Black"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب ألعاب بسعر مناسب بشاشة 144Hz وكرت RTX 3050. جديد بالكرتونة مع كفالة سنة.",
+    "about_en": "An affordable gaming laptop with a 144Hz display and an RTX 3050. New in the box with a 1-year warranty.",
+    "added": "2026-12-20"
+  },
+  {
+    "slug": "asus-tuf-gaming-f16-i7-14650hx-rtx5050",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS TUF Gaming F16",
+    "price": 1284,
+    "old_price": 1314,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/asus-tuf-gaming-f16-jaeger-gray.webp",
+    "card_specs": [
+      "Core i7-14650HX",
+      "RTX 5050 8GB",
+      "16GB DDR5",
+      "16\" 165Hz"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Intel Core i7-14650HX"
+      ],
+      [
+        "ram",
+        "16GB DDR5-5600"
+      ],
+      [
+        "storage",
+        "512GB NVMe SSD"
+      ],
+      [
+        "display",
+        "16\" FHD+ 165Hz"
+      ],
+      [
+        "gpu",
+        "NVIDIA GeForce RTX 5050 8GB GDDR7"
+      ],
+      [
+        "color",
+        "Jaeger Gray"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب ألعاب قوي بمعالج i7-14650HX وكرت RTX 5050 وشاشة 165Hz. جديد بالكرتونة مع كفالة سنة.",
+    "about_en": "A powerful gaming laptop with an i7-14650HX, RTX 5050 and a 165Hz display. New in the box with a 1-year warranty.",
+    "added": "2026-12-20"
+  },
+  {
+    "slug": "asus-rog-strix-g16-rtx5050",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS ROG Strix G16",
+    "price": 1364,
+    "old_price": 1394,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/asus-rog-strix-g16-2025.webp",
+    "card_specs": [
+      "Core i7-14650HX",
+      "RTX 5050 8GB",
+      "16GB / 1TB",
+      "16\" 165Hz"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Intel Core i7-14650HX"
+      ],
+      [
+        "ram",
+        "16GB DDR5"
+      ],
+      [
+        "storage",
+        "1TB NVMe SSD"
+      ],
+      [
+        "display",
+        "16\" FHD+ 165Hz"
+      ],
+      [
+        "gpu",
+        "NVIDIA GeForce RTX 5050 8GB"
+      ],
+      [
+        "color",
+        "Eclipse Gray"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب ROG للألعاب بمعالج i7-14650HX وكرت RTX 5050 وتخزين 1TB. جديد بالكرتونة مع كفالة سنة.",
+    "about_en": "A ROG gaming laptop with an i7-14650HX, RTX 5050 and 1TB storage. New in the box with a 1-year warranty.",
+    "added": "2026-12-20"
+  },
+  {
+    "slug": "asus-vivobook-15-i7-13620h",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS Vivobook 15",
+    "price": 714,
+    "old_price": 744,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/asus-vivobook-15-quiet-blue.webp",
+    "card_specs": [
+      "Core i7-13620H",
+      "16GB RAM",
+      "512GB SSD",
+      "15.6\" FHD"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Intel Core i7-13620H (10C/16T, up to 4.9GHz)"
+      ],
+      [
+        "ram",
+        "16GB DDR4"
+      ],
+      [
+        "storage",
+        "512GB NVMe SSD"
+      ],
+      [
+        "display",
+        "15.6\" FHD IPS anti-glare"
+      ],
+      [
+        "gpu",
+        "Intel UHD Graphics"
+      ],
+      [
+        "wifi",
+        "Wi-Fi 6E"
+      ],
+      [
+        "other",
+        "MIL-STD 810H"
+      ],
+      [
+        "color",
+        "Quiet Blue"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب عملي بمعالج i7-13620H و16GB رام وتصنيع متين بمعيار MIL-STD 810H. جديد بالكرتونة مع كفالة سنة.",
+    "about_en": "A capable everyday laptop with an i7-13620H, 16GB RAM and MIL-STD 810H durability. New in the box with a 1-year warranty.",
+    "added": "2026-12-20"
+  },
+  {
+    "slug": "asus-vivobook-14-ryzen-ai-5-330",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS Vivobook 14",
+    "price": 764,
+    "old_price": 794,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/asus-vivobook-14-platinum-gold.webp",
+    "card_specs": [
+      "Ryzen AI 5 330",
+      "16GB DDR5",
+      "512GB SSD",
+      "14\" FHD+"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "AMD Ryzen AI 5 330"
+      ],
+      [
+        "ram",
+        "16GB DDR5"
+      ],
+      [
+        "storage",
+        "512GB NVMe SSD"
+      ],
+      [
+        "display",
+        "14\" FHD+ IPS"
+      ],
+      [
+        "wifi",
+        "Wi-Fi 6"
+      ],
+      [
+        "keyboard",
+        "Copilot key"
+      ],
+      [
+        "color",
+        "Platinum Gold"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب خفيف بمعالج Ryzen AI 5 وزر Copilot ولون ذهبي. جديد بالكرتونة مع كفالة سنة.",
+    "about_en": "A light laptop with a Ryzen AI 5 processor, Copilot key and a gold finish. New in the box with a 1-year warranty.",
+    "added": "2026-12-20"
+  },
+  {
+    "slug": "asus-vivobook-14-flip-ultra7-256v",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS Vivobook 14 Flip",
+    "price": 1014,
+    "old_price": 1044,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/asus-vivobook-14-flip-matte-gray.webp",
+    "card_specs": [
+      "Core Ultra 7 256V",
+      "16GB LPDDR5X",
+      "512GB SSD",
+      "14\" OLED touch"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Intel Core Ultra 7 256V"
+      ],
+      [
+        "ram",
+        "16GB LPDDR5X"
+      ],
+      [
+        "storage",
+        "512GB PCIe 4.0 NVMe SSD"
+      ],
+      [
+        "display",
+        "14\" FHD+ OLED touch, HDR 500"
+      ],
+      [
+        "wifi",
+        "Wi-Fi 7"
+      ],
+      [
+        "battery",
+        "70Wh"
+      ],
+      [
+        "other",
+        "Stylus included"
+      ],
+      [
+        "color",
+        "Matte Gray"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب 2 في 1 بشاشة OLED تاتش تنقلب 360° مع قلم. جديد بالكرتونة مع كفالة سنة.",
+    "about_en": "A 2-in-1 laptop with a 360° OLED touch display and a stylus. New in the box with a 1-year warranty.",
+    "added": "2026-12-20"
+  },
+  {
+    "slug": "asus-vivobook-14-flip-ultra5-226v",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS Vivobook 14 Flip",
+    "price": 814,
+    "old_price": 844,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/asus-vivobook-14-flip-matte-gray.webp",
+    "card_specs": [
+      "Core Ultra 5 226V",
+      "16GB LPDDR5X",
+      "512GB SSD",
+      "14\" OLED touch"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Intel Core Ultra 5 226V"
+      ],
+      [
+        "ram",
+        "16GB LPDDR5X"
+      ],
+      [
+        "storage",
+        "512GB PCIe 4.0 NVMe SSD"
+      ],
+      [
+        "display",
+        "14\" FHD+ OLED touch, HDR 500"
+      ],
+      [
+        "wifi",
+        "Wi-Fi 7"
+      ],
+      [
+        "battery",
+        "70Wh"
+      ],
+      [
+        "other",
+        "Stylus included"
+      ],
+      [
+        "color",
+        "Matte Gray"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب 2 في 1 بشاشة OLED تاتش تنقلب 360° مع قلم. جديد بالكرتونة مع كفالة سنة.",
+    "about_en": "A 2-in-1 laptop with a 360° OLED touch display and a stylus. New in the box with a 1-year warranty.",
+    "added": "2026-12-20"
+  },
+  {
+    "slug": "asus-vivobook-14-snapdragon-x",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS Vivobook 14",
+    "price": 644,
+    "old_price": 674,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/asus-vivobook-14-cool-silver.webp",
+    "card_specs": [
+      "Snapdragon X",
+      "16GB LPDDR5X",
+      "512GB SSD",
+      "14\" WUXGA"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Qualcomm Snapdragon X X1-26-100"
+      ],
+      [
+        "ram",
+        "16GB LPDDR5X"
+      ],
+      [
+        "storage",
+        "512GB NVMe SSD"
+      ],
+      [
+        "display",
+        "14\" WUXGA (1920x1200) IPS"
+      ],
+      [
+        "color",
+        "Cool Silver"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب Copilot+ PC بمعالج Snapdragon X وبطارية تدوم طويلاً. جديد بالكرتونة مع كفالة سنة.",
+    "about_en": "A Copilot+ PC with a Snapdragon X processor. New in the box with a 1-year warranty.",
+    "added": "2026-12-20"
+  },
+  {
+    "slug": "asus-vivobook-14-ryzen-ai-7-445",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS Vivobook 14",
+    "price": 694,
+    "old_price": 724,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/asus-vivobook-14-platinum-gold.webp",
+    "card_specs": [
+      "Ryzen AI 7 445",
+      "16GB DDR5",
+      "512GB SSD",
+      "14\" WUXGA"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "AMD Ryzen AI 7 445 (6C/12T)"
+      ],
+      [
+        "ram",
+        "16GB DDR5"
+      ],
+      [
+        "storage",
+        "512GB NVMe SSD"
+      ],
+      [
+        "display",
+        "14\" WUXGA IPS"
+      ],
+      [
+        "color",
+        "Platinum Gold"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب خفيف بمعالج Ryzen AI 7 و16GB رام ولون ذهبي. جديد بالكرتونة مع كفالة سنة.",
+    "about_en": "A light laptop with a Ryzen AI 7 processor, 16GB RAM and a gold finish. New in the box with a 1-year warranty.",
+    "added": "2026-12-20"
+  },
+  {
+    "slug": "asus-vivobook-s16-ultra7-355",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS Vivobook S16",
+    "price": 1014,
+    "old_price": 1044,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/asus-vivobook-s16-cool-silver.webp",
+    "card_specs": [
+      "Core Ultra 7 355",
+      "16GB DDR5",
+      "512GB SSD",
+      "16\" OLED"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Intel Core Ultra 7 355"
+      ],
+      [
+        "ram",
+        "16GB DDR5"
+      ],
+      [
+        "storage",
+        "512GB NVMe SSD"
+      ],
+      [
+        "display",
+        "16\" WUXGA OLED"
+      ],
+      [
+        "color",
+        "Cool Silver"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب بشاشة OLED كبيرة 16 إنش ومعالج Core Ultra 7 الجديد. جديد بالكرتونة مع كفالة سنة.",
+    "about_en": "A 16-inch OLED laptop with the new Core Ultra 7 processor. New in the box with a 1-year warranty.",
+    "added": "2026-12-20"
+  },
+  {
+    "slug": "asus-vivobook-s16-core7-240h",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS Vivobook S16",
+    "price": 814,
+    "old_price": 844,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/asus-vivobook-s16-matte-gray.webp",
+    "card_specs": [
+      "Core 7 240H",
+      "16GB DDR5",
+      "512GB SSD",
+      "16\" 144Hz"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Intel Core 7 240H (10C/16T, up to 5.2GHz)"
+      ],
+      [
+        "ram",
+        "16GB DDR5"
+      ],
+      [
+        "storage",
+        "512GB NVMe SSD"
+      ],
+      [
+        "display",
+        "16\" FHD+ IPS 144Hz, anti-glare"
+      ],
+      [
+        "wifi",
+        "Wi-Fi 6"
+      ],
+      [
+        "battery",
+        "70Wh"
+      ],
+      [
+        "other",
+        "MIL-STD 810H"
+      ],
+      [
+        "color",
+        "Matte Gray"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب 16 إنش بشاشة 144Hz ومعالج Core 7 240H وبطارية 70Wh. جديد بالكرتونة مع كفالة سنة.",
+    "about_en": "A 16-inch 144Hz laptop with a Core 7 240H and a 70Wh battery. New in the box with a 1-year warranty.",
+    "added": "2026-12-20"
+  },
+  {
+    "slug": "asus-vivobook-15-x1504va",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS Vivobook 15 X1504VA",
+    "price": 454,
+    "old_price": 484,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/asus-vivobook-15-x1504va.webp",
+    "card_specs": [
+      "Core i3-1315U",
+      "8GB DDR4",
+      "512GB SSD",
+      "15.6\" FHD"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Intel Core i3-1315U (13th Gen), 6 cores / 8 threads, up to 4.5GHz, 10MB cache"
+      ],
+      [
+        "ram",
+        "8GB DDR4"
+      ],
+      [
+        "storage",
+        "512GB M.2 PCIe NVMe SSD"
+      ],
+      [
+        "display",
+        "15.6\" FHD (1920×1080) anti-glare"
+      ],
+      [
+        "gpu",
+        "Intel UHD Graphics (integrated)"
+      ],
+      [
+        "wifi",
+        "Wi-Fi 6E + Bluetooth 5.3"
+      ],
+      [
+        "os",
+        "Windows 11 Pro"
+      ],
+      [
+        "color",
+        "Quiet Blue"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب جديد بالكرتونة بمعالج Intel Core i3 من الجيل 13، رام 8GB وتخزين SSD 512GB، وشاشة 15.6 إنش FHD مضادة للانعكاس. اختيار عملي للدراسة والشغل المكتبي.",
+    "about_en": "A new-in-box laptop with a 13th Gen Intel Core i3, 8GB RAM, a 512GB SSD and a 15.6-inch FHD anti-glare display. A practical pick for study and office work.",
+    "added": "2026-12-20"
+  },
+  {
+    "slug": "asus-vivobook-15-core7-150u",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS Vivobook 15",
+    "price": 714,
+    "old_price": 744,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/asus-vivobook-15-cool-silver.webp",
+    "card_specs": [
+      "Core 7 150U",
+      "16GB DDR5",
+      "512GB SSD",
+      "15.6\" FHD"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Intel Core 7 150U"
+      ],
+      [
+        "ram",
+        "16GB DDR5"
+      ],
+      [
+        "storage",
+        "512GB NVMe SSD"
+      ],
+      [
+        "display",
+        "15.6\" FHD"
+      ],
+      [
+        "wifi",
+        "Wi-Fi 6, Bluetooth 5.2"
+      ],
+      [
+        "color",
+        "Cool Silver"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب عملي بمعالج Core 7 150U و16GB رام DDR5. جديد بالكرتونة مع كفالة سنة.",
+    "about_en": "A practical laptop with a Core 7 150U and 16GB DDR5. New in the box with a 1-year warranty.",
+    "added": "2026-12-20"
+  },
+  {
+    "slug": "asus-vivobook-15-core5-120u",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS Vivobook 15",
+    "price": 584,
+    "old_price": 614,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/asus-vivobook-15-cool-silver.webp",
+    "card_specs": [
+      "Core 5 120U",
+      "8GB DDR5",
+      "512GB SSD",
+      "15.6\" FHD"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Intel Core 5 120U"
+      ],
+      [
+        "ram",
+        "8GB DDR5"
+      ],
+      [
+        "storage",
+        "512GB NVMe SSD"
+      ],
+      [
+        "display",
+        "15.6\" FHD"
+      ],
+      [
+        "wifi",
+        "Wi-Fi 6, Bluetooth 5.2"
+      ],
+      [
+        "color",
+        "Cool Silver"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب عملي للدراسة والشغل بمعالج Core 5 120U. جديد بالكرتونة مع كفالة سنة.",
+    "about_en": "A practical laptop for study and work with a Core 5 120U. New in the box with a 1-year warranty.",
+    "added": "2026-12-20"
+  },
+  {
     "slug": "dell-latitude-5510",
     "status": "available",
     "category": "laptop",
@@ -2391,69 +3371,6 @@
     "added": "2026-10-16"
   },
   {
-    "slug": "asus-vivobook-15-x1504va",
-    "status": "sold",
-    "category": "laptop",
-    "condition": "new",
-    "condition_note_ar": "كفالة سنة",
-    "condition_note_en": "1-year warranty",
-    "name": "ASUS Vivobook 15 X1504VA",
-    "price": 449,
-    "old_price": 479,
-    "badge_ar": "",
-    "badge_en": "",
-    "image": "img/products/asus-vivobook-15-x1504va.webp",
-    "card_specs": [
-      "Core i3-1315U",
-      "8GB DDR4",
-      "512GB SSD",
-      "15.6\" FHD"
-    ],
-    "specs": [
-      [
-        "cpu",
-        "Intel Core i3-1315U (13th Gen), 6 cores / 8 threads, up to 4.5GHz, 10MB cache"
-      ],
-      [
-        "ram",
-        "8GB DDR4"
-      ],
-      [
-        "storage",
-        "512GB M.2 PCIe NVMe SSD"
-      ],
-      [
-        "display",
-        "15.6\" FHD (1920×1080) anti-glare"
-      ],
-      [
-        "gpu",
-        "Intel UHD Graphics (integrated)"
-      ],
-      [
-        "wifi",
-        "Wi-Fi 6E + Bluetooth 5.3"
-      ],
-      [
-        "os",
-        "Windows 11 Pro"
-      ],
-      [
-        "warranty",
-        "1 year"
-      ]
-    ],
-    "perks": [
-      "win11",
-      "office",
-      "gift",
-      "delivery"
-    ],
-    "about_ar": "لابتوب جديد بالكرتونة بمعالج Intel Core i3 من الجيل 13، رام 8GB وتخزين SSD 512GB، وشاشة 15.6 إنش FHD مضادة للانعكاس. اختيار عملي للدراسة والشغل المكتبي.",
-    "about_en": "A new-in-box laptop with a 13th Gen Intel Core i3, 8GB RAM, a 512GB SSD and a 15.6-inch FHD anti-glare display. A practical pick for study and office work.",
-    "added": "2026-10-16"
-  },
-  {
     "slug": "asus-rog-zephyrus-g14-oled",
     "status": "sold",
     "category": "laptop",
@@ -2577,65 +3494,6 @@
     ],
     "about_ar": "لابتوب أعمال بشاشة 16 إنش ومعالج Intel Core Ultra 7، مناسب للشغل والدراسة. جديد بالكرتونة مع كفالة سنة.",
     "about_en": "A 16-inch business laptop with an Intel Core Ultra 7, made for work and study. New in the box with a 1-year warranty.",
-    "added": "2026-10-11"
-  },
-  {
-    "slug": "asus-tuf-gaming-a15",
-    "status": "sold",
-    "category": "laptop",
-    "condition": "new",
-    "condition_note_ar": "كفالة سنة",
-    "condition_note_en": "1-year warranty",
-    "name": "ASUS TUF Gaming A15",
-    "price": 820,
-    "old_price": 850,
-    "badge_ar": "",
-    "badge_en": "",
-    "image": "img/products/asus-tuf-gaming-a15.webp",
-    "card_specs": [
-      "Ryzen 7 170",
-      "RTX 3050 4GB",
-      "8GB DDR5",
-      "15.6\" 144Hz"
-    ],
-    "specs": [
-      [
-        "cpu",
-        "AMD Ryzen 7 170 (8C/16T, up to 4.75GHz)"
-      ],
-      [
-        "ram",
-        "8GB DDR5"
-      ],
-      [
-        "storage",
-        "512GB PCIe 4.0 NVMe SSD"
-      ],
-      [
-        "display",
-        "15.6\" FHD IPS, 144Hz"
-      ],
-      [
-        "gpu",
-        "NVIDIA GeForce RTX 3050 4GB GDDR6"
-      ],
-      [
-        "keyboard",
-        "Backlit RGB keyboard"
-      ],
-      [
-        "warranty",
-        "1 year"
-      ]
-    ],
-    "perks": [
-      "win11",
-      "office",
-      "gift",
-      "delivery"
-    ],
-    "about_ar": "لابتوب ألعاب بسعر مناسب بشاشة 144Hz وكرت RTX 3050. جديد بالكرتونة مع كفالة سنة.",
-    "about_en": "An affordable gaming laptop with a 144Hz display and an RTX 3050. New in the box with a 1-year warranty.",
     "added": "2026-10-11"
   },
   {
