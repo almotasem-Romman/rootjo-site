@@ -28,6 +28,22 @@
 
 ## Devices in stock (updated 2026-12-20, prices in Jordanian dinars)
 
+- [ASUS TUF Gaming F16](https://rootjo.com/p/asus-tuf-gaming-f16-core5-210h): 844 JD (was 874 JD), New in box, 1-year warranty. Intel Core 5 210H, 8GB DDR5, 512GB NVMe SSD, 16" FHD+ 144Hz
+- [ASUS TUF Gaming A15](https://rootjo.com/p/asus-tuf-gaming-a15-ryzen7-8845hs): 914 JD (was 944 JD), New in box, 1-year warranty. AMD Ryzen 7 8845HS, 16GB DDR5, 512GB NVMe SSD, 15.6" FHD 144Hz
+- [ASUS TUF Gaming A15](https://rootjo.com/p/asus-tuf-gaming-a15): 814 JD (was 844 JD), New in box, 1-year warranty. AMD Ryzen 7 170 (8C/16T, up to 4.75GHz), 8GB DDR5, 512GB PCIe 4.0 NVMe SSD, 15.6" FHD IPS, 144Hz
+- [ASUS TUF Gaming F16](https://rootjo.com/p/asus-tuf-gaming-f16-i7-14650hx-rtx5050): 1284 JD (was 1314 JD), New in box, 1-year warranty. Intel Core i7-14650HX, 16GB DDR5-5600, 512GB NVMe SSD, 16" FHD+ 165Hz
+- [ASUS ROG Strix G16](https://rootjo.com/p/asus-rog-strix-g16-rtx5050): 1364 JD (was 1394 JD), New in box, 1-year warranty. Intel Core i7-14650HX, 16GB DDR5, 1TB NVMe SSD, 16" FHD+ 165Hz
+- [ASUS Vivobook 15](https://rootjo.com/p/asus-vivobook-15-i7-13620h): 714 JD (was 744 JD), New in box, 1-year warranty. Intel Core i7-13620H (10C/16T, up to 4.9GHz), 16GB DDR4, 512GB NVMe SSD, 15.6" FHD IPS anti-glare
+- [ASUS Vivobook 14](https://rootjo.com/p/asus-vivobook-14-ryzen-ai-5-330): 764 JD (was 794 JD), New in box, 1-year warranty. AMD Ryzen AI 5 330, 16GB DDR5, 512GB NVMe SSD, 14" FHD+ IPS
+- [ASUS Vivobook 14 Flip](https://rootjo.com/p/asus-vivobook-14-flip-ultra7-256v): 1014 JD (was 1044 JD), New in box, 1-year warranty. Intel Core Ultra 7 256V, 16GB LPDDR5X, 512GB PCIe 4.0 NVMe SSD, 14" FHD+ OLED touch, HDR 500
+- [ASUS Vivobook 14 Flip](https://rootjo.com/p/asus-vivobook-14-flip-ultra5-226v): 814 JD (was 844 JD), New in box, 1-year warranty. Intel Core Ultra 5 226V, 16GB LPDDR5X, 512GB PCIe 4.0 NVMe SSD, 14" FHD+ OLED touch, HDR 500
+- [ASUS Vivobook 14](https://rootjo.com/p/asus-vivobook-14-snapdragon-x): 644 JD (was 674 JD), New in box, 1-year warranty. Qualcomm Snapdragon X X1-26-100, 16GB LPDDR5X, 512GB NVMe SSD, 14" WUXGA (1920x1200) IPS
+- [ASUS Vivobook 14](https://rootjo.com/p/asus-vivobook-14-ryzen-ai-7-445): 694 JD (was 724 JD), New in box, 1-year warranty. AMD Ryzen AI 7 445 (6C/12T), 16GB DDR5, 512GB NVMe SSD, 14" WUXGA IPS
+- [ASUS Vivobook S16](https://rootjo.com/p/asus-vivobook-s16-ultra7-355): 1014 JD (was 1044 JD), New in box, 1-year warranty. Intel Core Ultra 7 355, 16GB DDR5, 512GB NVMe SSD, 16" WUXGA OLED
+- [ASUS Vivobook S16](https://rootjo.com/p/asus-vivobook-s16-core7-240h): 814 JD (was 844 JD), New in box, 1-year warranty. Intel Core 7 240H (10C/16T, up to 5.2GHz), 16GB DDR5, 512GB NVMe SSD, 16" FHD+ IPS 144Hz, anti-glare
+- [ASUS Vivobook 15 X1504VA](https://rootjo.com/p/asus-vivobook-15-x1504va): 454 JD (was 484 JD), New in box, 1-year warranty. Intel Core i3-1315U (13th Gen), 6 cores / 8 threads, up to 4.5GHz, 10MB cache, 8GB DDR4, 512GB M.2 PCIe NVMe SSD, 15.6" FHD (1920×1080) anti-glare
+- [ASUS Vivobook 15](https://rootjo.com/p/asus-vivobook-15-core7-150u): 714 JD (was 744 JD), New in box, 1-year warranty. Intel Core 7 150U, 16GB DDR5, 512GB NVMe SSD, 15.6" FHD
+- [ASUS Vivobook 15](https://rootjo.com/p/asus-vivobook-15-core5-120u): 584 JD (was 614 JD), New in box, 1-year warranty. Intel Core 5 120U, 8GB DDR5, 512GB NVMe SSD, 15.6" FHD
 - [Dell Latitude 5510](https://rootjo.com/p/dell-latitude-5510): 330 JD (was 360 JD), Used, 2-month warranty. Intel Core i7-10810U (6 cores, up to 4.9GHz), 16GB, 512GB NVMe SSD, 15.6" FHD (1920x1080)
 - [Autodesk 3ds Max 1-Year Subscription](https://rootjo.com/p/autodesk-3ds-max-1-year): 18 JD (was 48 JD), Digital license. Autodesk 3ds Max, 1-year subscription, 1 person, Original subscription, activated by an invite sent to your own email
 - [Autodesk Maya 1-Year Subscription](https://rootjo.com/p/autodesk-maya-1-year): 18 JD (was 48 JD), Digital license. Autodesk Maya, 1-year subscription, 1 person, Original subscription, activated by an invite sent to your own email
