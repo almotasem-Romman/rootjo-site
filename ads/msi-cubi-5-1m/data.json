@@ -1,0 +1,81 @@
+{
+ "brand": "<span style=\"font:800 26px/1 Poppins;letter-spacing:.06em\">MSI</span>",
+ "model": "MSI Cubi 5<br><em>1M Mini PC</em>",
+ "sub": "Intel® Core™ 3 · Thunderbolt™ 4",
+ "specs": [
+  {
+   "icon": "cpu",
+   "label": "CPU",
+   "value": "Intel® Core™ 3 100U (6C/8T, 4.7GHz)"
+  },
+  {
+   "icon": "ram",
+   "label": "RAM",
+   "value": "8GB DDR5-5200"
+  },
+  {
+   "icon": "ssd",
+   "label": "Storage",
+   "value": "SSD 512GB NVMe"
+  },
+  {
+   "icon": "gpu",
+   "label": "GPU",
+   "value": "Intel® Graphics"
+  },
+  {
+   "icon": "port",
+   "label": "Ports",
+   "value": "Thunderbolt™ 4 · Dual LAN 2.5G + 1G"
+  },
+  {
+   "icon": "wifi",
+   "label": "Wireless",
+   "value": "Wi-Fi 6E · Bluetooth 5.3"
+  },
+  {
+   "icon": "shield",
+   "label": "Warranty",
+   "value": "3 Year Warranty"
+  }
+ ],
+ "extras": [
+  {
+   "icon": "win",
+   "t": "Windows 11 Pro",
+   "s": "نسخة أصلية"
+  },
+  {
+   "icon": "office",
+   "t": "MS Office Pro Plus",
+   "s": "نسخة أصلية"
+  },
+  {
+   "icon": "gift",
+   "t": "هدية مجانية",
+   "s": "ماوس لاسلكي"
+  },
+  {
+   "icon": "truck",
+   "t": "توصيل لكل المملكة",
+   "s": "الدفع بعد الاستلام والمعاينة"
+  }
+ ],
+ "price": "444",
+ "old": "474",
+ "rib_t": "جديد بالكرتونة",
+ "rib_s": "كفالة 3 سنوات",
+ "contact": "للاستفسار والتواصل",
+ "handle": "@rootcomputers",
+ "wa": "0799167971",
+ "tel": "0791851390",
+ "wm": "",
+ "brand_bg": "#E60012",
+ "layout": {
+  "lap_w": 560,
+  "lap_x": 40,
+  "lap_y": 420,
+  "card_x": 668,
+  "spv": 13.0
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "brand": "<span style=\"font:800 26px/1 Poppins;letter-spacing:.06em\">MSI</span>",
+ "model": "MSI PRO<br><em>MP225 E12VL</em>",
+ "sub": "22\" FHD 120Hz Monitor",
+ "specs": [
+  {
+   "icon": "screen",
+   "label": "Screen",
+   "value": "21.45\" FHD (1920x1080) VA"
+  },
+  {
+   "icon": "hz",
+   "label": "Refresh Rate",
+   "value": "120Hz · 1ms MPRT · Adaptive-Sync"
+  },
+  {
+   "icon": "color",
+   "label": "Color",
+   "value": "100% sRGB · 4000:1 · 300 nits"
+  },
+  {
+   "icon": "hdmi",
+   "label": "Video Ports",
+   "value": "HDMI 1.4b · VGA"
+  },
+  {
+   "icon": "adj",
+   "label": "Stand",
+   "value": "Tilt Stand · VESA Mount"
+  },
+  {
+   "icon": "shield",
+   "label": "Warranty",
+   "value": "2 Year Warranty"
+  }
+ ],
+ "extras": [
+  {
+   "icon": "hz",
+   "t": "<span style=\"font-family:Poppins\">120Hz</span>",
+   "s": "حركة سلسة ومريحة"
+  },
+  {
+   "icon": "color",
+   "t": "<span style=\"font-family:Poppins\">100% sRGB</span>",
+   "s": "ألوان دقيقة وتباين عالي"
+  },
+  {
+   "icon": "eye",
+   "t": "Eye Comfort",
+   "s": "بدون وميض · ضوء أزرق أقل"
+  },
+  {
+   "icon": "truck",
+   "t": "توصيل لكل المملكة",
+   "s": "الدفع بعد الاستلام والمعاينة"
+  }
+ ],
+ "price": "70",
+ "old": "100",
+ "rib_t": "جديدة بالكرتونة",
+ "rib_s": "كفالة سنتين",
+ "contact": "للاستفسار والتواصل",
+ "handle": "@rootcomputers",
+ "wa": "0799167971",
+ "tel": "0791851390",
+ "wm": "",
+ "brand_bg": "#E60012",
+ "layout": {
+  "lap_w": 600,
+  "lap_x": 30,
+  "lap_y": 335,
+  "card_x": 662,
+  "spv": 12.8
+ }
+}

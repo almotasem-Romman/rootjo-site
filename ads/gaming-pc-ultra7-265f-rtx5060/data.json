@@ -1,0 +1,90 @@
+{
+ "brand": "<span style=\"background:#0068B5;padding:7px 12px;border-radius:6px;font:700 18px/1 Poppins;letter-spacing:.01em\">intel<span style=\"color:#00C7FD\">.</span> <span style=\"font-weight:500\">CORE ULTRA 7</span></span><span style=\"background:#76B900;padding:7px 12px;border-radius:6px;font:800 18px/1 Poppins;letter-spacing:.02em\">GEFORCE RTX™</span>",
+ "model": "Gaming PC<br><em>Ultra 7 · RTX 5060</em>",
+ "sub": "Intel® Core™ Ultra 7 265F · RTX™ 5060 8GB",
+ "specs": [
+  {
+   "icon": "cpu",
+   "label": "CPU",
+   "value": "Intel® Core™ Ultra 7 265F (20 Cores, 5.3GHz)"
+  },
+  {
+   "icon": "gpu",
+   "label": "GPU",
+   "value": "NVIDIA® RTX™ 5060 8GB GDDR7"
+  },
+  {
+   "icon": "ram",
+   "label": "RAM",
+   "value": "16GB DDR5 6000MHz FURY RGB"
+  },
+  {
+   "icon": "ssd",
+   "label": "Storage",
+   "value": "SSD 1TB NV3 (6000MB/s)"
+  },
+  {
+   "icon": "fan",
+   "label": "Cooling",
+   "value": "RGB Air Cooling"
+  },
+  {
+   "icon": "case",
+   "label": "Case",
+   "value": "RGB ATX · 4x 120mm Fans"
+  },
+  {
+   "icon": "bolt",
+   "label": "Power",
+   "value": "700W 80 Plus Bronze"
+  },
+  {
+   "icon": "shield",
+   "label": "Warranty",
+   "value": "1 Year Warranty"
+  }
+ ],
+ "extras": [
+  {
+   "icon": "win",
+   "t": "Windows 11 Pro",
+   "s": "نسخة أصلية"
+  },
+  {
+   "icon": "office",
+   "t": "MS Office Pro Plus",
+   "s": "نسخة أصلية"
+  },
+  {
+   "icon": "gift",
+   "t": "هدية مجانية",
+   "s": "ماوس لاسلكي"
+  },
+  {
+   "icon": "truck",
+   "t": "توصيل لكل المملكة",
+   "s": "الدفع بعد الاستلام والمعاينة"
+  }
+ ],
+ "price": "1414",
+ "old": "1444",
+ "rib_t": "جديد بالكرتونة",
+ "rib_s": "كفالة سنة",
+ "contact": "للاستفسار والتواصل",
+ "handle": "@rootcomputers",
+ "wa": "0799167971",
+ "tel": "0791851390",
+ "wm": "",
+ "brand_bg": "none",
+ "layout": {
+  "lap_w": 430,
+  "lap_x": 90,
+  "lap_y": 352,
+  "card_x": 650,
+  "card_y": 262,
+  "spv": 13,
+  "sp_pad": 7,
+  "price_y": 850,
+  "model_fs": 54
+ }
+}

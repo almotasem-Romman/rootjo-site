@@ -1,0 +1,76 @@
+{
+ "brand": "<span style=\"font:800 30px/1 Poppins;letter-spacing:.04em\">D<span style=\"display:inline-block;transform:rotate(-25deg)\">E</span>LL</span>",
+ "model": "Dell Pro<br><em>E2725HM</em>",
+ "sub": "27\" FHD 100Hz IPS Monitor",
+ "specs": [
+  {
+   "icon": "screen",
+   "label": "Screen",
+   "value": "27\" FHD (1920x1080) IPS"
+  },
+  {
+   "icon": "hz",
+   "label": "Refresh Rate",
+   "value": "100Hz · 5ms (Fast)"
+  },
+  {
+   "icon": "color",
+   "label": "Picture",
+   "value": "300 nits · 1000:1 · Anti-glare"
+  },
+  {
+   "icon": "hdmi",
+   "label": "Video Ports",
+   "value": "HDMI 1.4 · DP 1.2 · VGA"
+  },
+  {
+   "icon": "adj",
+   "label": "Stand",
+   "value": "Tilt Stand · VESA Mount"
+  },
+  {
+   "icon": "shield",
+   "label": "Warranty",
+   "value": "3 Year Warranty"
+  }
+ ],
+ "extras": [
+  {
+   "icon": "hz",
+   "t": "IPS 100Hz",
+   "s": "حركة أنعم من شاشات <span style=\"font-family:Poppins\">60Hz</span>"
+  },
+  {
+   "icon": "hdmi",
+   "t": "3 منافذ عرض",
+   "s": "<span style=\"font-family:Poppins\">HDMI · DP · VGA</span>"
+  },
+  {
+   "icon": "eye",
+   "t": "Eye Comfort",
+   "s": "بدون وميض · ضوء أزرق أقل"
+  },
+  {
+   "icon": "truck",
+   "t": "توصيل لكل المملكة",
+   "s": "الدفع بعد الاستلام والمعاينة"
+  }
+ ],
+ "price": "120",
+ "old": "150",
+ "rib_t": "جديدة بالكرتونة",
+ "rib_s": "كفالة 3 سنوات",
+ "contact": "للاستفسار والتواصل",
+ "handle": "@rootcomputers",
+ "wa": "0799167971",
+ "tel": "0791851390",
+ "wm": "",
+ "brand_bg": "#0076CE",
+ "layout": {
+  "lap_w": 600,
+  "lap_x": 30,
+  "lap_y": 335,
+  "card_x": 662,
+  "spv": 12.8
+ }
+}

@@ -18,6 +18,10 @@ FS = _fonts()
 L = D.get('layout', {})
 
 ICON = {
+    'fan': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4C11 7 12.5 4.5 15 4.6M13.6 12.8c3.3 1.1 4.3 3.8 2.8 5.8M10.6 12.9c-2.6 2.3-5.5 1.9-6.4-.4"/>',
+    'case': '<rect x="6" y="2.5" width="12" height="19" rx="1.5"/><circle cx="12" cy="9" r="2.6"/><circle cx="12" cy="15.5" r="2.6"/><path d="M8.5 5h7"/>',
+    'port': '<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 11h2M11 11h2M15 11h2M7 14h10"/>',
+    'spk': '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>',
     'hz': '<path d="M3 12h3l2-6 4 12 3-9 2 3h4"/>',
     'usbc': '<rect x="3" y="8.5" width="18" height="7" rx="3.5"/><path d="M7.5 12h9"/>',
     'usb': '<path d="M12 3v14"/><path d="M9 6l3-3 3 3"/><path d="M12 13l-4-2V8"/><path d="M12 11l4-2V7"/><rect x="7" y="6.5" width="2" height="2"/><circle cx="16" cy="6.5" r="1"/><circle cx="12" cy="19" r="2"/>',
