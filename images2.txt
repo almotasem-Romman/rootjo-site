@@ -88,3 +88,4 @@ msi-cubi5-1m https://images.gts.jo/cache/catalog/2025/Desktops/Cubi-5-1M/11-1200
 gts-storm2-case https://images.gts.jo/cache/catalog/2026/Desktop/Case/Storm-2/1753156158908227-1200x1200.jpg biggest
 gts-gaming-g5 https://images.gts.jo/cache/catalog/2025/Qanaze/Desktops-2025/gaming-2025/GTS-5/2cccccccccccscccccccccccccx-1200x1200-1200x1200.png rawalpha
 gts-gaming-g4b https://images.gts.jo/cache/catalog/A2024/customized/gts-20/Screenshot-2024-08-21-114214-1200x1200.png rawalpha
+# rerun desktops 1797875894
