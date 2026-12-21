@@ -1,0 +1,76 @@
+{
+ "brand": "<span style=\"display:inline-block;background:#E2231A;color:#fff;font:700 24px/1 Poppins;padding:9px 13px;letter-spacing:.01em\">Lenovo</span>",
+ "model": "ThinkVision<br><em>S27-4e</em>",
+ "sub": "27\" FHD 100Hz IPS Monitor",
+ "specs": [
+  {
+   "icon": "screen",
+   "label": "Screen",
+   "value": "27\" FHD (1920x1080) IPS"
+  },
+  {
+   "icon": "hz",
+   "label": "Refresh Rate",
+   "value": "100Hz · 4ms (Extreme)"
+  },
+  {
+   "icon": "color",
+   "label": "Color",
+   "value": "99% sRGB · 1500:1 · 250 nits"
+  },
+  {
+   "icon": "hdmi",
+   "label": "Video Ports",
+   "value": "HDMI 1.4 · VGA"
+  },
+  {
+   "icon": "adj",
+   "label": "Stand",
+   "value": "Tilt Stand · VESA Mount"
+  },
+  {
+   "icon": "shield",
+   "label": "Warranty",
+   "value": "3 Year Warranty"
+  }
+ ],
+ "extras": [
+  {
+   "icon": "hz",
+   "t": "IPS 100Hz",
+   "s": "حركة أنعم من شاشات <span style=\"font-family:Poppins\">60Hz</span>"
+  },
+  {
+   "icon": "color",
+   "t": "99% sRGB",
+   "s": "ألوان دقيقة للشغل والدراسة"
+  },
+  {
+   "icon": "eye",
+   "t": "Eye Comfort",
+   "s": "بدون وميض · ضوء أزرق أقل"
+  },
+  {
+   "icon": "truck",
+   "t": "توصيل لكل المملكة",
+   "s": "الدفع بعد الاستلام والمعاينة"
+  }
+ ],
+ "price": "110",
+ "old": "140",
+ "rib_t": "جديدة بالكرتونة",
+ "rib_s": "كفالة 3 سنوات",
+ "contact": "للاستفسار والتواصل",
+ "handle": "@rootcomputers",
+ "wa": "0799167971",
+ "tel": "0791851390",
+ "wm": "",
+ "brand_bg": "#E2231A",
+ "layout": {
+  "lap_w": 575,
+  "lap_x": 36,
+  "lap_y": 350,
+  "card_x": 662,
+  "spv": 13.0
+ }
+}

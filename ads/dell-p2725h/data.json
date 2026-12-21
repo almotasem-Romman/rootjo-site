@@ -1,0 +1,81 @@
+{
+ "brand": "<span style=\"font:800 30px/1 Poppins;letter-spacing:.04em\">D<span style=\"display:inline-block;transform:rotate(-25deg)\">E</span>LL</span>",
+ "model": "Dell<br><em>P2725H</em>",
+ "sub": "27\" FHD 100Hz IPS Monitor",
+ "specs": [
+  {
+   "icon": "screen",
+   "label": "Screen",
+   "value": "27\" FHD (1920x1080) IPS"
+  },
+  {
+   "icon": "hz",
+   "label": "Refresh Rate",
+   "value": "100Hz · 5ms (Fast)"
+  },
+  {
+   "icon": "color",
+   "label": "Color",
+   "value": "99% sRGB · 1500:1 · 300 nits"
+  },
+  {
+   "icon": "hdmi",
+   "label": "Video Ports",
+   "value": "HDMI 1.4 · DP 1.2 · VGA"
+  },
+  {
+   "icon": "usb",
+   "label": "USB Hub",
+   "value": "USB-C (15W PD) · 3x USB-A 5Gbps"
+  },
+  {
+   "icon": "adj",
+   "label": "Stand",
+   "value": "Height · Tilt · Swivel · Pivot"
+  },
+  {
+   "icon": "shield",
+   "label": "Warranty",
+   "value": "3 Year Warranty"
+  }
+ ],
+ "extras": [
+  {
+   "icon": "adj",
+   "t": "ستاند كامل الحركة",
+   "s": "ارتفاع · ميلان · دوران · عمودي"
+  },
+  {
+   "icon": "usb",
+   "t": "USB Hub",
+   "s": "منفذ <span style=\"font-family:Poppins\">USB-C</span> بشحن <span style=\"font-family:Poppins\">15W</span> + منافذ إضافية"
+  },
+  {
+   "icon": "eye",
+   "t": "Eye Comfort",
+   "s": "بدون وميض · ضوء أزرق أقل"
+  },
+  {
+   "icon": "truck",
+   "t": "توصيل لكل المملكة",
+   "s": "الدفع بعد الاستلام والمعاينة"
+  }
+ ],
+ "price": "175",
+ "old": "205",
+ "rib_t": "جديدة بالكرتونة",
+ "rib_s": "كفالة 3 سنوات",
+ "contact": "للاستفسار والتواصل",
+ "handle": "@rootcomputers",
+ "wa": "0799167971",
+ "tel": "0791851390",
+ "wm": "",
+ "brand_bg": "#0076CE",
+ "layout": {
+  "lap_w": 600,
+  "lap_x": 30,
+  "lap_y": 330,
+  "card_x": 662,
+  "spv": 12.6
+ }
+}

@@ -18,6 +18,13 @@ FS = _fonts()
 L = D.get('layout', {})
 
 ICON = {
+    'hz': '<path d="M3 12h3l2-6 4 12 3-9 2 3h4"/>',
+    'usbc': '<rect x="3" y="8.5" width="18" height="7" rx="3.5"/><path d="M7.5 12h9"/>',
+    'usb': '<path d="M12 3v14"/><path d="M9 6l3-3 3 3"/><path d="M12 13l-4-2V8"/><path d="M12 11l4-2V7"/><rect x="7" y="6.5" width="2" height="2"/><circle cx="16" cy="6.5" r="1"/><circle cx="12" cy="19" r="2"/>',
+    'adj': '<rect x="4" y="3" width="16" height="10" rx="1.5"/><path d="M12 13v6M8 21h8"/><path d="M20 16v5M18.5 17.5L20 16l1.5 1.5M18.5 19.5L20 21l1.5-1.5"/>',
+    'eye': '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    'color': '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-1.9-.5-1.1.3-2.1 1.5-2.1H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>',
+    'hdmi': '<path d="M3 8h18v5l-3 3H6l-3-3z"/><path d="M7 11h10"/>',
  'user': '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
  'cloud': '<path d="M7 18h10.5a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.3 10.1 4 4 0 0 0 7 18z"/>',
  'cal': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
