@@ -4189,6 +4189,124 @@
     "added": "2026-10-11"
   },
   {
+    "slug": "dell-p2725h",
+    "status": "available",
+    "category": "monitor",
+    "condition": "new",
+    "condition_note_ar": "كفالة 3 سنوات",
+    "condition_note_en": "3-year warranty",
+    "name": "Dell P2725H",
+    "brand": "Dell",
+    "price": 175,
+    "old_price": 205,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/dell-p2725h.webp",
+    "card_specs": [
+      "27\" FHD IPS",
+      "100Hz · 5ms",
+      "USB hub · USB-C 15W",
+      "Height · Pivot stand"
+    ],
+    "specs": [
+      [
+        "display",
+        "27\" FHD (1920×1080) IPS"
+      ],
+      [
+        "refresh",
+        "100Hz, 5ms (fast mode)"
+      ],
+      [
+        "colors",
+        "99% sRGB, 1500:1, 300 nits"
+      ],
+      [
+        "ports",
+        "HDMI 1.4, DisplayPort 1.2, VGA"
+      ],
+      [
+        "usbhub",
+        "USB-C (15W PD), 3× USB-A 5Gbps"
+      ],
+      [
+        "eyecare",
+        "Flicker-free, low blue light"
+      ],
+      [
+        "mount",
+        "Height, tilt, swivel, pivot · VESA"
+      ],
+      [
+        "warranty",
+        "3 years"
+      ]
+    ],
+    "perks": [
+      "delivery"
+    ],
+    "about_ar": "شاشة Dell بحجم 27 إنش جديدة بالكرتونة، IPS بدقة FHD وتردد 100Hz وألوان 99% sRGB، مع USB Hub فيه منفذ USB-C بشحن 15W، وستاند كامل الحركة (ارتفاع، ميلان، دوران، عمودي). بكفالة 3 سنوات.",
+    "about_en": "A new-in-box 27-inch Dell monitor: FHD IPS at 100Hz with 99% sRGB, a USB hub with a 15W USB-C port, and a fully adjustable stand (height, tilt, swivel, pivot). 3-year warranty.",
+    "added": "2026-12-21"
+  },
+  {
+    "slug": "lenovo-thinkvision-s27-4e",
+    "status": "available",
+    "category": "monitor",
+    "condition": "new",
+    "condition_note_ar": "كفالة 3 سنوات",
+    "condition_note_en": "3-year warranty",
+    "name": "Lenovo ThinkVision S27-4e",
+    "brand": "Lenovo",
+    "price": 110,
+    "old_price": 140,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/lenovo-thinkvision-s27-4e.webp",
+    "card_specs": [
+      "27\" FHD IPS",
+      "100Hz · 4ms",
+      "99% sRGB",
+      "HDMI · VGA"
+    ],
+    "specs": [
+      [
+        "display",
+        "27\" FHD (1920×1080) IPS"
+      ],
+      [
+        "refresh",
+        "100Hz, 4ms (extreme mode)"
+      ],
+      [
+        "colors",
+        "99% sRGB, 1500:1, 250 nits"
+      ],
+      [
+        "ports",
+        "HDMI 1.4, VGA"
+      ],
+      [
+        "eyecare",
+        "Flicker-free, low blue light"
+      ],
+      [
+        "mount",
+        "Tilt stand · VESA"
+      ],
+      [
+        "warranty",
+        "3 years"
+      ]
+    ],
+    "perks": [
+      "delivery"
+    ],
+    "about_ar": "شاشة Lenovo ThinkVision بحجم 27 إنش جديدة بالكرتونة، IPS بدقة FHD وتردد 100Hz وألوان 99% sRGB، ومريحة للعين. خيار اقتصادي للشغل والدراسة، بكفالة 3 سنوات.",
+    "about_en": "A new-in-box 27-inch Lenovo ThinkVision monitor: FHD IPS at 100Hz with 99% sRGB, easy on the eyes. A budget pick for work and study, with a 3-year warranty.",
+    "added": "2026-12-21"
+  },
+  {
     "slug": "msi-mag-276cf-e20",
     "status": "sold",
     "category": "monitor",
