@@ -83,3 +83,8 @@ msi-mp225-e12vl https://images.icecat.biz/img/gallery/e930cb09120f8b203d58b5ca4f
 lenovo-t24-40 https://psref.lenovo.com/syspool/Sys/Image/ThinkVision/ThinkVision_T24_40/ThinkVision_T24_40_CT1_01.png rawalpha
 dell-e2725hm-raw https://images.icecat.biz/img/gallery/09c1384be741f5f6b8a9ca87bef1a9cb8ff5f902.jpg rawalpha noup
 msi-mp225-raw https://images.icecat.biz/img/gallery/e930cb09120f8b203d58b5ca4f2373882b09f509.jpg rawalpha noup
+hp-prodesk2-g1i https://images.gts.jo/cache/catalog/2026/Desktop/HP-/ProDesk-2-Tower-G1i-E/Rauru_HP_ProDesk_2_Tower_G1i_Desktop_PC_JetBlack_nonODD_Catalog_TransparentBG_FrontLeft_4212425-1200x1200.png rawalpha
+msi-cubi5-1m https://images.gts.jo/cache/catalog/2025/Desktops/Cubi-5-1M/11-1200x1200.png rawalpha
+gts-storm2-case https://images.gts.jo/cache/catalog/2026/Desktop/Case/Storm-2/1753156158908227-1200x1200.jpg biggest
+gts-gaming-g5 https://images.gts.jo/cache/catalog/2025/Qanaze/Desktops-2025/gaming-2025/GTS-5/2cccccccccccscccccccccccccx-1200x1200-1200x1200.png rawalpha
+gts-gaming-g4b https://images.gts.jo/cache/catalog/A2024/customized/gts-20/Screenshot-2024-08-21-114214-1200x1200.png rawalpha
