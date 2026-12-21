@@ -81,3 +81,5 @@ dell-e2725hm https://images.icecat.biz/img/gallery/09c1384be741f5f6b8a9ca87bef1a
 asus-pa278qgv https://images.icecat.biz/img/gallery/14c6f6f166eba99cbe6e6c9de1383349cb418d97.jpg biggest fill
 msi-mp225-e12vl https://images.icecat.biz/img/gallery/e930cb09120f8b203d58b5ca4f2373882b09f509.jpg biggest fill
 lenovo-t24-40 https://psref.lenovo.com/syspool/Sys/Image/ThinkVision/ThinkVision_T24_40/ThinkVision_T24_40_CT1_01.png rawalpha
+dell-e2725hm-raw https://images.icecat.biz/img/gallery/09c1384be741f5f6b8a9ca87bef1a9cb8ff5f902.jpg rawalpha noup
+msi-mp225-raw https://images.icecat.biz/img/gallery/e930cb09120f8b203d58b5ca4f2373882b09f509.jpg rawalpha noup
