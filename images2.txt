@@ -75,3 +75,5 @@ asus-x1407q-silver https://dlcdnwebimgs.asus.com/gain/8157ce6a-43bb-4756-9c2b-93
 asus-s3607-silver https://dlcdnwebimgs.asus.com/gain/113f30d4-465a-48f4-9cf6-28b3dbee393a/ rawalpha
 asus-s3607-mattegray https://dlcdnwebimgs.asus.com/gain/6fb51bf9-dd2b-4e20-b6a8-04da26e2fb40/ rawalpha
 asus-x1504-coolsilver https://dlcdnwebimgs.asus.com/gain/749f4ca8-435c-4a3e-b24f-d05e8e96603c/ rawalpha
+dell-p2725h https://images.icecat.biz/img/gallery/15072ad69b98347d337231ea4472b2b1c3a8c336.jpg biggest fill
+lenovo-s27-4e https://psref.lenovo.com/syspool/Sys/Image/ThinkVision/ThinkVision_S27_4e/ThinkVision_S27_4e_CT1_01.png rawalpha
