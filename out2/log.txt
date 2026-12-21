@@ -48,3 +48,9 @@ OK msi-mp225-e12vl x1 -> (1600, 1271)
 OK lenovo-t24-40 rawalpha -> (1600, 1526)
 OK dell-e2725hm-raw rawalpha -> (1600, 1376)
 OK msi-mp225-raw rawalpha -> (1600, 1600)
+OK hp-prodesk2-g1i rawalpha -> (786, 1200)
+OK msi-cubi5-1m rawalpha -> (1189, 833)
+FAIL gts-storm2-case OpenCV(5.1.0) /io/opencv/modules/dnn/src/onnx/onnx_importer2.cpp:745: error: (-215:Assertion failed) model_proto.has_graph() in function 'parseModel'
+
+OK gts-gaming-g5 rawalpha -> (1200, 1200)
+OK gts-gaming-g4b rawalpha -> (1126, 1200)
