@@ -4056,7 +4056,7 @@
   },
   {
     "slug": "gaming-pc-ryzen5-5500-rtx3050",
-    "status": "available",
+    "status": "hidden",
     "category": "desktop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -4124,7 +4124,7 @@
   },
   {
     "slug": "gaming-pc-i5-14400f-rtx5060ti",
-    "status": "available",
+    "status": "hidden",
     "category": "desktop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -4252,11 +4252,11 @@
     ],
     "about_ar": "كمبيوتر مكتبي HP ProDesk 2 بمعالج Core i3-14100 الجيل 14 ورام 8GB DDR5 وتخزين 512GB، مع Wi-Fi 6 وكيبورد وماوس HP. للشغل المكتبي والدراسة. جديد بالكرتونة بكفالة سنة.",
     "about_en": "An HP ProDesk 2 desktop with a 14th Gen Core i3-14100, 8GB DDR5 and a 512GB SSD, with Wi-Fi 6 and an HP keyboard and mouse. For office work and study. New in box with a 1-year warranty.",
-    "added": "2026-10-31"
+    "added": "2026-12-21"
   },
   {
     "slug": "ultra5-gaming-desktop-rtx5070ti",
-    "status": "available",
+    "status": "hidden",
     "category": "desktop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -4324,7 +4324,7 @@
   },
   {
     "slug": "hp-pro-tower-290-g9",
-    "status": "available",
+    "status": "hidden",
     "category": "desktop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
@@ -4383,7 +4383,7 @@
   },
   {
     "slug": "msi-cubi-5-1m-pro-mp225v",
-    "status": "available",
+    "status": "hidden",
     "category": "desktop",
     "condition": "new",
     "condition_note_ar": "كفالة 3 سنوات",
@@ -4804,7 +4804,7 @@
   },
   {
     "slug": "msi-mag-276cf-e20",
-    "status": "sold",
+    "status": "hidden",
     "category": "monitor",
     "condition": "new",
     "condition_note_ar": "كفالة 3 سنوات",
@@ -4865,7 +4865,7 @@
   },
   {
     "slug": "dell-pro-p2726h",
-    "status": "sold",
+    "status": "hidden",
     "category": "monitor",
     "condition": "new",
     "condition_note_ar": "كفالة 3 سنوات",
@@ -4925,7 +4925,7 @@
   },
   {
     "slug": "msi-pro-mp341cqw-e12",
-    "status": "sold",
+    "status": "hidden",
     "category": "monitor",
     "condition": "new",
     "condition_note_ar": "كفالة سنتين",
@@ -4989,7 +4989,7 @@
   },
   {
     "slug": "msi-pro-mp275q",
-    "status": "sold",
+    "status": "hidden",
     "category": "monitor",
     "condition": "new",
     "condition_note_ar": "كفالة سنتين",
@@ -5053,7 +5053,7 @@
   },
   {
     "slug": "msi-pro-mp272-e14c",
-    "status": "sold",
+    "status": "hidden",
     "category": "monitor",
     "condition": "new",
     "condition_note_ar": "كفالة سنتين",
@@ -5109,7 +5109,7 @@
   },
   {
     "slug": "msi-pro-mp251-e14l",
-    "status": "sold",
+    "status": "hidden",
     "category": "monitor",
     "condition": "new",
     "condition_note_ar": "كفالة سنتين",
