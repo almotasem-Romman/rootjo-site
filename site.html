@@ -264,30 +264,7 @@ html[dir="rtl"] .buy .p{border-inline-start:1px solid rgba(255,255,255,.14)}
 }
 /*@end*/
 
-/* ---------- quick view ---------- */
-dialog.qv{position:fixed;width:min(980px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--edge);border-radius:28px;padding:0;color:var(--ink);overflow:auto;
-  background:var(--dlg);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);box-shadow:0 50px 100px -40px rgba(15,23,48,.55)}
-dialog.qv::backdrop{background:var(--scrim);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.qvin{display:grid;grid-template-columns:1.05fr 1fr;min-width:0}
-.qvimg{position:relative;display:grid;place-items:center;padding:28px;background:radial-gradient(60% 55% at 50% 50%,var(--spot),var(--spot0) 75%);min-height:320px}
-.qvimg img{max-height:420px;width:100%;object-fit:contain;filter:drop-shadow(0 26px 22px rgba(15,23,48,.22))}
-.qvimg .cmeta{position:absolute;top:18px;left:20px;right:70px;padding:0;justify-content:flex-start;gap:12px}
-.qvinfo{display:flex;flex-direction:column;gap:14px;padding:30px 30px 26px;min-width:0}
-.qvx{position:absolute;top:14px;inset-inline-end:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--glass-hi);cursor:pointer;font-family:var(--f-lat);font-size:18px}
-.qvinfo h3{margin:0;font-family:var(--f-lat);font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.15;text-transform:uppercase;direction:ltr;text-align:left;text-wrap:balance}
-.qvprice{display:flex;align-items:baseline;gap:12px;direction:ltr;font-family:var(--f-lat)}
-.qvprice b{font-weight:400;font-size:44px;line-height:1;color:var(--head);font-variant-numeric:tabular-nums}
-.qvprice b small{font-size:16px;letter-spacing:.12em;color:var(--cyan-ink);margin-left:4px}
-.qvprice s{color:var(--faint);font-size:18px}
-.qvabout{margin:0;color:var(--muted);font-size:15px}
-.specs{margin:0;display:grid;border-top:1px solid var(--line)}
-.specs div{display:grid;grid-template-columns:minmax(96px,34%) 1fr;gap:12px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
-.specs dt{color:var(--muted)}
-.specs dd{margin:0;font-family:var(--f-lat);direction:ltr;text-align:left;overflow-wrap:anywhere}
-.perks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.perk{display:flex;gap:9px;align-items:center;font-size:13px;line-height:1.4;padding:9px 10px;border-radius:12px;background:var(--w7);border:1px solid var(--line)}
-.perk svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--head);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.qvacts{display:grid;grid-template-columns:1fr auto;gap:8px}
+/* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding-inline:20px;border-radius:14px;text-decoration:none;font-weight:500;font-size:15.5px;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .btn:hover{transform:translateY(-1px)}
 .btn svg{width:19px;height:19px;flex:none;fill:currentColor}
@@ -295,10 +272,7 @@ dialog.qv::backdrop{background:var(--scrim);backdrop-filter:blur(6px);-webkit-ba
 .btn.pri:hover{background:var(--navy-hi)}
 .btn.sec{border-color:var(--line-2);color:var(--ink);background:var(--w5)}
 .btn.sec:hover{border-color:var(--head)}
-.qvlink{font-size:13.5px;color:var(--cyan-ink);text-decoration:none}
-.qvlink:hover{text-decoration:underline}
 
-html[dir="rtl"] .qvimg .cmeta{left:70px;right:20px}
 /* ---------- feedback teaser ---------- */
 .fbsec{padding-block:30px}
 .fbband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:30px 34px;border-radius:28px;text-decoration:none;color:inherit;overflow:hidden;
@@ -325,8 +299,6 @@ html[lang="en"] .about-r h2{font-family:var(--f-lat);font-weight:500;text-transf
 .about-r .k{font-family:var(--f-lat);font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan-ink)}
 .soldh{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:18px 0 2px;font-size:15px;color:var(--muted)}
 .soldh::after{content:"";flex:1;height:1px;background:var(--line-2)}
-.qvtot{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14px;color:var(--muted);padding:10px 14px;border-radius:12px;background:var(--hudbg)}
-.qvtot b{font-family:var(--f-lat);font-weight:500;color:var(--ink)}
 footer .fline a{color:var(--muted)}
 @media (max-width:860px){.about-r{grid-template-columns:1fr;gap:10px;padding:22px}}
 
@@ -436,9 +408,6 @@ footer .lat{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
   .svcs{grid-template-columns:1fr 1fr}
   .why article:last-child{grid-column:1/-1}
   .contact{grid-template-columns:1fr 1fr}
-  .qvin{grid-template-columns:1fr}
-  .qvimg{min-height:240px;padding:40px 20px 10px}
-  .qvimg img{max-height:280px}
   .req{grid-template-columns:1fr;padding:20px}
 }
 @media (max-width:520px){
@@ -448,10 +417,7 @@ footer .lat{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
   .tb{padding:8px;border-radius:18px}
   .tb-row.f .seg{flex:1 1 100%;min-width:0}
   .steps,.contact,.svcs{grid-template-columns:1fr}
-  .perks{grid-template-columns:1fr}
   .req .two{grid-template-columns:1fr}
-  .qvinfo{padding:22px 18px}
-  .qvacts{grid-template-columns:1fr}
   .stats{gap:22px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -675,7 +641,6 @@ __CUR_CSS__
   <a class="wa" id="waDock" target="_blank" rel="noopener" href="#contact"><svg viewBox="0 0 24 24"><use href="#wa-i"/></svg><span data-i18n="wa">واتساب</span></a>
 </nav>
 
-<dialog class="qv" id="qv" aria-label="تفاصيل الجهاز"><button class="qvx" type="button" id="qvx" aria-label="إغلاق">×</button><div class="qvin" id="qvin"></div></dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa-i" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.59-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41z"/></symbol></svg>
 
@@ -821,8 +786,8 @@ __CUR_CSS__
     var tag = sold ? '<span class="tag">Sold out</span>' : isNew(p) ? '<span class="tag new">New in</span>' : '<span class="tag">' + (p.condition === "used" || p.condition === "like-new" ? "Used" : p.condition === "digital" ? "Digital" : "New") + "</span>";
     return '<article class="card' + (sold ? " sold" : "") + '" style="animation-delay:' + Math.min(i, 12) * 35 + 'ms">' +
       '<div class="cmeta"><span>' + (CAT_LAT[p.category] || "") + " · " + esc(p.brand || "") + "</span>" + tag + "</div>" +
-      '<a class="cimg" href="p/' + esc(p.slug) + '.html" data-qv="' + esc(p.slug) + '" tabindex="-1" aria-hidden="true"><img loading="lazy" src="' + esc(p.image) + '" alt=""></a>' +
-      '<div class="cbody"><h3 class="cname"><a href="p/' + esc(p.slug) + '.html" data-qv="' + esc(p.slug) + '">' + esc(p.name) + "</a></h3>" +
+      '<a class="cimg" href="p/' + esc(p.slug) + '.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="' + esc(p.image) + '" alt=""></a>' +
+      '<div class="cbody"><h3 class="cname"><a href="p/' + esc(p.slug) + '.html">' + esc(p.name) + "</a></h3>" +
       '<div class="ccond ' + esc(p.condition) + '">' + esc(en() ? c[1] : c[0]) + (note ? " · " + esc(note) : "") + "</div>" +
       (hud ? '<ul class="hud">' + hud + "</ul>" : "") + "</div>" +
       '<a class="buy" target="_blank" rel="noopener" data-product="' + esc(p.slug) + '" href="' + wa(msg) + '"><span class="l"><svg viewBox="0 0 24 24"><use href="#wa-i"/></svg>' +
@@ -884,42 +849,24 @@ __CUR_CSS__
       (fresh ? '<div class="stat"><b>' + fresh + "</b><span>" + T("وصلت آخر 10 أيام", "added in the last 10 days") + "</span></div>" : "");
   }
 
-  /* ---------- quick view ---------- */
-  var qv = document.getElementById("qv"), qvin = document.getElementById("qvin");
-  function openQV(slug) {
-    var p = P.filter(function (x) { return x.slug === slug; })[0]; if (!p) return;
-    var sold = p.status === "sold", c = COND[p.condition] || ["", ""], note = en() ? p.condition_note_en : p.condition_note_ar, share = "rootjo.com/p/" + p.slug;
-    var msg = sold ? T("مرحباً Root، " + p.name + " غير متوفر حالياً. في إشي مشابه؟\n" + share, "Hi Root, " + p.name + " is out of stock. Do you have something similar?\n" + share)
-                   : T("مرحباً Root، بدي أطلب: " + p.name + " بسعر " + p.price + " JD\n" + share, "Hi Root, I'd like to order: " + p.name + " (" + p.price + " JD)\n" + share);
-    var ask = T("مرحباً Root، عندي سؤال عن " + p.name + "\n" + share, "Hi Root, I have a question about " + p.name + "\n" + share);
-    var specs = (p.specs || []).map(function (s) { var l = LBL[s[0]] || [s[0], s[0]]; return "<div><dt>" + esc(en() ? l[1] : l[0]) + "</dt><dd>" + esc(s[1]) + "</dd></div>"; }).join("");
-    var perks = (p.perks || []).filter(function (k) { return PERKS[k]; }).map(function (k) { return '<div class="perk"><svg viewBox="0 0 24 24">' + PERKS[k][2] + "</svg>" + esc(en() ? PERKS[k][1] : PERKS[k][0]) + "</div>"; }).join("");
-    qvin.innerHTML = '<div class="qvimg"><div class="cmeta"><span>' + (CAT_LAT[p.category] || "") + " · " + esc(p.brand || "") + '</span><span class="tag' + (isNew(p) ? " new" : "") + '">' + (sold ? "Sold out" : isNew(p) ? "New in" : "In stock") + '</span></div><img src="' + esc(p.image) + '" alt="' + esc(p.name) + '"></div>' +
-      '<div class="qvinfo"><div class="ccond ' + esc(p.condition) + '">' + esc(en() ? c[1] : c[0]) + (note ? " · " + esc(note) : "") + "</div><h3>" + esc(p.name) + "</h3>" +
-      '<div class="qvprice">' + '<b><span data-jod="' + p.price + '">' + p.price + '</span><small data-cu>JD</small></b>' + (p.old_price ? '<s><span data-jod="' + p.old_price + '">' + p.old_price + '</span> <span data-cu>JD</span></s>' : "") + "</div>" +
-      (!sold && p.category !== "license" ? '<div class="qvtot">' + T("مع التوصيل داخل عمّان (3 دنانير):", "With delivery in Amman (3 JD):") + ' <b><bdi dir="ltr"><span data-jod="' + (p.price + 3) + '">' + (p.price + 3) + '</span> <span data-cu>JD</span></bdi></b> · ' + T("باقي المحافظات (5 دنانير):", "Other governorates (5 JD):") + ' <b><bdi dir="ltr"><span data-jod="' + (p.price + 5) + '">' + (p.price + 5) + '</span> <span data-cu>JD</span></bdi></b></div>' : "") +
-      '<p class="qvabout">' + esc(en() ? p.about_en : p.about_ar) + "</p>" +
-      '<div class="qvacts"><a class="btn pri" target="_blank" rel="noopener" data-product="' + esc(p.slug) + '" href="' + wa(msg) + '"><svg viewBox="0 0 24 24"><use href="#wa-i"/></svg>' + (sold ? T("اطلب مشابه على واتساب", "Ask for a similar one") : T("اطلبه على واتساب", "Order on WhatsApp")) + "</a>" +
-      '<a class="btn sec" target="_blank" rel="noopener" href="' + wa(ask) + '">' + T("اسأل عنه", "Ask") + "</a></div>" +
-      (perks ? '<div class="perks">' + perks + "</div>" : "") +
-      (specs ? '<dl class="specs">' + specs + "</dl>" : "") +
-      '<a class="qvlink" href="p/' + esc(p.slug) + '.html">' + T("صفحة الجهاز الكاملة ←", "Full product page →") + "</a></div>";
-    if (!qv.open) { if (qv.showModal) qv.showModal(); else qv.setAttribute("open", ""); }
-    if (location.hash !== "#" + p.slug) { try { history.replaceState(null, "", "#" + p.slug); } catch (e) {} }
-    gtag("event", "view_item", { item_id: p.slug, value: p.price, currency: "JOD" });
-    qv.scrollTop = 0;
+  /* ---------- product pages ----------
+     Cards are plain links to /p/<slug>. Old shared links (rootjo.com/#slug) are sent to the same page. */
+  function fromHash() {
+    var h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    if (!h || !P.some(function (x) { return x.slug === h; })) return;
+    location.replace(/(^|\.)rootjo\.com$/.test(location.hostname) ? "/p/" + h : "p/" + h + ".html");
   }
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-qv]"); if (!b) return;
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-    e.preventDefault(); openQV(b.dataset.qv);
-  });
-  function clearHash() { var h = location.hash.slice(1); if (h && P.some(function (x) { return x.slug === h; })) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} } }
-  qv.addEventListener("close", clearHash);
-  function fromHash() { var h = decodeURIComponent(location.hash.slice(1)); if (h && P.some(function (x) { return x.slug === h; })) openQV(h); }
   window.addEventListener("hashchange", fromHash);
-  document.getElementById("qvx").addEventListener("click", function () { qv.close(); });
-  qv.addEventListener("click", function (e) { if (e.target === qv) qv.close(); });
+  /* coming back from a product page keeps the search and filters the visitor had */
+  window.addEventListener("pagehide", function () { try { sessionStorage.setItem("root-shop", JSON.stringify(S)); } catch (e) {} });
+  (function () {
+    try {
+      var n = performance.getEntriesByType("navigation")[0], o = JSON.parse(sessionStorage.getItem("root-shop") || "null");
+      if (!o || !n || n.type !== "back_forward") return;
+      Object.keys(S).forEach(function (k) { if (typeof o[k] === "string") S[k] = o[k]; });
+      q1.value = q2.value = S.q;
+    } catch (e) {}
+  })();
 
   /* ---------- glass menu ---------- */
   var sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim");
@@ -1072,7 +1019,6 @@ __CUR_CSS__
     a.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
       e.preventDefault();
-      if (qv.open) qv.close();
       if (!sheet.hidden) closeSheet();
       S.cat = S.cond = S.stock = S.price = "all"; S.sort = "new"; fillSort(); setQ("");
       try { history.replaceState(null, "", location.pathname + location.search); } catch (x) {}

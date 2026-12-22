@@ -3,6 +3,10 @@
     "date": "2026-12-17",
     "fp": "24ad1e84b7d0f540"
   },
+  "asus-proart-pa278qgv": {
+    "date": "2026-12-21",
+    "fp": "4f0ac05564de0828"
+  },
   "asus-rog-strix-g16-rtx5050": {
     "date": "2026-12-20",
     "fp": "f7cfc68df2af601d"
@@ -135,21 +139,25 @@
     "date": "2026-12-17",
     "fp": "3115f9957c521cc0"
   },
+  "dell-p2725h": {
+    "date": "2026-12-21",
+    "fp": "fb5b7ec67727cc69"
+  },
+  "dell-pro-e2725hm": {
+    "date": "2026-12-21",
+    "fp": "bad3d5263250da1f"
+  },
   "dell-pro-max-14-mc14250": {
     "date": "2026-12-17",
     "fp": "da988ffd6d3800aa"
   },
-  "dell-pro-p2726h": {
-    "date": "2026-12-17",
-    "fp": "79303024d4442c81"
+  "gaming-pc-i5-12400f-rtx3050": {
+    "date": "2026-12-21",
+    "fp": "bc1e6b94ea0035f8"
   },
-  "gaming-pc-i5-14400f-rtx5060ti": {
-    "date": "2026-12-17",
-    "fp": "5683e6f7b42eefdf"
-  },
-  "gaming-pc-ryzen5-5500-rtx3050": {
-    "date": "2026-12-17",
-    "fp": "9c24a778b6147823"
+  "gaming-pc-ultra7-265f-rtx5060": {
+    "date": "2026-12-21",
+    "fp": "bfe0734f0cb085a7"
   },
   "hp-elitebook-840-g10": {
     "date": "2026-12-17",
@@ -171,17 +179,13 @@
     "date": "2026-12-17",
     "fp": "f49cfc12a6086b75"
   },
-  "hp-pro-tower-290-g9": {
-    "date": "2026-12-17",
-    "fp": "72556469d4b5c44e"
-  },
   "hp-probook-460-g11": {
     "date": "2026-12-17",
     "fp": "6468b2e1e730cb79"
   },
   "hp-prodesk-2-tower-g1i": {
-    "date": "2026-12-17",
-    "fp": "683e503aeefcfb89"
+    "date": "2026-12-21",
+    "fp": "394fd1fcd03f603c"
   },
   "hp-zbook-15u-g5": {
     "date": "2026-12-17",
@@ -239,6 +243,14 @@
     "date": "2026-12-17",
     "fp": "012e7aa7c4799a44"
   },
+  "lenovo-thinkvision-s27-4e": {
+    "date": "2026-12-21",
+    "fp": "c1bc6a75c8b86d69"
+  },
+  "lenovo-thinkvision-t24-40": {
+    "date": "2026-12-21",
+    "fp": "09f66b32602a4f30"
+  },
   "lenovo-v14-gen4-i7": {
     "date": "2026-12-17",
     "fp": "410e751a2f20bfb6"
@@ -267,29 +279,17 @@
     "date": "2026-12-17",
     "fp": "a64d578037fb51d5"
   },
-  "msi-cubi-5-1m-pro-mp225v": {
-    "date": "2026-12-17",
-    "fp": "a9eef892314c059e"
+  "msi-cubi-5-1m": {
+    "date": "2026-12-21",
+    "fp": "1279a70abda05c2d"
   },
-  "msi-mag-276cf-e20": {
-    "date": "2026-12-17",
-    "fp": "bd7d5fe070c8d1e7"
+  "msi-cubi-5-1m-pro-mp251": {
+    "date": "2026-12-21",
+    "fp": "211230506a61e732"
   },
-  "msi-pro-mp251-e14l": {
-    "date": "2026-12-17",
-    "fp": "2988513d4dd89b42"
-  },
-  "msi-pro-mp272-e14c": {
-    "date": "2026-12-17",
-    "fp": "c5110cd3b2cc8a08"
-  },
-  "msi-pro-mp275q": {
-    "date": "2026-12-17",
-    "fp": "3f19b097f956e958"
-  },
-  "msi-pro-mp341cqw-e12": {
-    "date": "2026-12-17",
-    "fp": "3ffda01330145f5c"
+  "msi-pro-mp225-e12vl": {
+    "date": "2026-12-21",
+    "fp": "f53c133a67359f0c"
   },
   "office-2021-pro-plus": {
     "date": "2026-12-17",
@@ -306,10 +306,6 @@
   "thinkpad-x1-carbon-gen9": {
     "date": "2026-12-17",
     "fp": "411a71d042a478f2"
-  },
-  "ultra5-gaming-desktop-rtx5070ti": {
-    "date": "2026-12-17",
-    "fp": "ae44617aba4da051"
   },
   "windows-11-pro": {
     "date": "2026-12-17",

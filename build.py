@@ -135,7 +135,7 @@ WA_USE = '<svg viewBox="0 0 24 24"><use href="#wa-i"/></svg>'
 WA_SYMBOL = re.search(r'(<svg width="0" height="0"[^>]*>.*?</svg>)', src, re.S).group(1)
 
 
-def card(p, pre, bilingual=True, qv=False):
+def card(p, pre, bilingual=True):
     """Product card, same markup as the home page's JS card()."""
     sold = p.get("status") == "sold"
     c = COND.get(p.get("condition"), ("", ""))
@@ -152,7 +152,6 @@ def card(p, pre, bilingual=True, qv=False):
     else:
         tag = '<span class="tag">' + ("Used" if p.get("condition") in ("used", "like-new") else "Digital" if p.get("condition") == "digital" else "New") + "</span>"
     url = f"{pre}p/{p['slug']}.html"
-    q = f' data-qv="{E(p["slug"])}"' if qv else ""
     lab_ar = "اطلب مشابه" if sold else "اطلبه"
     lab_en = "Ask for similar" if sold else "Order"
     label = bi(lab_ar, lab_en) if bilingual else lab_ar
@@ -160,8 +159,8 @@ def card(p, pre, bilingual=True, qv=False):
     old = f'<s><span data-jod="{p["old_price"]}">{p["old_price"]}</span> <span data-cu>JD</span></s>' if p.get("old_price") else ""
     return (f'<article class="card{" sold" if sold else ""}">'
             f'<div class="cmeta"><span>{CAT_LAT.get(p["category"], "")} · {E(p.get("brand") or "")}</span>{tag}</div>'
-            f'<a class="cimg" href="{url}"{q} tabindex="-1" aria-hidden="true"><img loading="lazy" src="{pre}{E(p["image"])}" alt=""></a>'
-            f'<div class="cbody"><h3 class="cname"><a href="{url}"{q}>{E(p["name"])}</a></h3>'
+            f'<a class="cimg" href="{url}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="{pre}{E(p["image"])}" alt=""></a>'
+            f'<div class="cbody"><h3 class="cname"><a href="{url}">{E(p["name"])}</a></h3>'
             f'<div class="ccond {E(p.get("condition", ""))}">{ctext}</div>'
             + (f'<ul class="hud">{hud}</ul>' if hud else "") + "</div>"
             f'<a class="buy" target="_blank" rel="noopener" data-product="{E(p["slug"])}" href="{wa_link(m_ar)}"{hen}><span class="l">{WA_USE}{label}</span>'
@@ -172,7 +171,7 @@ def card(p, pre, bilingual=True, qv=False):
 def home_sort(p):
     return (p.get("status") == "sold", "".join(chr(0x10FFFF - ord(ch)) for ch in (p.get("added") or "")))
 
-grid0 = "".join(card(p, "", bilingual=False, qv=True) for p in sorted(visible, key=home_sort))
+grid0 = "".join(card(p, "", bilingual=False) for p in sorted(visible, key=home_sort))
 data = json.dumps(visible, ensure_ascii=False).replace("</", "<\\/")
 body = src.replace("__CUR_CSS__", CUR_CSS).replace("__CUR_BTN__", CUR_BTN).replace("__CUR_JS__", CUR_JS).replace("__PRODUCTS__", data).replace("__GA_ID__", cfg["ga_id"]).replace("__GRID__", grid0)
 open(os.path.join(OUT, "index.preview.html"), "w", encoding="utf-8").write(body)
@@ -370,6 +369,8 @@ html[dir="ltr"] .pprice{justify-content:flex-start}
 .pprice b{font-weight:400;font-size:52px;line-height:1;color:var(--head);font-variant-numeric:tabular-nums}
 .pprice b small{font-size:17px;letter-spacing:.12em;color:var(--cyan-ink);margin-left:5px}
 .pprice s{color:var(--faint);font-size:19px}
+.dtot{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;color:var(--muted);padding:10px 14px;border-radius:12px;background:var(--hudbg)}
+.dtot b{font-family:var(--f-lat);font-weight:500;color:var(--ink)}
 .about{margin:0;color:var(--muted);font-size:16px}
 .soldnote{margin:0;padding:12px 16px;border-radius:14px;border:1px dashed var(--line-2);font-weight:500}
 .acts{display:grid;grid-template-columns:1fr auto;gap:8px}
@@ -446,6 +447,10 @@ def product_page(p, others):
     _w = next((v for k, v in p.get("specs", []) if k == "warranty"), None) or p.get("condition_note_en")
     if _w:
         ld["offers"]["warranty"] = {"@type": "WarrantyPromise", "description": _w}
+    _d = lambda n: f'<b><bdi dir="ltr"><span data-jod="{p["price"] + n}">{p["price"] + n}</span> <span data-cu>JD</span></bdi></b>'
+    dtot = "" if sold or p["category"] == "license" else (f'<div class="dtot"><span>{bi("مع التوصيل داخل عمّان:", "With delivery in Amman:")} {_d(3)}</span>'
+             f'<span>{bi("باقي المحافظات:", "Other governorates:")} {_d(5)}</span></div>')
+    track = f'<script>window.gtag&&gtag("event","view_item",{{currency:"JOD",value:{p["price"]},items:[{{item_id:"{p["slug"]}"}}]}});</script>'
     main = f'''  {crumb}
   <div class="prod{' sold' if sold else ''}">
     <div class="gal glass"><div class="cmeta"><span>{CAT_LAT.get(p["category"], "")} · {E(p.get("brand") or "")}</span>{tag}</div><img src="../{E(p['image'])}" alt="{E(name)} - Root Jordan"></div>
@@ -453,6 +458,7 @@ def product_page(p, others):
       <div class="ccond {E(p.get('condition', ''))}">{cond_html}</div>
       <h1 class="pname">{E(name)}</h1>
       <div class="pprice"><b><span data-jod="{p['price']}">{p['price']}</span><small data-cu>JD</small></b>{f'<s><span data-jod="{p["old_price"]}">{p["old_price"]}</span> <span data-cu>JD</span></s>' if p.get("old_price") else ''}</div>
+      {dtot}
       <p class="about">{bi(E(p.get('about_ar', '')), E(p.get('about_en', '')))}</p>
       {f'<p class="soldnote">{bi("هذا الجهاز انباع. راسلنا ومنوفرلك بديل مشابه.", "This device is sold. Message us and we will find you a similar one.")}</p>' if sold else ''}
       <div class="acts">
@@ -467,7 +473,7 @@ def product_page(p, others):
     </div>
   </div>
   {f'<div class="sh"><h2>{bi("المواصفات", "Specifications")}</h2><span class="k">Specs</span></div><dl class="specs glass">{specs}</dl>' if specs else ''}
-  {f'<div class="sh"><h2>{bi("أجهزة ثانية متوفرة", "More in stock")}</h2><span class="k">More</span></div><div class="grid more">{more}</div>' if more else ''}'''
+  {f'<div class="sh"><h2>{bi("أجهزة ثانية متوفرة", "More in stock")}</h2><span class="k">More</span></div><div class="grid more">{more}</div>' if more else ''}{track}'''
     return shell(pre="../", title=title, desc=desc, canonical=f"{BASE}/p/{p['slug']}", og_image=img_abs, og_type="product",
                  ld=ld, css=PCSS, main=main, where="product_page")
 
