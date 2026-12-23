@@ -91,6 +91,15 @@ def wa_link(text):
     return f"https://wa.me/{WA}?text={quote(text.rstrip() + heard)}"
 
 
+def offer_on(p):
+    return bool(p.get("offer_until")) and p.get("status") != "sold" and TODAY <= datetime.date.fromisoformat(p["offer_until"])
+
+
+def offer_tag(p):
+    u = p["offer_until"]
+    return f'<span class="tag offer" data-until="{u}">Offer · {u[8:]}/{u[5:7]}</span>'
+
+
 def is_new(p):
     if not p.get("added") or p.get("status") == "sold":
         return False
@@ -147,6 +156,8 @@ def card(p, pre, bilingual=True):
     hud = "".join(f"<li><em>{hud_label(x, p['category'])}</em>{E(x)}</li>" for x in (p.get("card_specs") or [])[:4])
     if sold:
         tag = '<span class="tag">Sold out</span>'
+    elif offer_on(p):
+        tag = offer_tag(p)
     elif is_new(p):
         tag = '<span class="tag new">New in</span>'
     else:
@@ -339,6 +350,7 @@ def shell(*, pre, title, desc, canonical, og_image, og_type, ld, css, main, wher
   var h=document.documentElement;
   function apply(){{document.querySelectorAll("[data-href-en]").forEach(function(a){{if(!a.dataset.hrefAr)a.dataset.hrefAr=a.getAttribute("href");a.setAttribute("href",h.lang==="en"?a.dataset.hrefEn:a.dataset.hrefAr)}});}}
   apply();
+  document.querySelectorAll("[data-until]").forEach(function(e){{if(Date.now()<=Date.parse(e.dataset.until+"T23:59:59+03:00"))return;if(e.classList.contains("tag")){{e.className="tag";e.textContent="In stock"}}else e.remove()}});
   document.getElementById("langBtn").addEventListener("click",function(){{var l=h.lang==="en"?"ar":"en";h.lang=l;h.dir=l==="en"?"ltr":"rtl";try{{localStorage.setItem("root-lang",l)}}catch(e){{}}apply();}});
   var GA="{cfg['ga_id']}";window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}
   if(/^G-[A-Z0-9]+$/.test(GA)&&!window.__gaHead){{var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA;document.head.appendChild(s);gtag("js",new Date());gtag("config",GA);}}
@@ -369,6 +381,7 @@ html[dir="ltr"] .pprice{justify-content:flex-start}
 .pprice b{font-weight:400;font-size:52px;line-height:1;color:var(--head);font-variant-numeric:tabular-nums}
 .pprice b small{font-size:17px;letter-spacing:.12em;color:var(--cyan-ink);margin-left:5px}
 .pprice s{color:var(--faint);font-size:19px}
+.offerline{margin:0;align-self:flex-start;padding:7px 14px;border-radius:10px;background:#c81e1e;color:#fff;font-weight:600;font-size:15px}
 .dtot{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;color:var(--muted);padding:10px 14px;border-radius:12px;background:var(--hudbg)}
 .dtot b{font-family:var(--f-lat);font-weight:500;color:var(--ink)}
 .about{margin:0;color:var(--muted);font-size:16px}
@@ -404,7 +417,7 @@ def product_page(p, others):
     c = COND.get(p.get("condition"), ("", ""))
     na, ne = p.get("condition_note_ar") or "", p.get("condition_note_en") or ""
     cond_html = bi(E(c[0]) + (f" · {E(na)}" if na else ""), E(c[1]) + (f" · {E(ne)}" if ne else ""))
-    tag = '<span class="tag">Sold out</span>' if sold else ('<span class="tag new">New in</span>' if is_new(p) else '<span class="tag">In stock</span>')
+    tag = '<span class="tag">Sold out</span>' if sold else offer_tag(p) if offer_on(p) else ('<span class="tag new">New in</span>' if is_new(p) else '<span class="tag">In stock</span>')
     specs = "".join(f'<div><dt>{bi(*map(E, LBL.get(k, (k, k))))}</dt><dd>{E(v)}</dd></div>' for k, v in p.get("specs", []))
     perks = "".join(f'<div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true">{PERKS[k][2]}</svg>{bi(PERKS[k][0], PERKS[k][1])}</div>' for k in p.get("perks", []) if k in PERKS)
     more = "".join(card(o, "../") for o in others[:3])
@@ -450,6 +463,11 @@ def product_page(p, others):
     _d = lambda n: f'<b><bdi dir="ltr"><span data-jod="{p["price"] + n}">{p["price"] + n}</span> <span data-cu>JD</span></bdi></b>'
     dtot = "" if sold or p["category"] == "license" else (f'<div class="dtot"><span>{bi("مع التوصيل داخل عمّان:", "With delivery in Amman:")} {_d(3)}</span>'
              f'<span>{bi("باقي المحافظات:", "Other governorates:")} {_d(5)}</span></div>')
+    offer = ""
+    if offer_on(p):
+        _u = p["offer_until"]; _dd = f'<bdi dir="ltr">{_u[8:]}/{_u[5:7]}/{_u[:4]}</bdi>'
+        offer = f'<p class="offerline" data-until="{_u}">{bi("عرض لغاية " + _dd, "Offer until " + _dd)}</p>'
+        ld["offers"]["priceValidUntil"] = _u
     track = f'<script>window.gtag&&gtag("event","view_item",{{currency:"JOD",value:{p["price"]},items:[{{item_id:"{p["slug"]}"}}]}});</script>'
     main = f'''  {crumb}
   <div class="prod{' sold' if sold else ''}">
@@ -458,6 +476,7 @@ def product_page(p, others):
       <div class="ccond {E(p.get('condition', ''))}">{cond_html}</div>
       <h1 class="pname">{E(name)}</h1>
       <div class="pprice"><b><span data-jod="{p['price']}">{p['price']}</span><small data-cu>JD</small></b>{f'<s><span data-jod="{p["old_price"]}">{p["old_price"]}</span> <span data-cu>JD</span></s>' if p.get("old_price") else ''}</div>
+      {offer}
       {dtot}
       <p class="about">{bi(E(p.get('about_ar', '')), E(p.get('about_en', '')))}</p>
       {f'<p class="soldnote">{bi("هذا الجهاز انباع. راسلنا ومنوفرلك بديل مشابه.", "This device is sold. Message us and we will find you a similar one.")}</p>' if sold else ''}

@@ -210,6 +210,7 @@ html[dir="rtl"] .sel select{padding-inline:14px 36px}
 .cmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 0;font-family:var(--f-lat);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);direction:ltr}
 .tag{border:1px solid var(--line-2);border-radius:6px;padding:1px 7px;color:var(--ink);letter-spacing:.12em}
 .tag.new{border-color:transparent;background:var(--navy);color:var(--on-navy)}
+.tag.offer{border-color:transparent;background:#c81e1e;color:#fff;white-space:nowrap;letter-spacing:.06em}
 .tag.new::before{content:"";display:inline-block;width:6px;height:2px;background:var(--cyan);vertical-align:3px;margin-right:6px}
 .cimg{display:block;border:0;background:none;padding:0;cursor:pointer;text-decoration:none;aspect-ratio:4/3;width:100%;max-width:100%;
   background:radial-gradient(60% 55% at 50% 52%,var(--spot),var(--spot0) 72%)}
@@ -762,6 +763,8 @@ __CUR_CSS__
   var grid = document.getElementById("grid"), q1 = document.getElementById("q1"), q2 = document.getElementById("q2");
   var today = new Date();
   function isNew(p) { if (!p.added || p.status === "sold") return false; var d = (today - new Date(p.added + "T00:00:00")) / 864e5; return d >= 0 && d <= 10; }
+  function offerOn(p) { return !!p.offer_until && p.status !== "sold" && Date.now() <= Date.parse(p.offer_until + "T23:59:59+03:00"); }
+  function dm(d) { return d.slice(8) + "/" + d.slice(5, 7); }
   function priceOk(p) { if (S.price === "all") return true; var r = PRICES.filter(function (x) { return x.id === S.price; })[0]; return p.price >= r.lo && p.price <= r.hi; }
   function condOk(p) { if (S.cond === "all") return true; var c = CONDS.filter(function (x) { return x.id === S.cond; })[0]; return c.m.indexOf(p.condition) > -1; }
   function stockOk(p) { return S.stock === "all" || (S.stock === "in") === (p.status !== "sold"); }
@@ -783,7 +786,7 @@ __CUR_CSS__
     var msg = sold ? T("مرحباً Root، " + p.name + " غير متوفر حالياً. في إشي مشابه؟\n" + share, "Hi Root, " + p.name + " is out of stock. Do you have something similar?\n" + share)
                    : T("مرحباً Root، بدي أطلب: " + p.name + " بسعر " + p.price + " JD\n" + share, "Hi Root, I'd like to order: " + p.name + " (" + p.price + " JD)\n" + share);
     var hud = (p.card_specs || []).slice(0, 4).map(function (x) { return "<li><em>" + hudLabel(x, p.category) + "</em>" + esc(x) + "</li>"; }).join("");
-    var tag = sold ? '<span class="tag">Sold out</span>' : isNew(p) ? '<span class="tag new">New in</span>' : '<span class="tag">' + (p.condition === "used" || p.condition === "like-new" ? "Used" : p.condition === "digital" ? "Digital" : "New") + "</span>";
+    var tag = sold ? '<span class="tag">Sold out</span>' : offerOn(p) ? '<span class="tag offer">Offer · ' + dm(p.offer_until) + "</span>" : isNew(p) ? '<span class="tag new">New in</span>' : '<span class="tag">' + (p.condition === "used" || p.condition === "like-new" ? "Used" : p.condition === "digital" ? "Digital" : "New") + "</span>";
     return '<article class="card' + (sold ? " sold" : "") + '" style="animation-delay:' + Math.min(i, 12) * 35 + 'ms">' +
       '<div class="cmeta"><span>' + (CAT_LAT[p.category] || "") + " · " + esc(p.brand || "") + "</span>" + tag + "</div>" +
       '<a class="cimg" href="p/' + esc(p.slug) + '.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="' + esc(p.image) + '" alt=""></a>' +

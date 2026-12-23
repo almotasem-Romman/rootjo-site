@@ -4445,6 +4445,64 @@
     "added": "2026-10-11"
   },
   {
+    "slug": "lenovo-legion-r24e",
+    "status": "available",
+    "category": "monitor",
+    "condition": "new",
+    "condition_note_ar": "كفالة 3 سنوات",
+    "condition_note_en": "3-year warranty",
+    "name": "Lenovo Legion R24e",
+    "brand": "Lenovo",
+    "price": 98,
+    "old_price": 128,
+    "offer_until": "2026-12-31",
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/lenovo-legion-r24e.webp",
+    "card_specs": [
+      "23.8\" FHD IPS",
+      "180Hz · 0.5ms",
+      "99% sRGB · FreeSync",
+      "Height · Pivot stand"
+    ],
+    "specs": [
+      [
+        "display",
+        "23.8\" FHD (1920×1080) IPS"
+      ],
+      [
+        "refresh",
+        "180Hz VRR, 0.5ms MPRT, AMD FreeSync"
+      ],
+      [
+        "colors",
+        "99% sRGB, 1000:1, 300 nits"
+      ],
+      [
+        "ports",
+        "HDMI 2.1 (TMDS), DisplayPort 1.4, 3.5mm audio out"
+      ],
+      [
+        "eyecare",
+        "TÜV Eye Comfort"
+      ],
+      [
+        "mount",
+        "Height, tilt, swivel, pivot · VESA 100"
+      ],
+      [
+        "warranty",
+        "3 years"
+      ]
+    ],
+    "perks": [
+      "delivery"
+    ],
+    "about_ar": "شاشة ألعاب Lenovo Legion بحجم 24 إنش جديدة بالكرتونة، IPS بدقة FHD وتردد 180Hz وسرعة استجابة 0.5ms مع FreeSync وألوان 99% sRGB، وستاند كامل الحركة (ارتفاع، ميلان، دوران، عمودي). بكفالة 3 سنوات.",
+    "about_en": "A new-in-box 24-inch Lenovo Legion gaming monitor: FHD IPS at 180Hz with 0.5ms response, FreeSync and 99% sRGB, plus a fully adjustable stand (height, tilt, swivel, pivot). 3-year warranty.",
+    "added": "2026-12-23"
+  },
+  {
     "slug": "asus-proart-pa278qgv",
     "status": "available",
     "category": "monitor",
