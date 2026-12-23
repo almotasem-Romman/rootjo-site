@@ -153,6 +153,7 @@ body{{font-family:Poppins,Cairo,sans-serif;color:var(--ink);position:relative;ba
 .sp b{{display:block;font:600 {L.get("spv",13.6)}px/1.25 Poppins;color:var(--navy);white-space:nowrap;letter-spacing:-.005em}}
 /* ---------- price ---------- */
 .price{{right:44px;top:{L.get("price_y",812)}px;display:flex;align-items:center;gap:16px;direction:ltr}}
+.offer{{right:44px;top:{L.get("price_y",812)-58}px;direction:rtl;background:#E2231A;color:#fff;font:800 25px/1 Cairo,Poppins;padding:11px 20px 13px;border-radius:14px;box-shadow:0 12px 24px -12px rgba(226,35,26,.7)}}
 .old{{font:700 27px Montserrat;color:#8A96AB;position:relative}}
 .old:after{{content:"";position:absolute;left:-5%;right:-5%;top:52%;height:3px;background:#E2231A;border-radius:2px;transform:rotate(-8deg)}}
 .new{{position:relative;display:flex;align-items:flex-start;gap:6px;padding:10px 26px 12px 28px;border-radius:18px;color:#fff;
@@ -175,7 +176,7 @@ body{{font-family:Poppins,Cairo,sans-serif;color:var(--ink);position:relative;ba
 .rib{{flex:none;display:flex;align-items:center;gap:16px;padding:0 30px;border-radius:18px;color:var(--navy);
  background:linear-gradient(135deg,#3FD6E3,#1ABDCC 60%,#139FAD);box-shadow:0 12px 24px -10px rgba(26,189,204,.7)}}
 .rib svg{{width:56px;height:56px}}
-.rib b{{display:block;font:900 32px/1.15 Cairo}}.rib small{{display:block;font:700 20px/1.35 Cairo}}
+.rib b{{display:block;font:900 32px/1.15 Cairo,Poppins}}.rib small{{display:block;font:700 20px/1.35 Cairo,Poppins}}
 .contact{{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:center;padding:0 22px;column-gap:14px;border-radius:16px;
  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}}
 .ci{{display:flex;align-items:center;gap:12px;color:#fff}}
@@ -194,6 +195,7 @@ body{{font-family:Poppins,Cairo,sans-serif;color:var(--ink);position:relative;ba
 <div class="abs logo"><img src="logo.png"><div class="tag">YOUR TECH PARTNER</div></div>
 <div class="abs title"><div class="brand">{d["brand"]}</div><div class="model">{d["model"]}</div><div class="sub">{d["sub"]}</div></div>
 <div class="abs card">{specs}</div>
+{f'<div class="abs offer">{d["offer"]}</div>' if d.get("offer") else ""}
 <div class="abs price"><span class="old">{d["old"]} JD</span><div class="new"><b>{d["price"]}</b><small>JD</small></div></div>
 <div class="abs extras">{extras}</div>
 <div class="abs foot"><div class="rib">{ic(d.get("rib_icon","box"))}<div><b>{d["rib_t"]}</b><small>{d["rib_s"]}</small></div></div>

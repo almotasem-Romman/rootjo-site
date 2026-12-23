@@ -1,0 +1,78 @@
+{
+ "brand": "<span style=\"display:inline-block;background:#E2231A;color:#fff;font:700 24px/1 Poppins;padding:9px 13px;letter-spacing:.01em\">Lenovo</span>",
+ "model": "Legion<br><em>R24e</em>",
+ "sub": "24\" FHD 180Hz Gaming Monitor",
+ "specs": [
+  {
+   "icon": "screen",
+   "label": "Screen",
+   "value": "23.8\" FHD (1920x1080) IPS"
+  },
+  {
+   "icon": "hz",
+   "label": "Refresh Rate",
+   "value": "180Hz · 0.5ms MPRT · FreeSync"
+  },
+  {
+   "icon": "color",
+   "label": "Color",
+   "value": "99% sRGB · 1000:1 · 300 nits"
+  },
+  {
+   "icon": "hdmi",
+   "label": "Ports",
+   "value": "HDMI 2.1 · DP 1.4 · Audio Out"
+  },
+  {
+   "icon": "adj",
+   "label": "Stand",
+   "value": "Height · Tilt · Swivel · Pivot"
+  },
+  {
+   "icon": "shield",
+   "label": "Warranty",
+   "value": "3 Year Warranty"
+  }
+ ],
+ "extras": [
+  {
+   "icon": "hz",
+   "t": "<span style=\"font-family:Poppins\">180Hz</span>",
+   "s": "سرعة وسلاسة للألعاب"
+  },
+  {
+   "icon": "adj",
+   "t": "ستاند كامل الحركة",
+   "s": "ارتفاع · ميلان · دوران · عمودي"
+  },
+  {
+   "icon": "eye",
+   "t": "Eye Comfort",
+   "s": "راحة للعين بشهادة <span style=\"font-family:Poppins\">TÜV</span>"
+  },
+  {
+   "icon": "truck",
+   "t": "توصيل لكل المملكة",
+   "s": "الدفع بعد الاستلام والمعاينة"
+  }
+ ],
+ "price": "98",
+ "old": "128",
+ "rib_t": "جديدة بالكرتونة",
+ "rib_s": "كفالة 3 سنوات",
+ "contact": "للاستفسار والتواصل",
+ "handle": "@rootcomputers",
+ "wa": "0799167971",
+ "tel": "0791851390",
+ "wm": "",
+ "brand_bg": "#E2231A",
+ "layout": {
+  "lap_w": 600,
+  "lap_x": 30,
+  "lap_y": 335,
+  "card_x": 662,
+  "spv": 12.8,
+  "price_y": 830
+ },
+ "offer": "عرض لغاية <span dir=\"ltr\" style=\"font-family:Poppins\">31/12/2026</span>"
+}
