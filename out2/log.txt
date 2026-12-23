@@ -30,7 +30,7 @@ OK max-logo rawalpha -> (1033, 942)
 OK maya-icon-raw rawalpha -> (400, 400)
 OK office-2024-raw rawalpha -> (1144, 1144)
 OK dell-latitude-5510 rawalpha -> (1600, 983)
-OK asus-fx607-mecha rawalpha -> (1600, 1076)
+FAIL asus-fx607-mecha cannot identify image file 'dl/asus-fx607-mecha.img'
 OK asus-fx608-jaeger rawalpha -> (1600, 1099)
 OK asus-strix-g16-2025 rawalpha -> (1600, 1116)
 OK asus-x1502-quietblue rawalpha -> (1600, 1016)
@@ -54,3 +54,4 @@ FAIL gts-storm2-case OpenCV(5.1.0) /io/opencv/modules/dnn/src/onnx/onnx_importer
 
 OK gts-gaming-g5 rawalpha -> (1200, 1200)
 OK gts-gaming-g4b rawalpha -> (1126, 1200)
+OK lenovo-legion-r24e-raw rawalpha -> (1600, 1600)
