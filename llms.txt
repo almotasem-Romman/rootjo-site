@@ -26,8 +26,9 @@
 - [Software licenses](https://rootjo.com/licenses): Genuine Windows, Office and Microsoft 365, with the key sent right after payment.
 - [Repair & setup](https://rootjo.com/repair): Diagnosis, repair, upgrades and setup for your device, with the cost quoted before any work.
 
-## Devices in stock (updated 2026-12-22, prices in Jordanian dinars)
+## Devices in stock (updated 2026-12-23, prices in Jordanian dinars)
 
+- [Lenovo Legion R24e](https://rootjo.com/p/lenovo-legion-r24e): 98 JD (was 128 JD), New in box, 3-year warranty. 23.8" FHD (1920×1080) IPS, 180Hz VRR, 0.5ms MPRT, AMD FreeSync, 99% sRGB, 1000:1, 300 nits, HDMI 2.1 (TMDS), DisplayPort 1.4, 3.5mm audio out
 - [Gaming PC · Ultra 7 265F · RTX 5060](https://rootjo.com/p/gaming-pc-ultra7-265f-rtx5060): 1414 JD (was 1444 JD), New in box, 1-year warranty. Intel Core Ultra 7 265F, 20 cores, up to 5.3GHz, 30MB cache, NVIDIA GeForce RTX 5060 8GB GDDR7, 16GB DDR5 6000MHz Kingston FURY RGB, 1TB NV3 M.2 NVMe SSD (up to 6000MB/s)
 - [Gaming PC · i5-12400F · RTX 3050](https://rootjo.com/p/gaming-pc-i5-12400f-rtx3050): 754 JD (was 784 JD), New in box, 1-year warranty. Intel Core i5-12400F, up to 4.4GHz, 6 cores / 12 threads, NVIDIA GeForce RTX 3050 6GB GDDR6, dual fan, 16GB DDR4 3200MHz Kingston, 500GB NV3 NVMe SSD (up to 5000MB/s)
 - [MSI Cubi 5 1M + PRO MP251 25"](https://rootjo.com/p/msi-cubi-5-1m-pro-mp251): 514 JD (was 544 JD), New in box, 3-year warranty. Intel Core 3 100U (6C/8T, up to 4.7GHz), 8GB DDR5-5200, 512GB NVMe M.2 SSD, Intel Graphics (integrated)

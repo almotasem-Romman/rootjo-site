@@ -127,6 +127,7 @@ html[lang="ar"] .nav a{font-family:var(--f-ar);letter-spacing:0;font-size:14.5px
 .cmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 0;font-family:var(--f-lat);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);direction:ltr}
 .tag{border:1px solid var(--line-2);border-radius:6px;padding:1px 7px;color:var(--ink);letter-spacing:.12em}
 .tag.new{border-color:transparent;background:var(--navy);color:var(--on-navy)}
+.tag.offer{border-color:transparent;background:#c81e1e;color:#fff;white-space:nowrap;letter-spacing:.06em}
 .tag.new::before{content:"";display:inline-block;width:6px;height:2px;background:var(--cyan);vertical-align:3px;margin-right:6px}
 .cimg{display:block;border:0;background:none;padding:0;cursor:pointer;text-decoration:none;aspect-ratio:4/3;width:100%;max-width:100%;
   background:radial-gradient(60% 55% at 50% 52%,var(--spot),var(--spot0) 72%)}
@@ -234,6 +235,7 @@ html[dir="ltr"] .pprice{justify-content:flex-start}
 .pprice b{font-weight:400;font-size:52px;line-height:1;color:var(--head);font-variant-numeric:tabular-nums}
 .pprice b small{font-size:17px;letter-spacing:.12em;color:var(--cyan-ink);margin-left:5px}
 .pprice s{color:var(--faint);font-size:19px}
+.offerline{margin:0;align-self:flex-start;padding:7px 14px;border-radius:10px;background:#c81e1e;color:#fff;font-weight:600;font-size:15px}
 .dtot{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;color:var(--muted);padding:10px 14px;border-radius:12px;background:var(--hudbg)}
 .dtot b{font-family:var(--f-lat);font-weight:500;color:var(--ink)}
 .about{margin:0;color:var(--muted);font-size:16px}
@@ -278,6 +280,7 @@ html[dir="rtl"] .specs dd{text-align:right}
       <div class="ccond new"><span class="t-ar">جديد بالكرتونة · كفالة سنة</span><span class="t-en">New in box · 1-year warranty</span></div>
       <h1 class="pname">Gaming PC · i5-12400F · RTX 3050</h1>
       <div class="pprice"><b><span data-jod="754">754</span><small data-cu>JD</small></b><s><span data-jod="784">784</span> <span data-cu>JD</span></s></div>
+      
       <div class="dtot"><span><span class="t-ar">مع التوصيل داخل عمّان:</span><span class="t-en">With delivery in Amman:</span> <b><bdi dir="ltr"><span data-jod="757">757</span> <span data-cu>JD</span></bdi></b></span><span><span class="t-ar">باقي المحافظات:</span><span class="t-en">Other governorates:</span> <b><bdi dir="ltr"><span data-jod="759">759</span> <span data-cu>JD</span></bdi></b></span></div>
       <p class="about"><span class="t-ar">كمبيوتر ألعاب جديد بمعالج Intel Core i5-12400F وكرت RTX 3050 6GB، رام 16GB DDR4 وتخزين 500GB NVMe، بكيس RGB فيه 4 مراوح.</span><span class="t-en">A new gaming desktop with an Intel Core i5-12400F and an RTX 3050 6GB, 16GB DDR4 and a 500GB NVMe SSD, in an RGB case with 4 fans.</span></p>
       
@@ -302,6 +305,7 @@ html[dir="rtl"] .specs dd{text-align:right}
   var h=document.documentElement;
   function apply(){document.querySelectorAll("[data-href-en]").forEach(function(a){if(!a.dataset.hrefAr)a.dataset.hrefAr=a.getAttribute("href");a.setAttribute("href",h.lang==="en"?a.dataset.hrefEn:a.dataset.hrefAr)});}
   apply();
+  document.querySelectorAll("[data-until]").forEach(function(e){if(Date.now()<=Date.parse(e.dataset.until+"T23:59:59+03:00"))return;if(e.classList.contains("tag")){e.className="tag";e.textContent="In stock"}else e.remove()});
   document.getElementById("langBtn").addEventListener("click",function(){var l=h.lang==="en"?"ar":"en";h.lang=l;h.dir=l==="en"?"ltr":"rtl";try{localStorage.setItem("root-lang",l)}catch(e){}apply();});
   var GA="G-LE9MEQRCHE";window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
   if(/^G-[A-Z0-9]+$/.test(GA)&&!window.__gaHead){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA;document.head.appendChild(s);gtag("js",new Date());gtag("config",GA);}
