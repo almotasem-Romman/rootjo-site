@@ -10,7 +10,7 @@ so the home page stays the single source of the design tokens and the product ca
 """
 import json
 from currency import CUR_CSS, CUR_BTN, CUR_JS
-import os, re, shutil, sys, html, datetime
+import os, re, shutil, sys, html, datetime, math
 from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,6 +33,7 @@ shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"))
 
 src = open(os.path.join(HERE, "site.html"), encoding="utf-8").read()
 BASE_CSS = re.search(r"/\*@base\*/(.*?)/\*@end\*/", src, re.S).group(1)
+FAQ_CSS = "\n".join(l for l in src.splitlines() if re.match(r"\.(faq|qa)[ {\[]", l)) + "\n"
 CARD_CSS = re.search(r"/\*@card\*/(.*?)/\*@end\*/", src, re.S).group(1)
 FONTS = re.search(r'<link rel="stylesheet" href="(https://fonts\.googleapis\.com[^"]+)"', src).group(1)
 
@@ -70,6 +71,95 @@ SECTIONS = [
     ("license", "تراخيص البرامج", "Software licenses", "ويندوز وأوفيس ومايكروسوفت 365 أصلي، والمفتاح بيوصلك بعد الدفع مباشرة.", "Genuine Windows, Office and Microsoft 365, with the key sent right after payment."),
     ("repair", "الصيانة والتجهيز", "Repair & setup", "فحص وإصلاح وترقية وتهيئة لجهازك، ومنعطيك التكلفة قبل أي شغل.", "Diagnosis, repair, upgrades and setup for your device, with the cost quoted before any work."),
 ]
+USED = ("used", "like-new")
+USED_SLUG = "used-laptops"
+def _avail_in(cat, conds=None):
+    return [p for p in visible if p["category"] == cat and p.get("status") == "available" and (not conds or p.get("condition") in conds)]
+def _jd(n):
+    return f'<bdi dir="ltr"><span data-jod="{n}">{n}</span> <span data-cu>JD</span></bdi>'
+def _range(items):
+    """(ar, en) price range of what is in stock, always taken from products.json so it never goes stale."""
+    v = sorted(p["price"] for p in items)
+    return (f"من {_jd(v[0])} لـ {_jd(v[-1])}", f"from {_jd(v[0])} to {_jd(v[-1])}") if len(v) > 1 and v[0] != v[-1] else (_jd(v[0]), _jd(v[0]))
+def _faq_price(items, q_ar, q_en, what_ar, what_en):
+    if not items:
+        return []
+    r = _range(items)
+    return [(q_ar, q_en, f"{what_ar} المتوفرة حالياً {r[0]}، والسعر مكتوب على كل واحد منها.", f"{what_en} in stock right now range {r[1]}, and every one has its price on it.")]
+Q_PAY = ("كيف التوصيل والدفع؟", "How do delivery and payment work?",
+         f"منوصّل لكل مناطق المملكة: {_jd(3)} داخل عمّان و{_jd(5)} لباقي المحافظات. بتفحص الجهاز وقت الاستلام وبعدين بتدفع.",
+         f"We deliver across Jordan: {_jd(3)} in Amman and {_jd(5)} elsewhere. You check the device when it arrives, then you pay.")
+_W2 = ("إذا صار بالجهاز مشكلة تقنية مش ناتجة عن سوء استخدام، منغيّر القطعة الخربانة مجاناً أو منغيّر الجهاز. الشواحن غير مشمولة بالكفالة.",
+       "If a technical fault appears that isn't caused by misuse, we replace the faulty part free of charge or replace the device. Chargers are not covered.")
+WLINK = ' <a href="warranty.html">' + '%s</a>'
+Q_INBOX = ("شو بيجي مع اللابتوب؟", "What comes with the laptop?",
+           "أغلب لابتوبات ويندوز بتيجي مع ويندوز 11 برو وأوفيس برو بلس أصليين، وهدية شنطة وماوس لاسلكي. اللي بيجي مع كل جهاز مكتوب على صفحته.",
+           "Most Windows laptops come with genuine Windows 11 Pro and Office Pro Plus, plus a free bag and wireless mouse. Each device page lists what is included.")
+# SEO per section page: h1 (ar, en), <title>, intro (ar, en), FAQ [(q_ar, q_en, a_ar, a_en)]
+PAGES = {
+    "laptop": dict(h=("لابتوبات جديدة ومستعملة في الأردن", "New and used laptops in Jordan"),
+        title="لابتوبات جديدة ومستعملة في الأردن | Laptops in Jordan - Root",
+        intro=("لابتوبات جديدة بالكرتونة ومستعملة بحالة ممتازة، وكل جهاز كفالته مكتوبة عليه. التوصيل لكل المملكة، وبتدفع بعد ما تفحص الجهاز.",
+               "New-in-box laptops and used ones in excellent condition, each with its warranty written on it. We deliver across Jordan, and you pay after checking the device."),
+        faq=_faq_price(_avail_in("laptop"), "قديش أسعار اللابتوبات عند Root؟", "How much do laptops cost at Root?", "أسعار اللابتوبات", "Laptops")
+            + [("شو الفرق بالكفالة بين الجديد والمستعمل؟", "How does the warranty differ between new and used?",
+                "اللابتوب الجديد عليه كفالته المكتوبة على صفحته، والمستعمل عليه كفالة شهرين من Root. وفي أجهزة مستعملة لسا عليها كفالة الشركة، وبتلاقيها مكتوبة على الجهاز.",
+                "A new laptop carries the warranty written on its page, and a used one carries a 2-month Root warranty. Some used devices are still under the maker's warranty, which is written on the device."),
+               Q_INBOX, Q_PAY]),
+    "used": dict(h=("لابتوبات مستعملة بكفالة في الأردن", "Used laptops in Jordan, with warranty"),
+        title="لابتوبات مستعملة بكفالة في الأردن | Used laptops in Jordan - Root",
+        intro=("لابتوبات مستعملة بحالة ممتازة من Dell وHP وLenovo وغيرها، وكفالتها مكتوبة على كل جهاز. التوصيل لكل المملكة، وبتدفع بعد ما تفحص الجهاز.",
+               "Used laptops in excellent condition from Dell, HP, Lenovo and others, with the warranty written on each one. We deliver across Jordan, and you pay after checking the device."),
+        faq=_faq_price(_avail_in("laptop", USED), "قديش أسعار اللابتوبات المستعملة؟", "How much do used laptops cost?", "أسعار اللابتوبات المستعملة", "Used laptops")
+            + [("شو كفالة اللابتوب المستعمل؟", "What warranty does a used laptop have?",
+                "كفالة شهرين من Root. " + _W2[0] + " وفي أجهزة لسا عليها كفالة الشركة، وبتلاقيها مكتوبة على الجهاز." + WLINK % "سياسة الكفالة كاملة",
+                "A 2-month Root warranty. " + _W2[1] + " Some devices are still under the maker's warranty, which is written on the device." + WLINK % "Full warranty policy"),
+               ("بقدر أفحص الجهاز قبل ما أدفع؟", "Can I check the device before I pay?",
+                "أكيد. بتفحصه وقت الاستلام، وما بتدفع إلا بعد ما تتأكد إنه مثل ما هو موصوف. بعد الاستلام ما في إرجاع أو استبدال، وأي عطل تقني بنعالجه ضمن الكفالة.",
+                "Yes. You check it when it arrives and pay only once you're sure it matches the listing. There are no returns or exchanges after delivery, and any technical fault is handled under the warranty."),
+               ("شو أفحص بلابتوب مستعمل وقت الاستلام؟", "What should I check on a used laptop when it arrives?",
+                "شغّله وتأكد من الشاشة والكيبورد والكاميرا والسماعات والواي فاي والمنافذ، وجرّبه على البطارية وعلى الشاحن، وقارن المعالج والرام والتخزين مع المكتوب على صفحته.",
+                "Turn it on and check the screen, keyboard, camera, speakers, Wi-Fi and ports. Run it on battery and on the charger, and compare the processor, memory and storage with its page."),
+               Q_INBOX, Q_PAY]),
+    "desktop": dict(h=("كمبيوترات مكتبية في الأردن", "Desktop computers in Jordan"),
+        title="كمبيوترات مكتبية وتجميعات في الأردن | Desktops in Jordan - Root",
+        intro=("كمبيوترات جاهزة للشغل والألعاب، أو تجميع حسب ميزانيتك. التوصيل لكل المملكة، وبتدفع بعد ما تفحص الجهاز.",
+               "Ready-made desktops for work and gaming, or one built to your budget. We deliver across Jordan, and you pay after checking the device."),
+        faq=_faq_price(_avail_in("desktop"), "قديش أسعار الكمبيوترات المكتبية؟", "How much do desktops cost?", "أسعار الكمبيوترات", "Desktops")
+            + [("بتجمّعوا كمبيوتر حسب الميزانية؟", "Do you build a PC to a budget?",
+                "آه. احكيلنا على واتساب ميزانيتك وشو بدك تستخدم الجهاز، ومنرد عليك بالخيارات والأسعار.",
+                "Yes. Tell us your budget and what you'll use it for on WhatsApp, and we reply with options and prices."),
+               ("شو كفالة الكمبيوتر المكتبي؟", "What warranty does a desktop have?",
+                "كل كمبيوتر كفالته مكتوبة عليه وعلى صفحته." + WLINK % "سياسة الكفالة كاملة",
+                "Each desktop has its warranty written on it and on its page." + WLINK % "Full warranty policy"), Q_PAY]),
+    "monitor": dict(h=("شاشات كمبيوتر في الأردن", "Computer monitors in Jordan"),
+        title="شاشات كمبيوتر جديدة بكفالة في الأردن | Monitors in Jordan - Root",
+        intro=("شاشات جديدة بالكرتونة وبكفالة، للشغل والألعاب والتصميم. التوصيل لكل المملكة، وبتدفع بعد ما تفحص الشاشة.",
+               "New-in-box monitors with warranty, for work, gaming and design. We deliver across Jordan, and you pay after checking the monitor."),
+        faq=_faq_price(_avail_in("monitor"), "قديش أسعار الشاشات؟", "How much do monitors cost?", "أسعار الشاشات", "Monitors")
+            + [("شو كفالة الشاشات؟", "What warranty do monitors have?",
+                "كل شاشة جديدة كفالتها مكتوبة عليها وعلى صفحتها." + WLINK % "سياسة الكفالة كاملة",
+                "Every new monitor has its warranty written on it and on its page." + WLINK % "Full warranty policy"), Q_PAY]),
+    "license": dict(h=("تراخيص ويندوز وأوفيس في الأردن", "Windows and Office licenses in Jordan"),
+        title="تراخيص ويندوز وأوفيس في الأردن | Software licenses - Root",
+        intro=("ويندوز وأوفيس ومايكروسوفت 365 أصلي وبرامج ثانية، والمفتاح بيوصلك بعد الدفع مباشرة.",
+               "Genuine Windows, Office and Microsoft 365, plus other software, with the key sent right after payment."),
+        faq=_faq_price(_avail_in("license"), "قديش أسعار التراخيص؟", "How much do licenses cost?", "أسعار التراخيص", "Licenses")
+            + [("كيف بيوصلني الترخيص؟", "How do I get the license?",
+                "التراخيص رقمية: منبعتلك مفتاح التفعيل بعد الدفع مباشرة.", "Licenses are digital: we send you the activation key right after payment."),
+               ("شو أعمل إذا ما زبط التفعيل؟", "What if activation doesn't work?",
+                "راسلنا على واتساب ومنساعدك بالتفعيل.", "Message us on WhatsApp and we'll help you activate it.")]),
+    "repair": dict(h=("صيانة وتجهيز لابتوبات وكمبيوترات", "Laptop and PC repair and setup"),
+        title="صيانة لابتوبات وكمبيوترات في الأردن | Laptop repair - Root",
+        intro=("فحص وإصلاح وترقية وتهيئة لجهازك في الأردن، ومنعطيك التكلفة قبل أي شغل.",
+               "Diagnosis, repair, upgrades and setup for your device in Jordan, with the cost quoted before any work."),
+        faq=[("بعرف التكلفة قبل ما تصلحوا الجهاز؟", "Will I know the cost before the repair?",
+              "آه. منفحص الجهاز ومنحدد المشكلة ومنعطيك التكلفة قبل أي إصلاح.", "Yes. We check the device, find the fault and give you the cost before any repair."),
+             ("بترقّوا الرام والتخزين؟", "Do you upgrade memory and storage?",
+              "آه، منضيف رام أو منركّب SSD. ابعتلنا موديل جهازك على واتساب.", "Yes, we add RAM or fit an SSD. Send us your device's model on WhatsApp."),
+             ("كيف بحجز صيانة؟", "How do I book a repair?",
+              "اختار الخدمة واضغط «احجز على واتساب»، واكتبلنا شو المشكلة.", "Pick a service, tap “Book on WhatsApp” and tell us the problem.")]),
+}
 REPAIR = [
     ("$ diagnose --quote-first", "فحص وتشخيص", "Diagnosis", "نفحص الجهاز ونحدد المشكلة ونعطيك التكلفة قبل أي إصلاح.", "We check the device, find the fault and give you the cost before any repair.", "مرحباً Root، بدي أفحص جهازي. المشكلة: ", "Hi Root, I'd like my device checked. The problem: "),
     ("$ install --windows --office", "تثبيت ويندوز وأوفيس", "Windows & Office setup", "تثبيت نظام نظيف مع تفعيل أصلي وتعريفات كاملة.", "A clean install with genuine activation and all drivers.", "مرحباً Root، بدي تثبيت ويندوز وأوفيس على جهازي. ", "Hi Root, I'd like Windows and Office installed on my device. "),
@@ -268,6 +358,9 @@ body{padding-bottom:30px}
 .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
 .foot .lat{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 .foot a{color:var(--muted)}
+.foot .seclinks{justify-content:flex-start;gap:4px 18px;margin-bottom:14px;font-size:14.5px}
+.foot .seclinks a{color:var(--ink);text-decoration:none;padding-block:6px}
+.foot .seclinks a:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:520px){.ibtn.solid .lbl{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 '''
@@ -302,6 +395,11 @@ FIELD_JS = '''
 '''
 
 
+def sec_links(pre):
+    links = [(CSLUG["laptop"], "لابتوبات", "Laptops"), (USED_SLUG, "لابتوبات مستعملة", "Used laptops")] + [(CSLUG[c], a, e) for c, a, e, _, _ in SECTIONS if c != "laptop"]
+    return '<nav class="wrap seclinks" aria-label="Sections">' + "".join(f'<a href="{pre}{sl}.html">{bi(E(a), E(e))}</a>' for sl, a, e in links) + "</nav>"
+
+
 def shell(*, pre, title, desc, canonical, og_image, og_type, ld, css, main, where):
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
@@ -326,7 +424,7 @@ def shell(*, pre, title, desc, canonical, og_image, og_type, ld, css, main, wher
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <script>(function(){{var l="ar";try{{l=localStorage.getItem("root-lang")||l}}catch(e){{}}if(location.hash==="#en")l="en";if(location.hash==="#ar")l="ar";document.documentElement.lang=l;try{{if(localStorage.getItem("root-theme")==="dark"){{document.documentElement.dataset.theme="dark";var tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content="#0a0f1f"}}}}catch(e){{}};document.documentElement.dir=l==="en"?"ltr":"rtl"}})();</script>
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{"".join(chr(10) * (k > 0) + '<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>" for k, x in enumerate(ld if isinstance(ld, list) else [ld]))}
 <style>{css}</style>
 </head>
 <body>
@@ -343,7 +441,7 @@ def shell(*, pre, title, desc, canonical, og_image, og_type, ld, css, main, wher
 <main class="wrap">
 {main}
 </main>
-<footer class="foot"><div class="wrap"><span class="lat">Root · Your Tech Partner · <a href="{pre}index.html">rootjo.com</a> · <a href="{pre}warranty.html">{bi("سياسة الكفالة", "Warranty policy")}</a> · <a href="{pre}feedback.html">{bi("آراء الزبائن", "Feedback")}</a> · <a href="https://g.page/r/CftHztVLJC8HEBM/review" target="_blank" rel="noopener">{bi("قيّمنا على Google", "Review us on Google")}</a></span><span><a href="https://www.instagram.com/rootcomputers/" target="_blank" rel="noopener">@rootcomputers</a> · info@rootjo.com · +962 7 9916 7971</span></div></footer>
+<footer class="foot">{sec_links(pre)}<div class="wrap"><span class="lat">Root · Your Tech Partner · <a href="{pre}index.html">rootjo.com</a> · <a href="{pre}warranty.html">{bi("سياسة الكفالة", "Warranty policy")}</a> · <a href="{pre}feedback.html">{bi("آراء الزبائن", "Feedback")}</a> · <a href="https://g.page/r/CftHztVLJC8HEBM/review" target="_blank" rel="noopener">{bi("قيّمنا على Google", "Review us on Google")}</a></span><span><a href="https://www.instagram.com/rootcomputers/" target="_blank" rel="noopener">@rootcomputers</a> · info@rootjo.com · +962 7 9916 7971</span></div></footer>
 {WA_SYMBOL}
 <script>
 (function(){{
@@ -402,10 +500,43 @@ html[lang="en"] .sh h2{font-family:var(--f-lat);font-weight:500;text-transform:u
 .specs dt{color:var(--muted)}
 .specs dd{margin:0;font-family:var(--f-lat);direction:ltr;text-align:left;overflow-wrap:anywhere}
 html[dir="rtl"] .specs dd{text-align:right}
+.sh .all{color:var(--muted);font-size:14.5px;text-underline-offset:4px;flex:none}
+.sh .all:hover{color:var(--ink)}
+.alts{margin-bottom:50px}
 .more{grid-template-columns:repeat(3,1fr)}
+/* four alternatives fill the two-column grid on phones and tablets; three fit the desktop row */
+@media (min-width:861px){.more>:nth-child(4){display:none}}
 @media (max-width:860px){.prod{grid-template-columns:1fr;gap:20px}.gal{position:relative;top:auto}.more{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.acts,.perks,.more{grid-template-columns:1fr}.pprice b{font-size:44px}.specs div{grid-template-columns:1fr;gap:2px;padding:11px 18px}}
 '''
+
+
+ALL_AR = {"laptop": "اللابتوبات", "desktop": "الكمبيوترات", "monitor": "الشاشات", "license": "التراخيص"}
+
+
+def has_gpu(p):
+    return bool(re.search(r"\b(rtx|gtx|geforce|quadro|t\d{3,4}|radeon rx)\b", " ".join(str(v) for k, v in p.get("specs", []) if k == "gpu").lower()))
+
+
+def brand_of(p):
+    n = p["name"].lower()
+    return (p.get("brand") or ("Microsoft" if re.match(r"(microsoft|windows|office)\b", n) else p["name"].split()[0])).lower()
+
+
+def distance(p, o):
+    """How far another product is from this one: price gap first, then new/used, gaming graphics and brand."""
+    d = abs(math.log(max(o["price"], 1) / max(p["price"], 1)))
+    d += 10 * (o["category"] != p["category"])
+    if p["category"] == "license":
+        return d + (brand_of(o) != brand_of(p))
+    d += .35 * ((o.get("condition") in USED) != (p.get("condition") in USED))
+    d += .2 * (has_gpu(o) != has_gpu(p))
+    return d + .03 * (brand_of(o) != brand_of(p))
+
+
+def similar(p, n=4):
+    pool = [o for o in visible if o["slug"] != p["slug"] and o.get("status") == "available"]
+    return sorted(pool, key=lambda o: (round(distance(p, o), 4), home_sort(o), o["slug"]))[:n]
 
 
 def product_page(p, others):
@@ -420,10 +551,16 @@ def product_page(p, others):
     tag = '<span class="tag">Sold out</span>' if sold else offer_tag(p) if offer_on(p) else ('<span class="tag new">New in</span>' if is_new(p) else '<span class="tag">In stock</span>')
     specs = "".join(f'<div><dt>{bi(*map(E, LBL.get(k, (k, k))))}</dt><dd>{E(v)}</dd></div>' for k, v in p.get("specs", []))
     perks = "".join(f'<div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true">{PERKS[k][2]}</svg>{bi(PERKS[k][0], PERKS[k][1])}</div>' for k in p.get("perks", []) if k in PERKS)
-    more = "".join(card(o, "../") for o in others[:3])
+    more = "".join(card(o, "../") for o in others[:4])
     sec = next((s for s in SECTIONS if s[0] == p["category"]), None)
+    used_lap = p["category"] == "laptop" and p.get("condition") in USED
+    all_url = f"../{USED_SLUG if used_lap else CSLUG[p['category']]}.html"
+    all_txt = bi("كل اللابتوبات المستعملة", "All used laptops") if used_lap else bi(f"كل {ALL_AR[p['category']]}", f"All {sec[2].lower()}")
+    more_h = bi("بدائل متوفرة", "Alternatives in stock") if sold else bi("خيارات مشابهة متوفرة", "Similar options in stock")
+    more_html = f'<div class="sh"><h2>{more_h}</h2><a class="all" href="{all_url}">{all_txt}</a></div><div class="grid more">{more}</div>' if more else ""
     crumb = (f'<nav class="crumbs" aria-label="breadcrumb"><a href="../index.html">{bi("الرئيسية", "Home")}</a>'
-             + (f'<a href="../{CSLUG[p["category"]]}.html">{bi(E(sec[1]), E(sec[2]))}</a>' if sec else "") + "</nav>")
+             + (f'<a href="../{CSLUG[p["category"]]}.html">{bi(E(sec[1]), E(sec[2]))}</a>' if sec else "")
+             + (f'<a href="../{USED_SLUG}.html">{bi("لابتوبات مستعملة", "Used laptops")}</a>' if used_lap else "") + "</nav>")
     img_abs = f"{BASE}/img/og/{p['slug']}.jpg"
     _ct = {"new": "جديد", "open-box": "جديد", "used": "مستعمل", "like-new": "مستعمل بحالة الجديد", "digital": "ترخيص أصلي"}.get(p.get("condition"), "")
     title = f"{name} – {_ct + ' ' if _ct else ''}بسعر {p['price']} دينار | Root"
@@ -491,8 +628,9 @@ def product_page(p, others):
       </ul>
     </div>
   </div>
+  {'<div class="alts">' + more_html + '</div>' if sold and more else ''}
   {f'<div class="sh"><h2>{bi("المواصفات", "Specifications")}</h2><span class="k">Specs</span></div><dl class="specs glass">{specs}</dl>' if specs else ''}
-  {f'<div class="sh"><h2>{bi("أجهزة ثانية متوفرة", "More in stock")}</h2><span class="k">More</span></div><div class="grid more">{more}</div>' if more else ''}{track}'''
+  {'' if sold else more_html}{track}'''
     return shell(pre="../", title=title, desc=desc, canonical=f"{BASE}/p/{p['slug']}", og_image=img_abs, og_type="product",
                  ld=ld, css=PCSS, main=main, where="product_page")
 
@@ -515,9 +653,7 @@ def og_image(p):
 
 for p in visible:
     og_image(p)
-    others = [o for o in visible if o["slug"] != p["slug"] and o.get("status") == "available"]
-    others.sort(key=lambda o: o["category"] != p["category"])
-    open(os.path.join(OUT, "p", p["slug"] + ".html"), "w", encoding="utf-8").write(product_page(p, others))
+    open(os.path.join(OUT, "p", p["slug"] + ".html"), "w", encoding="utf-8").write(product_page(p, similar(p)))
 
 # ---------- section pages (laptops.html, desktops.html, ...) ----------
 CCSS = SUB_CSS + '''
@@ -541,13 +677,37 @@ html[lang="en"] .chead h1{font-family:var(--f-lat);font-weight:500;text-transfor
 .askbox{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:26px 0 0;padding:22px 24px;border-radius:20px;border:1px dashed var(--line-2);background:var(--w4)}
 .askbox p{margin:0;font-weight:500}
 .askbox a{color:var(--head);font-weight:600}
+.faqsec{margin-top:54px}
+.faqsec h2{margin:0 0 16px;font-weight:600;font-size:clamp(24px,3vw,32px)}
+html[lang="en"] .faqsec h2{font-family:var(--f-lat);font-weight:500;text-transform:uppercase}
+.qa a{color:var(--head)}
+.qa bdi{white-space:nowrap}
 @media (max-width:520px){.svcs{grid-template-columns:1fr}.catnav{width:auto}}
-'''
+''' + FAQ_CSS
 
 
-def cat_page(cid, ar, en, dar, den):
-    slug = CSLUG[cid]
-    nav = "".join(f'<a href="{CSLUG[c]}.html"{" aria-current=page" if c == cid else ""}>{bi(E(a), E(e))}</a>' for c, a, e, _, _ in SECTIONS)
+def faq_block(faq):
+    return ('<section class="faqsec"><h2>' + bi("أسئلة شائعة", "FAQ") + '</h2><div class="faq">'
+            + "".join(f'<details class="qa"><summary>{bi(E(q), E(qe))}</summary><p>{bi(a, ae)}</p></details>' for q, qe, a, ae in faq) + "</div></section>")
+
+
+def faq_ld(faq):
+    plain = lambda h: html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"\s*<a [^>]*>.*?</a>", "", h)))
+    return {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ar",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, _, a, _ in faq]}
+
+
+NAV = [(CSLUG["laptop"], "لابتوبات", "Laptops"), (USED_SLUG, "لابتوبات مستعملة", "Used laptops")] + [(CSLUG[c], a, e) for c, a, e, _, _ in SECTIONS if c != "laptop"]
+
+
+def cat_page(cid):
+    slug = USED_SLUG if cid == "used" else CSLUG[cid]
+    pg = PAGES[cid]
+    ar, en = pg["h"]
+    dar, den = pg["intro"]
+    kick = next(e for sl, _, e in NAV if sl == slug)
+    nav = "".join(f'<a href="{sl}.html"{" aria-current=page" if sl == slug else ""}>{bi(E(a), E(e))}</a>' for sl, a, e in NAV)
+    items = []
     if cid == "repair":
         grid = '<div class="svcs">' + "".join(
             f'<article class="svc glass"><code>{E(r[0])}</code><h2>{bi(E(r[1]), E(r[2]))}</h2><p>{bi(E(r[3]), E(r[4]))}</p>'
@@ -555,25 +715,28 @@ def cat_page(cid, ar, en, dar, den):
             for r in REPAIR) + "</div>"
         count = f'<span class="count"><b>{len(REPAIR)}</b>{bi("خدمات", "services")}</span>'
     else:
-        items = sorted([p for p in visible if p["category"] == cid], key=home_sort)
+        items = sorted([p for p in visible if (p["category"] == "laptop" and p.get("condition") in USED if cid == "used" else p["category"] == cid)], key=home_sort)
         n = sum(p.get("status") != "sold" for p in items)
         grid = '<div class="grid">' + "".join(card(p, "") for p in items) + "</div>"
         count = f'<span class="count"><b>{n}</b>{bi("متوفر", "in stock")}</span>' if n else f'<span class="count">{bi("حسب الطلب", "Made to order")}</span>'
-    main = f'''  <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">{bi("الرئيسية", "Home")}</a></nav>
+    up = f'<a href="{CSLUG["laptop"]}.html">{bi("لابتوبات", "Laptops")}</a>' if cid == "used" else ""
+    main = f'''  <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">{bi("الرئيسية", "Home")}</a>{up}</nav>
   <nav class="catnav" aria-label="Sections">{nav}</nav>
-  <div class="chead"><div><span class="k">{E(en)}</span><h1>{bi(E(ar), E(en))}</h1><p>{bi(E(dar), E(den))}</p></div>{count}</div>
+  <div class="chead"><div><span class="k">{E(kick)}</span><h1>{bi(E(ar), E(en))}</h1><p>{bi(E(dar), E(den))}</p></div>{count}</div>
   {grid}
-  <div class="askbox"><p>{bi("ما لقيت اللي بدك ياه؟ قلنا شو بدك ومنوفره لك.", "Can't find what you need? Tell us and we'll source it.")}</p><a href="index.html#request">{bi("اطلب جهازك ←", "Request a device →")}</a></div>'''
-    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{ar} - Root", "url": f"{BASE}/{slug}",
+  <div class="askbox"><p>{bi("ما لقيت اللي بدك ياه؟ قلنا شو بدك ومنوفره لك.", "Can't find what you need? Tell us and we'll source it.")}</p><a href="index.html#request">{bi("اطلب جهازك ←", "Request a device →")}</a></div>
+  {faq_block(pg["faq"])}'''
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": ar, "description": dar, "url": f"{BASE}/{slug}",
           "isPartOf": {"@type": "WebSite", "name": "Root Computers", "url": BASE + "/"}}
     if cid != "repair":
-        ld["mainEntity"] = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": k + 1, "url": f"{BASE}/p/{p['slug']}", "name": p["name"]} for k, p in enumerate([q for q in visible if q["category"] == cid])]}
-    return shell(pre="", title=f"{en} | {ar} - Root Computers", desc=f"{dar} {den}", canonical=f"{BASE}/{slug}",
-                 og_image=f"{BASE}/img/og-image.jpg", og_type="website", ld=ld, css=CCSS, main=main, where=f"category_{slug}")
+        ld["mainEntity"] = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": k + 1, "url": f"{BASE}/p/{p['slug']}", "name": p["name"]} for k, p in enumerate([q for q in items if q.get("status") != "sold"])]}
+    return shell(pre="", title=pg["title"], desc=f"{dar} {den}", canonical=f"{BASE}/{slug}",
+                 og_image=f"{BASE}/img/og-image.jpg", og_type="website", ld=[ld, faq_ld(pg["faq"])], css=CCSS, main=main, where=f"category_{slug}")
 
 
 for sec in SECTIONS:
-    open(os.path.join(OUT, CSLUG[sec[0]] + ".html"), "w", encoding="utf-8").write(cat_page(*sec))
+    open(os.path.join(OUT, CSLUG[sec[0]] + ".html"), "w", encoding="utf-8").write(cat_page(sec[0]))
+open(os.path.join(OUT, USED_SLUG + ".html"), "w", encoding="utf-8").write(cat_page("used"))
 
 # ---------- warranty policy + 404 ----------
 TCSS = SUB_CSS + '''
@@ -678,7 +841,7 @@ for p in visible:
         lm[p["slug"]] = {"fp": fp, "date": today}
 lm = {k: v for k, v in lm.items() if any(p["slug"] == k for p in visible)}
 open(LM_PATH, "w", encoding="utf-8").write(json.dumps(lm, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
-urls = [(BASE + "/", today), (f"{BASE}/warranty", today), (f"{BASE}/feedback", today)] + [(f"{BASE}/{CSLUG[c[0]]}", today) for c in SECTIONS] + [(f"{BASE}/p/{p['slug']}", lm[p["slug"]]["date"]) for p in visible]
+urls = [(BASE + "/", today), (f"{BASE}/warranty", today), (f"{BASE}/feedback", today)] + [(f"{BASE}/{CSLUG[c[0]]}", today) for c in SECTIONS] + [(f"{BASE}/{USED_SLUG}", today)] + [(f"{BASE}/p/{p['slug']}", lm[p["slug"]]["date"]) for p in visible]
 SM_IMG = {BASE + "/": [BASE + "/img/logo.png", BASE + "/img/og-image.jpg"]}
 SM_IMG.update({f"{BASE}/p/{p['slug']}": [f"{BASE}/{p['image']}"] for p in visible if p.get("image")})
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + \
@@ -709,6 +872,7 @@ _ll = [f"# Root Computers (روت)\n",
        f"- [Customer feedback]({BASE}/feedback): real messages from customers.",
        "- Ordering: choose a device on the site and order on WhatsApp, or request any model and Root sources it.\n",
        "## Sections\n"] + [f"- [{s[2]}]({BASE}/{CSLUG[s[0]]}): {s[4]}" for s in SECTIONS] + \
+      [f"- [Used laptops]({BASE}/{USED_SLUG}): {PAGES['used']['intro'][1]}"] + \
       ["", f"## Devices in stock (updated {today}, prices in Jordanian dinars)\n"] + [_llm_line(p) for p in _avail]
 open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write("\n".join(_ll) + "\n")
 open(os.path.join(OUT, "CNAME"), "w").write("rootjo.com\n")
@@ -718,7 +882,7 @@ open(os.path.join(OUT, ".nojekyll"), "w").write("")
 # sitemap use, so Google sees one URL per page. Set PREVIEW=1 for the claude.ai preview, which needs .html links.
 if not os.environ.get("PREVIEW"):
     import re as _re, glob as _glob
-    _PAGES = r"(?:p/[a-z0-9-]+|laptops|desktops|monitors|licenses|repair|warranty|feedback|index)"
+    _PAGES = r"(?:p/[a-z0-9-]+|laptops|used-laptops|desktops|monitors|licenses|repair|warranty|feedback|index)"
     def _clean(m):
         path, frag = m.group(2), m.group(3) or ""
         path = "" if path == "index" else path

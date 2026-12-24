@@ -389,6 +389,9 @@ html[lang="en"] .bhead h2{font-family:var(--f-lat);font-weight:500;text-transfor
 .bm.thin span{font-weight:300;letter-spacing:.16em}
 .bm.bold span{font-weight:600;letter-spacing:.02em}
 footer .fline{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
+footer .seclinks{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:14px;font-size:14.5px}
+footer .seclinks a{color:var(--ink);text-decoration:none;padding-block:6px}
+footer .seclinks a:hover{text-decoration:underline;text-underline-offset:4px}
 footer .lat{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 
 /* ---------- phone dock ---------- */
@@ -633,6 +636,7 @@ __CUR_CSS__
     <div class="wrap bhead"><span class="k lat">Brands</span><h2 data-i18n="b_h">ماركات عالمية بنوفرها</h2></div>
     <div class="bstrip"><div class="btrack" id="btrack"></div></div>
   </div>
+  <nav class="wrap seclinks" aria-label="Sections"><a href="laptops.html" data-i18n="sl1">لابتوبات</a><a href="used-laptops.html" data-i18n="sl2">لابتوبات مستعملة</a><a href="desktops.html" data-i18n="sl3">كمبيوترات مكتبية</a><a href="monitors.html" data-i18n="sl4">شاشات</a><a href="licenses.html" data-i18n="sl5">تراخيص البرامج</a><a href="repair.html" data-i18n="sl6">الصيانة والتجهيز</a></nav>
   <div class="wrap fline"><span class="lat">Root · Your Tech Partner · rootjo.com · <a href="warranty.html" data-i18n="pol">سياسة الكفالة</a> · <a href="feedback.html" data-i18n="fbl">آراء الزبائن</a> · <a href="https://g.page/r/CftHztVLJC8HEBM/review" target="_blank" rel="noopener" data-i18n="rvw">قيّمنا على Google</a></span><span data-i18n="foot">الأسعار والتوفر قابلة للتغيير، ويؤكدها فريقنا عند الطلب.</span></div>
 </footer>
 
@@ -912,7 +916,7 @@ __CUR_CSS__
     n_rep: "Repair", rp_h: "Repair & setup", rp_p: "Diagnosis, repair, upgrades and setup for your device, with the cost quoted before any work.", rp_all: "Repair page", rp_btn: "Book on WhatsApp", rp1h: "Diagnosis", rp1p: "We check the device, find the fault and give you the cost before any repair.", rp2h: "Windows & Office setup", rp2p: "A clean install with genuine activation and all drivers.", rp3h: "RAM & SSD upgrades", rp3p: "Speed up your device with more RAM or an SSD.", rp4h: "Cleaning & tune-up", rp4p: "Internal cleaning and a tune-up for speed and temperature.",
     rv_h: "Root customer feedback", rv_p: "Real messages we received on Instagram after delivery.", rv_go: "See all feedback", ab_h: "Who is Root?", ab_p: "Root is an online store that aims to offer the best services and devices at the best value for money, with flexible dealings and very high credibility, run by Eng. Almotasem Billah Romman.", pol: "Warranty policy", sold_h: "Sold recently", tot: "Total",
     n_fb: "Customer feedback", fbl: "Feedback", rvw: "Review us on Google",
-    b_h: "Global brands we carry", c_h: "Contact us", c1: "Start a chat", c2: "Call", c3: "Follow", c4: "Email us", foot: "Prices and availability may change; our team confirms them when you order."
+    b_h: "Global brands we carry", sl1: "Laptops", sl2: "Used laptops", sl3: "Desktops", sl4: "Monitors", sl5: "Software licenses", sl6: "Repair & setup", c_h: "Contact us", c1: "Start a chat", c2: "Call", c3: "Follow", c4: "Email us", foot: "Prices and availability may change; our team confirms them when you order."
   };
   var ROLL = { ar: ["توصيل لكل المملكة", "الدفع بعد المعاينة", "ويندوز وأوفيس أصليين", "كفالة مكتوبة على كل جهاز", "نوفر أي جهاز بالطلب"], en: ["Delivery across Jordan", "Pay after you check it", "Genuine Windows & Office", "Warranty on every device", "Any device, sourced"] };
   function setLang(l) {
