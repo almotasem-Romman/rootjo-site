@@ -190,6 +190,9 @@ def offer_tag(p):
     return f'<span class="tag offer" data-until="{u}">Offer · {u[8:]}/{u[5:7]}</span>'
 
 
+LAST_TAG = '<span class="tag offer">Last one</span>'
+
+
 def is_new(p):
     if not p.get("added") or p.get("status") == "sold":
         return False
@@ -248,6 +251,8 @@ def card(p, pre, bilingual=True):
         tag = '<span class="tag">Sold out</span>'
     elif offer_on(p):
         tag = offer_tag(p)
+    elif p.get("last_one"):
+        tag = LAST_TAG
     elif is_new(p):
         tag = '<span class="tag new">New in</span>'
     else:
@@ -548,7 +553,7 @@ def product_page(p, others):
     c = COND.get(p.get("condition"), ("", ""))
     na, ne = p.get("condition_note_ar") or "", p.get("condition_note_en") or ""
     cond_html = bi(E(c[0]) + (f" · {E(na)}" if na else ""), E(c[1]) + (f" · {E(ne)}" if ne else ""))
-    tag = '<span class="tag">Sold out</span>' if sold else offer_tag(p) if offer_on(p) else ('<span class="tag new">New in</span>' if is_new(p) else '<span class="tag">In stock</span>')
+    tag = '<span class="tag">Sold out</span>' if sold else offer_tag(p) if offer_on(p) else LAST_TAG if p.get("last_one") else ('<span class="tag new">New in</span>' if is_new(p) else '<span class="tag">In stock</span>')
     specs = "".join(f'<div><dt>{bi(*map(E, LBL.get(k, (k, k))))}</dt><dd>{E(v)}</dd></div>' for k, v in p.get("specs", []))
     perks = "".join(f'<div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true">{PERKS[k][2]}</svg>{bi(PERKS[k][0], PERKS[k][1])}</div>' for k in p.get("perks", []) if k in PERKS)
     more = "".join(card(o, "../") for o in others[:4])
@@ -600,10 +605,10 @@ def product_page(p, others):
     _d = lambda n: f'<b><bdi dir="ltr"><span data-jod="{p["price"] + n}">{p["price"] + n}</span> <span data-cu>JD</span></bdi></b>'
     dtot = "" if sold or p["category"] == "license" else (f'<div class="dtot"><span>{bi("مع التوصيل داخل عمّان:", "With delivery in Amman:")} {_d(3)}</span>'
              f'<span>{bi("باقي المحافظات:", "Other governorates:")} {_d(5)}</span></div>')
-    offer = ""
+    offer = f'<p class="offerline">{bi("آخر جهاز متوفر", "Last one available")}</p>' if p.get("last_one") and not sold else ""
     if offer_on(p):
         _u = p["offer_until"]; _dd = f'<bdi dir="ltr">{_u[8:]}/{_u[5:7]}/{_u[:4]}</bdi>'
-        offer = f'<p class="offerline" data-until="{_u}">{bi("عرض لغاية " + _dd, "Offer until " + _dd)}</p>'
+        offer += f'<p class="offerline" data-until="{_u}">{bi("عرض لغاية " + _dd, "Offer until " + _dd)}</p>'
         ld["offers"]["priceValidUntil"] = _u
     track = f'<script>window.gtag&&gtag("event","view_item",{{currency:"JOD",value:{p["price"]},items:[{{item_id:"{p["slug"]}"}}]}});</script>'
     main = f'''  {crumb}

@@ -790,7 +790,7 @@ __CUR_CSS__
     var msg = sold ? T("مرحباً Root، " + p.name + " غير متوفر حالياً. في إشي مشابه؟\n" + share, "Hi Root, " + p.name + " is out of stock. Do you have something similar?\n" + share)
                    : T("مرحباً Root، بدي أطلب: " + p.name + " بسعر " + p.price + " JD\n" + share, "Hi Root, I'd like to order: " + p.name + " (" + p.price + " JD)\n" + share);
     var hud = (p.card_specs || []).slice(0, 4).map(function (x) { return "<li><em>" + hudLabel(x, p.category) + "</em>" + esc(x) + "</li>"; }).join("");
-    var tag = sold ? '<span class="tag">Sold out</span>' : offerOn(p) ? '<span class="tag offer">Offer · ' + dm(p.offer_until) + "</span>" : isNew(p) ? '<span class="tag new">New in</span>' : '<span class="tag">' + (p.condition === "used" || p.condition === "like-new" ? "Used" : p.condition === "digital" ? "Digital" : "New") + "</span>";
+    var tag = sold ? '<span class="tag">Sold out</span>' : offerOn(p) ? '<span class="tag offer">Offer · ' + dm(p.offer_until) + "</span>" : p.last_one ? '<span class="tag offer">Last one</span>' : isNew(p) ? '<span class="tag new">New in</span>' : '<span class="tag">' + (p.condition === "used" || p.condition === "like-new" ? "Used" : p.condition === "digital" ? "Digital" : "New") + "</span>";
     return '<article class="card' + (sold ? " sold" : "") + '" style="animation-delay:' + Math.min(i, 12) * 35 + 'ms">' +
       '<div class="cmeta"><span>' + (CAT_LAT[p.category] || "") + " · " + esc(p.brand || "") + "</span>" + tag + "</div>" +
       '<a class="cimg" href="p/' + esc(p.slug) + '.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="' + esc(p.image) + '" alt=""></a>' +
