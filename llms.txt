@@ -27,8 +27,9 @@
 - [Repair & setup](https://rootjo.com/repair): Diagnosis, repair, upgrades and setup for your device, with the cost quoted before any work.
 - [Used laptops](https://rootjo.com/used-laptops): Used laptops in excellent condition from Dell, HP, Lenovo and others, with the warranty written on each one. We deliver across Jordan, and you pay after checking the device.
 
-## Devices in stock (updated 2026-12-24, prices in Jordanian dinars)
+## Devices in stock (updated 2026-12-25, prices in Jordanian dinars)
 
+- [Dell Latitude 7430](https://rootjo.com/p/dell-latitude-7430): 374 JD (was 409 JD), Used, 2-month warranty. Intel Core i7-1265U vPro (12th Gen), 32GB 3200MT/s, 500GB SSD, 14" FHD
 - [Lenovo Legion R24e](https://rootjo.com/p/lenovo-legion-r24e): 98 JD (was 128 JD), New in box, 3-year warranty. 23.8" FHD (1920×1080) IPS, 180Hz VRR, 0.5ms MPRT, AMD FreeSync, 99% sRGB, 1000:1, 300 nits, HDMI 2.1 (TMDS), DisplayPort 1.4, 3.5mm audio out
 - [Gaming PC · Ultra 7 265F · RTX 5060](https://rootjo.com/p/gaming-pc-ultra7-265f-rtx5060): 1414 JD (was 1444 JD), New in box, 1-year warranty. Intel Core Ultra 7 265F, 20 cores, up to 5.3GHz, 30MB cache, NVIDIA GeForce RTX 5060 8GB GDDR7, 16GB DDR5 6000MHz Kingston FURY RGB, 1TB NV3 M.2 NVMe SSD (up to 6000MB/s)
 - [Gaming PC · i5-12400F · RTX 3050](https://rootjo.com/p/gaming-pc-i5-12400f-rtx3050): 754 JD (was 784 JD), New in box, 1-year warranty. Intel Core i5-12400F, up to 4.4GHz, 6 cores / 12 threads, NVIDIA GeForce RTX 3050 6GB GDDR6, dual fan, 16GB DDR4 3200MHz Kingston, 500GB NV3 NVMe SSD (up to 5000MB/s)
@@ -62,7 +63,6 @@
 - [Autodesk Maya 1-Year Subscription](https://rootjo.com/p/autodesk-maya-1-year): 18 JD (was 48 JD), Digital license. Autodesk Maya, 1-year subscription, 1 person, Original subscription, activated by an invite sent to your own email
 - [Office 2024 Professional Plus](https://rootjo.com/p/office-2024-pro-plus): 20 JD (was 50 JD), Digital license. Microsoft Office 2024 Professional Plus, Original Microsoft license (100% genuine), activation code, Lifetime license, Activates once on one device
 - [MATLAB 1-Year Subscription](https://rootjo.com/p/matlab-subscription-1-year): 18 JD (was 48 JD), Digital license. MATLAB by MathWorks, 1-year subscription, 1 person, Activated on a new email account that we create and hand to you
-- [Dell Latitude 7430](https://rootjo.com/p/dell-latitude-7430): 379 JD (was 409 JD), Used, 2-month warranty. Intel Core i7-1265U vPro (12th Gen), 32GB 3200MT/s, 500GB SSD, 14" FHD
 - [Microsoft Project Professional 2021](https://rootjo.com/p/microsoft-project-professional-2021): 19 JD (was 49 JD), Digital license. Microsoft Project Professional 2021, Original Microsoft license (100% genuine), Lifetime license, Activates once on one device
 - [Microsoft Visio Professional 2021](https://rootjo.com/p/microsoft-visio-professional-2021): 19 JD (was 49 JD), Digital license. Microsoft Visio Professional 2021, Original Microsoft license (100% genuine), Lifetime license, Activates once on one device
 - [Dell Latitude 5440](https://rootjo.com/p/dell-latitude-5440): 415 JD (was 445 JD), Used, like new, 2-month warranty. Intel Core i5-1335U (13th Gen), 16GB DDR4-3200, 500GB M.2 NVMe SSD, 14" FHD IPS
