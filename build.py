@@ -275,7 +275,7 @@ def card(p, pre, bilingual=True):
 
 # ---------- home page ----------
 def home_sort(p):
-    return (p.get("status") == "sold", "".join(chr(0x10FFFF - ord(ch)) for ch in (p.get("added") or "")))
+    return (p.get("status") == "sold", not p.get("pinned"), "".join(chr(0x10FFFF - ord(ch)) for ch in (p.get("added") or "")))
 
 grid0 = "".join(card(p, "", bilingual=False) for p in sorted(visible, key=home_sort))
 data = json.dumps(visible, ensure_ascii=False).replace("</", "<\\/")

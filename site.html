@@ -779,6 +779,7 @@ __CUR_CSS__
       if (S.sort === "lo") return a.price - b.price;
       if (S.sort === "hi") return b.price - a.price;
       if (S.sort === "az") return a.name.localeCompare(b.name);
+      var pin = (b.pinned === true) - (a.pinned === true); if (pin) return pin;
       return (b.added || "").localeCompare(a.added || "") || a._k - b._k;
     });
     return out;
