@@ -1,0 +1,50 @@
+{
+ "brand": "<span style=\"font:800 27px/1 Poppins;letter-spacing:-.02em\">logitech</span>",
+ "brand_bg": "#0F1C38",
+ "cover": "H151",
+ "name": "Logitech H151",
+ "emoji": "🎧",
+ "big": [
+  {
+   "v": "3.5",
+   "u": "mm",
+   "s": "Audio jack"
+  },
+  {
+   "v": "2",
+   "u": "sides",
+   "s": "Rotating boom"
+  },
+  {
+   "v": "Mic",
+   "u": "",
+   "s": "Noise-cancelling"
+  }
+ ],
+ "more": [
+  "Volume & mute",
+  "PC",
+  "Mac",
+  "Phone"
+ ],
+ "cond": "جديدة بالكرتونة",
+ "war": "كفالة رسمية",
+ "price": "19",
+ "old": "33",
+ "specs": [
+  "مدخل صوت 3.5mm واحد",
+  "مايكروفون عازل للضجيج بيلف يمين أو يسار",
+  "تحكم بالصوت وكتم المايك من الكيبل",
+  "صوت ستيريو",
+  "كمبيوتر وماك وموبايل (مدخل 3.5mm)"
+ ],
+ "tags": [
+  "#Logitech",
+  "#H151",
+  "#سماعات"
+ ],
+ "layout": {
+  "scale": 1.08,
+  "cx": 440
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "brand": "<span style=\"font:800 27px/1 Poppins;letter-spacing:-.02em\">logitech</span>",
+ "brand_bg": "#0F1C38",
+ "cover": "H390",
+ "name": "Logitech H390",
+ "emoji": "🎧",
+ "big": [
+  {
+   "v": "USB",
+   "u": "",
+   "s": "Plug & Play"
+  },
+  {
+   "v": "30",
+   "u": "mm",
+   "s": "Drivers"
+  },
+  {
+   "v": "Mic",
+   "u": "",
+   "s": "Noise-cancelling"
+  }
+ ],
+ "more": [
+  "Volume & mute",
+  "Leatherette cushions",
+  "1.9 m"
+ ],
+ "cond": "جديدة بالكرتونة",
+ "war": "كفالة رسمية",
+ "price": "29",
+ "old": "36",
+ "specs": [
+  "توصيل USB-A مباشر (Plug & Play)",
+  "سماعات 30mm بصوت ستيريو ديجيتال",
+  "مايكروفون عازل للضجيج بينطوي",
+  "تحكم بالصوت وكتم المايك من الكيبل",
+  "مخدات جلدية مريحة · كيبل 1.9 متر"
+ ],
+ "tags": [
+  "#Logitech",
+  "#H390",
+  "#سماعات"
+ ],
+ "layout": {
+  "scale": 1.28,
+  "cx": 440
+ }
+}

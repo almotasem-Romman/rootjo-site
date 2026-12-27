@@ -1,0 +1,50 @@
+{
+ "brand": "<span style=\"font:800 27px/1 Poppins;letter-spacing:-.02em\">logitech</span>",
+ "brand_bg": "#0F1C38",
+ "cover": "H340",
+ "name": "Logitech H340",
+ "emoji": "🎧",
+ "big": [
+  {
+   "v": "USB",
+   "u": "",
+   "s": "Plug & Play"
+  },
+  {
+   "v": "1.9",
+   "u": "m",
+   "s": "Cable"
+  },
+  {
+   "v": "Mic",
+   "u": "",
+   "s": "Noise-cancelling"
+  }
+ ],
+ "more": [
+  "Digital stereo",
+  "Windows",
+  "Mac",
+  "Chrome OS"
+ ],
+ "cond": "جديدة بالكرتونة",
+ "war": "كفالة رسمية",
+ "price": "24",
+ "old": "29",
+ "specs": [
+  "توصيل USB-A مباشر (Plug & Play)",
+  "مايكروفون عازل للضجيج",
+  "صوت ستيريو ديجيتال",
+  "كيبل 1.9 متر",
+  "ويندوز وماك وChrome OS"
+ ],
+ "tags": [
+  "#Logitech",
+  "#H340",
+  "#سماعات"
+ ],
+ "layout": {
+  "scale": 1.16,
+  "cx": 440
+ }
+}

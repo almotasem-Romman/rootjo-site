@@ -1,0 +1,49 @@
+{
+ "brand": "<span style=\"font:800 27px/1 Poppins;letter-spacing:-.02em\">logitech</span>",
+ "brand_bg": "#0F1C38",
+ "cover": "H540",
+ "name": "Logitech H540",
+ "emoji": "🎧",
+ "big": [
+  {
+   "v": "USB",
+   "u": "",
+   "s": "Plug & Play"
+  },
+  {
+   "v": "HD",
+   "u": "",
+   "s": "Built-in EQ"
+  },
+  {
+   "v": "Mic",
+   "u": "",
+   "s": "Noise-cancelling"
+  }
+ ],
+ "more": [
+  "On-ear controls",
+  "Mute light",
+  "Padded"
+ ],
+ "cond": "جديدة بالكرتونة",
+ "war": "كفالة رسمية",
+ "price": "37",
+ "old": "49",
+ "specs": [
+  "توصيل USB-A مباشر (Plug & Play)",
+  "صوت HD مع إيكولايزر مدمج",
+  "مايكروفون عازل للضجيج",
+  "أزرار تحكم على السماعة + لمبة كتم المايك",
+  "مخدات جلدية مبطنة · ويندوز وماك وChrome OS"
+ ],
+ "tags": [
+  "#Logitech",
+  "#H540",
+  "#سماعات"
+ ],
+ "layout": {
+  "scale": 1.04,
+  "cx": 440
+ }
+}
