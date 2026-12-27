@@ -29,7 +29,9 @@ lw, lh = Image.open(os.path.join(B, 'laptop_lit.png')).size
 tall = L.get('shape', 'tall' if lw / lh < .85 else 'wide') == 'tall'
 # Windows/Office (or macOS) + gift under every laptop, the owner's choice of 2026-12-27. Monitors and licenses have no such perks, so no line.
 perks_line = not tall and D.get('perks_line', any(re.search('Windows|Office|macOS', q) for q in D.get('perks', [])))
-FLOOR = L.get('floor', 916 if tall else (790 if perks_line else 835)); TOP = 352 if tall else 362
+# rows under the device; the bar was slimmed from 232 to 176 on 2026-12-27 (owner's edit) and the device got the room
+K, O, BAR, BAR_H = 992, 1152, 1232, 176
+FLOOR = L.get('floor', 960 if tall else (835 if perks_line else 879)); TOP = 352 if tall else 362
 mw, mh = (390, FLOOR - TOP) if tall else (720, FLOOR - TOP)
 s = min(mw / lw, mh / lh) * L.get('scale', 1); w, h = lw * s, lh * s
 x, y = L.get('cx', 537 if tall else 545) - w / 2, FLOOR - h
@@ -38,6 +40,9 @@ dev = (f'<img class="abs" src="refl.png" style="{box}"><img class="abs" src="sha
        f'<img class="abs" src="laptop_lit.png" style="left:{x:.1f}px;top:{y:.1f}px;width:{w:.1f}px">')
 
 tm = lambda t: t.replace('™', '<sup>™</sup>')
+# on the image the perks are English and short (owner's edit): Bag, Mouse, macOS. The caption keeps the full Arabic words.
+gift_en = [e for a, e in (('شنطة', 'Bag'), ('ماوس', 'Mouse')) if a in D.get('gift', '')]
+perks_en = ['macOS' if 'macOS' in q else q for q in D.get('perks', [])]
 def fit(cls, inner, maxw, tag='div', st=''): return f'<{tag} class="fit {cls}" data-w="{maxw}" style="{st}">{inner}</{tag}>'
 def col(b, mw_): return f'<div>{fit("v", "<span>" + tm(b["v"]) + "<i>" + b.get("u", "") + "</i></span>", mw_)}{fit("s", b["s"], mw_)}</div>'
 brand = re.sub(r'height:[0-9.]+px;width:[0-9.]+px', 'height:30px;width:30px', D['brand']); brand = re.sub(r'(?<![-\w])height:[0-9.]+px(?!;width)', 'height:30px', brand)
@@ -45,11 +50,11 @@ none = D.get('brand_bg') in (None, 'none')
 line = fit('line', D['line'], 520) if D.get('line') else ''
 cond, war = D['cond'], D['war']
 if tall:
-    side = f'<div class="abs col b" style="left:40px">' + ''.join(fit('pk' + ('' if q.isascii() else ' ar'), q, 292) for q in D.get('perks', [])) + (fit('gift ar', D['gift'], 300) if D.get('gift') else '') + '</div>'
-    side += f'<div class="abs col b" style="left:756px;top:560px"><div class="cond ar">{cond.replace(" ", "<br>", 1)}</div><div class="war ar">{war}</div></div>'
+    side = f'<div class="abs col b" style="left:40px">' + ''.join(fit('pk' + ('' if q.isascii() else ' ar'), q, 292) for q in perks_en) + (''.join(fit('pk gt', q, 292) for q in gift_en) or (fit('gift ar', D['gift'], 300) if D.get('gift') else '')) + '</div>'
+    side += f'<div class="abs col b" style="left:756px;top:582px"><div class="cond ar">{cond.replace(" ", "<br>", 1)}</div><div class="war ar">{war}</div></div>'
 else:
     side = f'<div class="abs one b" style="top:{FLOOR+31}px">' + fit('ar', f'{cond} · <span style="color:var(--teal)">{war}</span>', 1000) + '</div>'
-    if perks_line: side += f'<div class="abs one b" style="top:{FLOOR+86}px">' + fit('pl ar', ' · '.join(f'<bdi>{q}</bdi>' for q in D.get('perks', []) + ([D['gift']] if D.get('gift') else [])), 1000) + '</div>'
+    if perks_line: side += f'<div class="abs one b" style="top:{FLOOR+88}px">' + fit('pl', ' <em>·</em> '.join(perks_en + gift_en), 1000) + '</div>'
 offer = f'<div class="abs offer"><span class="ar">{D["offer"]}</span></div>' if D.get('offer') else ''
 badge = f'<div class="brand" style="{"zoom:1.35" if none else "background:" + D["brand_bg"] + ";padding:10px 16px"}">{brand}</div>'
 
@@ -65,25 +70,25 @@ sup{{font:700 .32em/0 Poppins;vertical-align:baseline;position:relative;top:-1.2
 .nm{{right:40px;top:56px;display:flex;justify-content:flex-end;align-items:center;gap:20px}}.line{{font:800 50px/1 Montserrat;letter-spacing:-.02em}}
 .big{{left:0;right:0;text-align:center;font:900 330px/1 Montserrat;letter-spacing:{-.06 if len(D['cover']) < 5 else -.04}em;white-space:nowrap}}
 .big span{{display:inline-block;padding:0 .05em;background:linear-gradient(180deg,#1ABDCC,#7FDCE4 80%);-webkit-background-clip:text;color:transparent}}
-.col{{top:572px;width:290px;text-align:center;display:flex;flex-direction:column;align-items:center}}
-.pk{{font:700 35px/1.35 Poppins;letter-spacing:-.03em}}.pk.ar{{letter-spacing:0;font-weight:800}}.gift{{font:800 32px/1.6 Cairo,Poppins;color:var(--teal)}}
+.col{{top:594px;width:290px;text-align:center;display:flex;flex-direction:column;align-items:center}}
+.pk{{font:700 35px/1.35 Poppins;letter-spacing:-.03em}}.pk.ar{{letter-spacing:0;font-weight:800}}.gt{{color:var(--teal)}}.gift{{font:800 32px/1.6 Cairo,Poppins;color:var(--teal)}}
 .cond{{font:900 44px/1.25 Cairo,Poppins}}.war{{font:800 36px/1.5 Cairo,Poppins;color:var(--teal);text-wrap:balance}}
-.one{{left:40px;right:40px;display:flex;justify-content:center;font:900 40px/1.3 Cairo,Poppins}}.pl{{font-size:33px;font-weight:700}}
-.k{{left:40px;right:40px;top:946px;display:grid;grid-template-columns:379px 1fr 1fr;text-align:center}}
+.one{{left:40px;right:40px;display:flex;justify-content:center;font:900 40px/1.3 Cairo,Poppins}}.pl{{font:600 34px/1.3 Poppins;letter-spacing:-.02em}}.pl em,.o em{{font-style:normal;color:var(--cyan);font-weight:800;margin:0 .1em}}
+.k{{left:40px;right:40px;top:{K}px;display:grid;grid-template-columns:350px 300px 350px;text-align:center}}
 .k>div{{border-left:2px solid #DCE5EE;height:139px;display:flex;flex-direction:column;align-items:center}}.k>div:first-child{{border:0}}
 .v{{font:900 90px/1 Montserrat;letter-spacing:-.035em;height:90px;display:flex;align-items:center;justify-content:center}}.v i{{font:800 40px/1 Montserrat;letter-spacing:0;color:var(--teal);margin-left:5px}}
 .s{{font:600 31px/1.2 Poppins;color:var(--mute);margin-top:10px;letter-spacing:-.02em}}
-.o{{left:30px;right:30px;top:1106px;display:flex;justify-content:center}}.o .fit{{font:600 34px/1 Poppins;letter-spacing:-.02em}}
-.bar{{left:32px;right:32px;top:1176px;height:232px;border-radius:40px;background:linear-gradient(120deg,#27447A,#1A2C50 50%,#0F1C38);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 44px}}
-.n{{display:flex;align-items:flex-start}}.n .pr{{font:900 150px/1 Montserrat;letter-spacing:-.02em}}.jd{{padding-left:30px}}.jd i{{display:block;font:800 42px/1 Montserrat;color:var(--cyan);margin-top:16px}}
-.ph{{display:flex;flex-direction:column;gap:20px;font:700 38px/1 Poppins}}.ph span{{display:flex;gap:14px;align-items:center;white-space:nowrap}}
-.offer{{left:0;right:0;top:1146px;display:flex;justify-content:center}}.offer span{{background:#E2231A;color:#fff;font:800 34px/1 Cairo,Poppins;padding:11px 28px 15px;border-radius:30px;white-space:nowrap}}
+.o{{left:30px;right:30px;top:{O}px;display:flex;justify-content:center}}.o .fit{{font:600 34px/1 Poppins;letter-spacing:-.02em}}
+.bar{{left:32px;right:32px;top:{BAR}px;height:{BAR_H}px;border-radius:36px;background:linear-gradient(120deg,#27447A,#1A2C50 50%,#0F1C38);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 44px}}
+.n{{display:flex;align-items:center}}.n .pr{{font:900 124px/1 Montserrat;letter-spacing:-.02em}}.jd{{padding-left:26px}}.jd i{{display:block;font:800 38px/1 Montserrat;color:var(--cyan)}}
+.ph{{display:flex;flex-direction:column;gap:16px;font:700 38px/1 Poppins}}.ph span{{display:flex;gap:14px;align-items:center;white-space:nowrap}}
+.offer{{left:0;right:0;top:{BAR-30}px;display:flex;justify-content:center}}.offer span{{background:#E2231A;color:#fff;font:800 34px/1 Cairo,Poppins;padding:11px 28px 15px;border-radius:30px;white-space:nowrap}}
 </style></head><body>
 <div class="abs big" data-w="{L.get("cover_w", 990)}" data-top="{y:.0f}" data-over="{84 if tall else -18}" data-cap="{200 if tall else 185}"><span>{D["cover"]}</span></div>
 <img class="abs" src="logo.png" style="left:40px;top:40px;height:84px"><div class="abs nm b">{line}{badge}</div>{dev}{side}
-<div class="abs k b">{col(D["big"][0], 368)}{col(D["big"][1], 276)}{col(D["big"][2], 276)}</div>
-<div class="abs o b">{fit("", " · ".join(D["more"]), 1016)}</div>
-<div class="abs bar"><div class="n b"><div class="fit pr" data-w="400">{D["price"]}</div><div class="jd"><i>JD</i><span class="old" style="font-size:52px;line-height:1;color:#AFC0DA;margin-top:26px;display:block">{D["old"]}</span></div></div>
+<div class="abs k b">{col(D["big"][0], 338)}{col(D["big"][1], 276)}{col(D["big"][2], 326)}</div>
+<div class="abs o b">{fit("", " <em>·</em> ".join(D["more"]), 1016)}</div>
+<div class="abs bar"><div class="n b"><div class="fit pr" data-w="380">{D["price"]}</div><div class="jd"><i>JD</i><span class="old" style="font-size:46px;line-height:1;color:#AFC0DA;margin-top:12px;display:block">{D["old"]}</span></div></div>
 <div class="ph b"><span>{ic("wa")}{D.get("wa", "0799167971")}</span><span>{ic("phone")}{D.get("tel", "0791851390")}</span></div></div>{offer}
 <script>
 // text that is wider than its box shrinks to it; then the cover word is sized and centred in the space above the device
