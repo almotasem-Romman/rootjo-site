@@ -90,3 +90,7 @@ gts-gaming-g5 https://images.gts.jo/cache/catalog/2025/Qanaze/Desktops-2025/gami
 gts-gaming-g4b https://images.gts.jo/cache/catalog/A2024/customized/gts-20/Screenshot-2024-08-21-114214-1200x1200.png rawalpha
 # rerun desktops 1797875894
 lenovo-legion-r24e-raw https://images.icecat.biz/img/gallery/14b29e0bd8615b17025f1ae30f45aca234afe726.jpg rawalpha noup
+logitech-h340 https://resource.logitech.com/content/dam/logitech/en/products/video-conferencing/h340/gallery/h340-gallery-01.png rawalpha noup
+logitech-h151 https://resource.logitech.com/content/dam/logitech/en/products/video-conferencing/h151/gallery/h151-gallery-01.png rawalpha noup
+logitech-h390 https://resource.logitech.com/content/dam/logitech/en/products/headsets/h390-usb-headset/gallery/h390-frontview-gallery-black.png rawalpha noup
+logitech-h540 https://resource.logitech.com/content/dam/logitech/en/products/video-conferencing/h540/gallery/h540-gallery-01.png rawalpha noup
