@@ -4,11 +4,17 @@ Generator for Root (@rootcomputers, "Your Tech Partner") Instagram ads: one size
 portrait **1080x1440** (3:4), "studio scene" design (device on a light podium with real contact
 shadow, navy podium front with cyan edge, glass spec card, big navy price badge).
 
+**Since Dec 27, 2026 every ad uses the new "الغلاف" (cover) design in `_template-cover/`: follow
+`_template-cover/README.md` for the commands and the data.json keys.** Sections 2 and 3 below describe
+the older `_template/` studio scene, kept only in case the old design is asked for. Setup (section 1)
+and the business rules (section 4) hold for both.
+
 This branch holds only the tools and reference `data.json` files. No final ad images, no product
 photos, no AI model weights.
 
 ```
-_template/   make.py  scene.py  shot.js  logo.png  data.json   <- copy this folder per ad
+_template-cover/  make.py  scene.py  shot.js  logo.png  data.json  README.md   <- copy this folder per ad
+_template/   the older studio-scene design, not the default any more
 _tools/      cutout.py  README.md                               <- background removal (BiRefNet)
 ads/<ad-name>/data.json                                         <- past ads, use as references
 ```
