@@ -21,11 +21,14 @@ Tools (cutout.py, studio_shadow.py): `_tools` beside the build folder is found b
 | cond, war | جديد بالكرتونة / مستعمل / مستعمل بحالة الجديد ; كفالة سنة / كفالة شهرين (monitors: جديدة) |
 | perks, gift | shown beside a tall device or on one line under a laptop, and in the caption. Windows devices: ["Windows 11 Pro", "Office Pro Plus"]; Apple: ["نظام macOS الأصلي"], never Windows or Office. Gift: laptop شنطة + ماوس لاسلكي ; desktop هدية ماوس لاسلكي. Monitor: leave both out. Write `gift` in full Arabic for the caption: the image turns it into Bag and Mouse by itself, and macOS the same way (owner's edit, Dec 27, 2026) |
 | perks_line | normally leave out: the line shows by itself on every laptop with Windows, Office or macOS in `perks` (the owner chose it on Dec 27, 2026) and never on monitors and licenses. false hides it, only if the owner asks |
-| offer | optional red pill: آخر جهاز |
+| offer | optional red pill: آخر جهاز. On a laptop it sits on the top right corner of the screen, found in the photo by itself at any angle; on other devices on the top edge of the navy bar (owner's edit, Dec 27, 2026) |
+| laptop | normally leave out: a wide device with the bag in `gift` counts as a laptop. true/false overrides it |
 | price, old | JD |
 | specs | full spec list for the caption |
 | name, emoji, tags, caption_extra | caption only. License: caption_extra replaces the delivery line |
 | layout | optional: scale, cx, floor, shape (tall/wide), cover_w |
+
+On laptops the three big specs are 76px (units 34px), about 15% under the 90px (40px) of the other devices, so the ad is easier on the eye (owner's edit, Dec 27, 2026).
 
 Rows under the device sit at fixed heights and the navy bar is 176px high (slimmed from 232 on the owner's word, so the laptop stays large). Don't add rows.
 

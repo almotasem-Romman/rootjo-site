@@ -43,6 +43,15 @@ tm = lambda t: t.replace('™', '<sup>™</sup>')
 # on the image the perks are English and short (owner's edit): Bag, Mouse, macOS. The caption keeps the full Arabic words.
 gift_en = [e for a, e in (('شنطة', 'Bag'), ('ماوس', 'Mouse')) if a in D.get('gift', '')]
 perks_en = ['macOS' if 'macOS' in q else q for q in D.get('perks', [])]
+# a laptop is a wide device that comes with the bag (data.json "laptop": true/false overrides). On laptops only, the owner's edits of
+# 2026-12-27: the offer pill sits on the screen's top right corner and the three big specs are smaller. Everything else keeps the old look.
+laptop = D.get('laptop', not tall and 'Bag' in gift_en)
+def screen_corner():  # top right corner of the lid, found in the photo itself, so it follows any angle
+    import numpy as np
+    a = np.asarray(Image.open(os.path.join(B, 'laptop_lit.png')).convert('RGBA'))[:, :, 3] > 127
+    ys, xs = np.nonzero(a[:int(lh * .5)]); i = int((xs - ys).argmax())
+    return x + xs[i] * s, y + ys[i] * s
+V, VI, VBOX = (76, 34, 'height:78px;margin-top:6px') if laptop else (90, 40, 'height:90px')
 def fit(cls, inner, maxw, tag='div', st=''): return f'<{tag} class="fit {cls}" data-w="{maxw}" style="{st}">{inner}</{tag}>'
 def col(b, mw_): return f'<div>{fit("v", "<span>" + tm(b["v"]) + "<i>" + b.get("u", "") + "</i></span>", mw_)}{fit("s", b["s"], mw_)}</div>'
 brand = re.sub(r'height:[0-9.]+px;width:[0-9.]+px', 'height:30px;width:30px', D['brand']); brand = re.sub(r'(?<![-\w])height:[0-9.]+px(?!;width)', 'height:30px', brand)
@@ -56,6 +65,10 @@ else:
     side = f'<div class="abs one b" style="top:{FLOOR+31}px">' + fit('ar', f'{cond} · <span style="color:var(--teal)">{war}</span>', 1000) + '</div>'
     if perks_line: side += f'<div class="abs one b" style="top:{FLOOR+88}px">' + fit('pl', ' <em>·</em> '.join(perks_en + gift_en), 1000) + '</div>'
 offer = f'<div class="abs offer"><span class="ar">{D["offer"]}</span></div>' if D.get('offer') else ''
+OFFER = f'left:0;right:0;top:{BAR-30}px;display:flex;justify-content:center'
+if offer and laptop:
+    cx_, cy_ = screen_corner(); offer = offer.replace('abs offer', 'abs offer b')
+    OFFER = f'left:{cx_+9:.0f}px;top:{cy_-7:.0f}px;transform:translateX(-50%)'
 badge = f'<div class="brand" style="{"zoom:1.35" if none else "background:" + D["brand_bg"] + ";padding:10px 16px"}">{brand}</div>'
 
 HTML = f'''<!doctype html><html><head><meta charset="utf-8"><style>{FF}
@@ -76,13 +89,13 @@ sup{{font:700 .32em/0 Poppins;vertical-align:baseline;position:relative;top:-1.2
 .one{{left:40px;right:40px;display:flex;justify-content:center;font:900 40px/1.3 Cairo,Poppins}}.pl{{font:600 34px/1.3 Poppins;letter-spacing:-.02em}}.pl em,.o em{{font-style:normal;color:var(--cyan);font-weight:800;margin:0 .1em}}
 .k{{left:40px;right:40px;top:{K}px;display:grid;grid-template-columns:350px 300px 350px;text-align:center}}
 .k>div{{border-left:2px solid #DCE5EE;height:139px;display:flex;flex-direction:column;align-items:center}}.k>div:first-child{{border:0}}
-.v{{font:900 90px/1 Montserrat;letter-spacing:-.035em;height:90px;display:flex;align-items:center;justify-content:center}}.v i{{font:800 40px/1 Montserrat;letter-spacing:0;color:var(--teal);margin-left:5px}}
+.v{{font:900 {V}px/1 Montserrat;letter-spacing:-.035em;{VBOX};display:flex;align-items:center;justify-content:center}}.v i{{font:800 {VI}px/1 Montserrat;letter-spacing:0;color:var(--teal);margin-left:5px}}
 .s{{font:600 31px/1.2 Poppins;color:var(--mute);margin-top:10px;letter-spacing:-.02em}}
 .o{{left:30px;right:30px;top:{O}px;display:flex;justify-content:center}}.o .fit{{font:600 34px/1 Poppins;letter-spacing:-.02em}}
 .bar{{left:32px;right:32px;top:{BAR}px;height:{BAR_H}px;border-radius:36px;background:linear-gradient(120deg,#27447A,#1A2C50 50%,#0F1C38);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 44px}}
 .n{{display:flex;align-items:center}}.n .pr{{font:900 124px/1 Montserrat;letter-spacing:-.02em}}.jd{{padding-left:26px}}.jd i{{display:block;font:800 38px/1 Montserrat;color:var(--cyan)}}
 .ph{{display:flex;flex-direction:column;gap:16px;font:700 38px/1 Poppins}}.ph span{{display:flex;gap:14px;align-items:center;white-space:nowrap}}
-.offer{{left:0;right:0;top:{BAR-30}px;display:flex;justify-content:center}}.offer span{{background:#E2231A;color:#fff;font:800 34px/1 Cairo,Poppins;padding:11px 28px 15px;border-radius:30px;white-space:nowrap}}
+.offer{{{OFFER}}}.offer.b>span{{display:block}}.offer.b>span span{{background:none!important;padding:0!important}}.offer span{{background:#E2231A;color:#fff;font:800 34px/1 Cairo,Poppins;padding:11px 28px 15px;border-radius:30px;white-space:nowrap}}
 </style></head><body>
 <div class="abs big" data-w="{L.get("cover_w", 990)}" data-top="{y:.0f}" data-over="{84 if tall else -18}" data-cap="{200 if tall else 185}"><span>{D["cover"]}</span></div>
 <img class="abs" src="logo.png" style="left:40px;top:40px;height:84px"><div class="abs nm b">{line}{badge}</div>{dev}{side}
@@ -95,6 +108,7 @@ sup{{font:700 .32em/0 Poppins;vertical-align:baseline;position:relative;top:-1.2
 window.ready=document.fonts.ready.then(async()=>{{
  await Promise.all(['900 90px Montserrat','800 40px Montserrat','700 40px Montserrat','700 40px Poppins','600 40px Poppins','800 40px Poppins'].map(f=>document.fonts.load(f,'R')).concat(['900 40px Cairo','800 40px Cairo','700 40px Cairo'].map(f=>document.fonts.load(f,'ر'))));
  for(const e of document.querySelectorAll('.fit')){{const w=e.scrollWidth,m=+e.dataset.w,f=parseFloat(getComputedStyle(e).fontSize);if(w>m){{const k=m/w;e.style.fontSize=f*k+'px';e.querySelectorAll('i').forEach(i=>i.style.fontSize=parseFloat(getComputedStyle(i).fontSize)*k+'px')}}}}
+ const q=document.querySelector('.offer.b');if(q){{const r=q.getBoundingClientRect(),d=Math.max(0,r.right-1040);q.style.left=parseFloat(getComputedStyle(q).left)-d+'px'}}
  const b=document.querySelector('.big'),t=b.firstChild,cap=+b.dataset.cap,lim=+b.dataset.top+ +b.dataset.over;
  let f=Math.min(330,330*b.dataset.w/t.getBoundingClientRect().width,(lim-cap)/.7);
  b.style.fontSize=f+'px';const free=+b.dataset.top-20-cap-.7*f;b.style.top=(cap+Math.max(0,free/2)-.1455*f)+'px';}});
