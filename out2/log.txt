@@ -55,3 +55,7 @@ FAIL gts-storm2-case OpenCV(5.1.0) /io/opencv/modules/dnn/src/onnx/onnx_importer
 OK gts-gaming-g5 rawalpha -> (1200, 1200)
 OK gts-gaming-g4b rawalpha -> (1126, 1200)
 OK lenovo-legion-r24e-raw rawalpha -> (1600, 1600)
+OK logitech-h340 rawalpha -> (976, 1314)
+OK logitech-h151 rawalpha -> (914, 1324)
+OK logitech-h390 rawalpha -> (1319, 1600)
+OK logitech-h540 rawalpha -> (884, 1328)
