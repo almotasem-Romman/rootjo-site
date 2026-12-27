@@ -21,7 +21,7 @@ Tools (cutout.py, studio_shadow.py): `_tools` beside the build folder is found b
 | cond, war | جديد بالكرتونة / مستعمل / مستعمل بحالة الجديد ; كفالة سنة / كفالة شهرين (monitors: جديدة) |
 | perks, gift | shown beside a tall device or on one line under a laptop, and in the caption. Windows devices: ["Windows 11 Pro", "Office Pro Plus"]; Apple: ["نظام macOS الأصلي"], never Windows or Office. Gift: laptop شنطة + ماوس لاسلكي ; desktop هدية ماوس لاسلكي. Monitor: leave both out. Write `gift` in full Arabic for the caption: the image turns it into Bag and Mouse by itself, and macOS the same way (owner's edit, Dec 27, 2026) |
 | perks_line | normally leave out: the line shows by itself on every laptop with Windows, Office or macOS in `perks` (the owner chose it on Dec 27, 2026) and never on monitors and licenses. false hides it, only if the owner asks |
-| offer | optional red pill: آخر جهاز. On a laptop it sits on the top right corner of the screen, found in the photo by itself at any angle; on other devices on the top edge of the navy bar (owner's edit, Dec 27, 2026) |
+| offer | optional red pill: آخر جهاز, or with a date, عرض لغاية 31/12/2026 (plain text, slashes: a date with dashes turns around inside Arabic). On a laptop it sits on the top right corner of the screen, found in the photo by itself at any angle; on other devices on the top edge of the navy bar (owner's edit, Dec 27, 2026) |
 | laptop | normally leave out: a wide device with the bag in `gift` counts as a laptop. true/false overrides it |
 | price, old | JD |
 | specs | full spec list for the caption |

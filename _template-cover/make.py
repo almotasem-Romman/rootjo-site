@@ -95,7 +95,7 @@ sup{{font:700 .32em/0 Poppins;vertical-align:baseline;position:relative;top:-1.2
 .bar{{left:32px;right:32px;top:{BAR}px;height:{BAR_H}px;border-radius:36px;background:linear-gradient(120deg,#27447A,#1A2C50 50%,#0F1C38);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 44px}}
 .n{{display:flex;align-items:center}}.n .pr{{font:900 124px/1 Montserrat;letter-spacing:-.02em}}.jd{{padding-left:26px}}.jd i{{display:block;font:800 38px/1 Montserrat;color:var(--cyan)}}
 .ph{{display:flex;flex-direction:column;gap:16px;font:700 38px/1 Poppins}}.ph span{{display:flex;gap:14px;align-items:center;white-space:nowrap}}
-.offer{{{OFFER}}}.offer.b>span{{display:block}}.offer.b>span span{{background:none!important;padding:0!important}}.offer span{{background:#E2231A;color:#fff;font:800 34px/1 Cairo,Poppins;padding:11px 28px 15px;border-radius:30px;white-space:nowrap}}
+.offer{{{OFFER}}}.offer.b>span{{display:block}}.offer>span{{background:#E2231A;color:#fff;font:800 34px/1 Cairo,Poppins;padding:11px 28px 15px;border-radius:30px;white-space:nowrap}}
 </style></head><body>
 <div class="abs big" data-w="{L.get("cover_w", 990)}" data-top="{y:.0f}" data-over="{84 if tall else -18}" data-cap="{200 if tall else 185}"><span>{D["cover"]}</span></div>
 <img class="abs" src="logo.png" style="left:40px;top:40px;height:84px"><div class="abs nm b">{line}{badge}</div>{dev}{side}
