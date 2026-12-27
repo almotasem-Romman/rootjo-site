@@ -210,6 +210,7 @@ html[dir="rtl"] .sel select{padding-inline:14px 36px}
 .cmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 0;font-family:var(--f-lat);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);direction:ltr}
 .tag{border:1px solid var(--line-2);border-radius:6px;padding:1px 7px;color:var(--ink);letter-spacing:.12em}
 .tag.new{border-color:transparent;background:var(--navy);color:var(--on-navy)}
+.tag{white-space:nowrap}
 .tag.offer{border-color:transparent;background:#c81e1e;color:#fff;white-space:nowrap;letter-spacing:.06em}
 .tag.new::before{content:"";display:inline-block;width:6px;height:2px;background:var(--cyan);vertical-align:3px;margin-right:6px}
 .cimg{display:block;border:0;background:none;padding:0;cursor:pointer;text-decoration:none;aspect-ratio:4/3;width:100%;max-width:100%;
@@ -636,7 +637,7 @@ __CUR_CSS__
     <div class="wrap bhead"><span class="k lat">Brands</span><h2 data-i18n="b_h">ماركات عالمية بنوفرها</h2></div>
     <div class="bstrip"><div class="btrack" id="btrack"></div></div>
   </div>
-  <nav class="wrap seclinks" aria-label="Sections"><a href="laptops.html" data-i18n="sl1">لابتوبات</a><a href="used-laptops.html" data-i18n="sl2">لابتوبات مستعملة</a><a href="desktops.html" data-i18n="sl3">كمبيوترات مكتبية</a><a href="monitors.html" data-i18n="sl4">شاشات</a><a href="licenses.html" data-i18n="sl5">تراخيص البرامج</a><a href="repair.html" data-i18n="sl6">الصيانة والتجهيز</a></nav>
+  <nav class="wrap seclinks" aria-label="Sections"><a href="laptops.html" data-i18n="sl1">لابتوبات</a><a href="used-laptops.html" data-i18n="sl2">لابتوبات مستعملة</a><a href="desktops.html" data-i18n="sl3">كمبيوترات مكتبية</a><a href="monitors.html" data-i18n="sl4">شاشات</a><a href="accessories.html" data-i18n="sl7">إكسسوارات</a><a href="licenses.html" data-i18n="sl5">تراخيص البرامج</a><a href="repair.html" data-i18n="sl6">الصيانة والتجهيز</a></nav>
   <div class="wrap fline"><span class="lat">Root · Your Tech Partner · rootjo.com · <a href="warranty.html" data-i18n="pol">سياسة الكفالة</a> · <a href="feedback.html" data-i18n="fbl">آراء الزبائن</a> · <a href="https://g.page/r/CftHztVLJC8HEBM/review" target="_blank" rel="noopener" data-i18n="rvw">قيّمنا على Google</a></span><span data-i18n="foot">الأسعار والتوفر قابلة للتغيير، ويؤكدها فريقنا عند الطلب.</span></div>
 </footer>
 
@@ -684,6 +685,7 @@ __CUR_CSS__
     { id: "laptop", ar: "لابتوبات", en: "Laptops", big: "Laptops" },
     { id: "desktop", ar: "كمبيوترات", en: "Desktops", big: "Desktops" },
     { id: "monitor", ar: "شاشات", en: "Monitors", big: "Monitors" },
+    { id: "accessory", ar: "إكسسوارات", en: "Accessories", big: "Accessories" },
     { id: "license", ar: "تراخيص", en: "Licenses", big: "Licenses" }
   ];
   var CONDS = [
@@ -709,8 +711,8 @@ __CUR_CSS__
     { id: "az", ar: "الاسم", en: "Name A–Z" }
   ];
   var COND = { "new": ["جديد بالكرتونة", "New in box"], "open-box": ["جديد بدون كرتونة", "New, no box"], used: ["مستعمل", "Used"], "like-new": ["مستعمل بحالة الجديد", "Used, like new"], digital: ["ترخيص رقمي", "Digital license"] };
-  var CAT_LAT = { laptop: "Laptop", desktop: "Desktop", monitor: "Monitor", license: "License" };
-  var LBL = { cpu: ["المعالج", "Processor"], ram: ["الذاكرة", "Memory"], storage: ["التخزين", "Storage"], display: ["الشاشة", "Display"], gpu: ["كرت الشاشة", "Graphics"], wifi: ["الشبكة", "Wireless"], ports: ["المنافذ", "Ports"], keyboard: ["لوحة المفاتيح", "Keyboard"], security: ["الحماية", "Security"], weight: ["الوزن", "Weight"], battery: ["البطارية", "Battery"], os: ["النظام", "OS"], warranty: ["الكفالة", "Warranty"], users: ["المستخدمين", "Users"], duration: ["المدة", "Duration"], devices: ["الأجهزة", "Devices"], platforms: ["الأنظمة", "Platforms"], cloud: ["التخزين السحابي", "Cloud"], apps: ["التطبيقات", "Apps"], monitor: ["الشاشة المرفقة", "Monitor"], inbox: ["داخل العلبة", "In the box"], type: ["النوع", "Type"], license: ["الترخيص", "License"], color: ["اللون", "Color"], panel: ["اللوحة", "Panel"], refresh: ["التحديث", "Refresh"], hdr: ["الألوان", "Color & HDR"], eyecare: ["راحة العين", "Eye care"], audio: ["الصوت", "Audio"], mount: ["التثبيت", "Mount"], camera: ["الكاميرا", "Camera"], npu: ["الذكاء الاصطناعي", "AI engine"], charger: ["الشاحن", "Charger"], cooling: ["التبريد", "Cooling"], "case": ["الكيس", "Case"], psu: ["مزود الطاقة", "PSU"], colors: ["دقة الألوان", "Color accuracy"], usbhub: ["منافذ USB", "USB hub"], other: ["أخرى", "Other"] };
+  var CAT_LAT = { laptop: "Laptop", desktop: "Desktop", monitor: "Monitor", accessory: "Accessory", license: "License" };
+  var LBL = { connection: ["التوصيل", "Connection"], mic: ["المايكروفون", "Microphone"], controls: ["أزرار التحكم", "Controls"], cable: ["الكيبل", "Cable"], cpu: ["المعالج", "Processor"], ram: ["الذاكرة", "Memory"], storage: ["التخزين", "Storage"], display: ["الشاشة", "Display"], gpu: ["كرت الشاشة", "Graphics"], wifi: ["الشبكة", "Wireless"], ports: ["المنافذ", "Ports"], keyboard: ["لوحة المفاتيح", "Keyboard"], security: ["الحماية", "Security"], weight: ["الوزن", "Weight"], battery: ["البطارية", "Battery"], os: ["النظام", "OS"], warranty: ["الكفالة", "Warranty"], users: ["المستخدمين", "Users"], duration: ["المدة", "Duration"], devices: ["الأجهزة", "Devices"], platforms: ["الأنظمة", "Platforms"], cloud: ["التخزين السحابي", "Cloud"], apps: ["التطبيقات", "Apps"], monitor: ["الشاشة المرفقة", "Monitor"], inbox: ["داخل العلبة", "In the box"], type: ["النوع", "Type"], license: ["الترخيص", "License"], color: ["اللون", "Color"], panel: ["اللوحة", "Panel"], refresh: ["التحديث", "Refresh"], hdr: ["الألوان", "Color & HDR"], eyecare: ["راحة العين", "Eye care"], audio: ["الصوت", "Audio"], mount: ["التثبيت", "Mount"], camera: ["الكاميرا", "Camera"], npu: ["الذكاء الاصطناعي", "AI engine"], charger: ["الشاحن", "Charger"], cooling: ["التبريد", "Cooling"], "case": ["الكيس", "Case"], psu: ["مزود الطاقة", "PSU"], colors: ["دقة الألوان", "Color accuracy"], usbhub: ["منافذ USB", "USB hub"], other: ["أخرى", "Other"] };
   function hudLabel(x, cat) {
     var v = String(x).toLowerCase();
     if (cat === "monitor") {
@@ -721,6 +723,14 @@ __CUR_CSS__
       if (/usb|hdmi|dp\b/.test(v)) return "PORTS";
       if (/stand|pivot|height|vesa/.test(v)) return "STAND";
       if (/\d+:\d+/.test(v)) return "RATIO";
+      return "SPEC";
+    }
+    if (cat === "accessory") {
+      if (/mic\b/.test(v)) return "MIC";
+      if (/control|mute/.test(v)) return "CONTROLS";
+      if (/usb|jack|bluetooth|wireless/.test(v)) return "CONNECTION";
+      if (/cable/.test(v)) return "CABLE";
+      if (/stereo|driver|\bhd\b|sound/.test(v)) return "AUDIO";
       return "SPEC";
     }
     if (cat === "license") {
@@ -752,7 +762,7 @@ __CUR_CSS__
     return String(s || "").toLowerCase().replace(/[ً-ٟـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
       .replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/["'’]/g, "").replace(/\s+/g, " ").trim();
   }
-  var ALIAS = { "لابتوب": "laptop", "لابتوبات": "laptop", "كمبيوتر": "desktop", "شاشه": "monitor", "شاشات": "monitor", "ترخيص": "license", "تراخيص": "license", "ماك": "macbook", "ابل": "apple", "لينوفو": "lenovo", "ديل": "dell", "اتش بي": "hp", "اسوس": "asus", "جديد": "new", "مستعمل": "used", "لمس": "touch", "ويندوز": "windows", "اوفيس": "office" };
+  var ALIAS = { "لابتوب": "laptop", "لابتوبات": "laptop", "كمبيوتر": "desktop", "شاشه": "monitor", "شاشات": "monitor", "سماعه": "headset", "سماعات": "headset", "اكسسوار": "accessory", "اكسسوارات": "accessory", "لوجيتك": "logitech", "لوجتك": "logitech", "مايك": "mic", "ترخيص": "license", "تراخيص": "license", "ماك": "macbook", "ابل": "apple", "لينوفو": "lenovo", "ديل": "dell", "اتش بي": "hp", "اسوس": "asus", "جديد": "new", "مستعمل": "used", "لمس": "touch", "ويندوز": "windows", "اوفيس": "office" };
   P.forEach(function (p) {
     var c = COND[p.condition] || ["", ""];
     p._s = norm([p.name, p.brand, p.category, CAT_LAT[p.category], (p.card_specs || []).join(" "), (p.specs || []).map(function (x) { return x[1]; }).join(" "), p.about_ar, p.about_en, c[0], c[1], p.condition, p.condition === "like-new" || p.condition === "used" ? "used" : "new"].join(" "));
@@ -849,7 +859,7 @@ __CUR_CSS__
     var av = P.filter(function (p) { return p.status !== "sold"; });
     var dev = av.filter(function (p) { return p.category !== "license"; });
     var cats = { repair: 1 }; P.forEach(function (p) { if (p.category) cats[p.category] = 1; });
-    var nb = Object.keys(cats).length; /* laptops, desktops, monitors, licenses + repair service */
+    var nb = Object.keys(cats).length; /* laptops, desktops, monitors, accessories, licenses + repair service */
     var fresh = av.filter(isNew).length;
     document.getElementById("stats").innerHTML =
       '<div class="stat"><b>' + av.length + "</b><span>" + T("منتج متوفر الآن", "products in stock") + "</span></div>" +
@@ -917,7 +927,7 @@ __CUR_CSS__
     n_rep: "Repair", rp_h: "Repair & setup", rp_p: "Diagnosis, repair, upgrades and setup for your device, with the cost quoted before any work.", rp_all: "Repair page", rp_btn: "Book on WhatsApp", rp1h: "Diagnosis", rp1p: "We check the device, find the fault and give you the cost before any repair.", rp2h: "Windows & Office setup", rp2p: "A clean install with genuine activation and all drivers.", rp3h: "RAM & SSD upgrades", rp3p: "Speed up your device with more RAM or an SSD.", rp4h: "Cleaning & tune-up", rp4p: "Internal cleaning and a tune-up for speed and temperature.",
     rv_h: "Root customer feedback", rv_p: "Real messages we received on Instagram after delivery.", rv_go: "See all feedback", ab_h: "Who is Root?", ab_p: "Root is an online store that aims to offer the best services and devices at the best value for money, with flexible dealings and very high credibility, run by Eng. Almotasem Billah Romman.", pol: "Warranty policy", sold_h: "Sold recently", tot: "Total",
     n_fb: "Customer feedback", fbl: "Feedback", rvw: "Review us on Google",
-    b_h: "Global brands we carry", sl1: "Laptops", sl2: "Used laptops", sl3: "Desktops", sl4: "Monitors", sl5: "Software licenses", sl6: "Repair & setup", c_h: "Contact us", c1: "Start a chat", c2: "Call", c3: "Follow", c4: "Email us", foot: "Prices and availability may change; our team confirms them when you order."
+    b_h: "Global brands we carry", sl1: "Laptops", sl2: "Used laptops", sl3: "Desktops", sl4: "Monitors", sl7: "Accessories", sl5: "Software licenses", sl6: "Repair & setup", c_h: "Contact us", c1: "Start a chat", c2: "Call", c3: "Follow", c4: "Email us", foot: "Prices and availability may change; our team confirms them when you order."
   };
   var ROLL = { ar: ["توصيل لكل المملكة", "الدفع بعد المعاينة", "ويندوز وأوفيس أصليين", "كفالة مكتوبة على كل جهاز", "نوفر أي جهاز بالطلب"], en: ["Delivery across Jordan", "Pay after you check it", "Genuine Windows & Office", "Warranty on every device", "Any device, sourced"] };
   function setLang(l) {
@@ -958,8 +968,8 @@ __CUR_CSS__
     setTimeout(function () { rollIdx = (rollIdx + 1) % ROLL[lang].length; rollEl.textContent = ROLL[lang][rollIdx]; rollEl.style.transition = "none"; rollEl.style.transform = "translateY(100%)";
       requestAnimationFrame(function () { requestAnimationFrame(function () { rollEl.style.transition = ""; rollEl.style.transform = "none"; rollEl.style.opacity = "1"; }); }); }, 600);
   }, 2800);
-  var WORDS = ["laptop", "desktop", "monitor", "license"].filter(function (c) { return P.some(function (p) { return p.category === c && p.status !== "sold"; }); })
-      .map(function (c) { return CAT_LAT[c].toUpperCase() + "S"; }).concat(["REPAIR"]), GLY = "<>/_{}[]#$=+01", wi = 0, wordEl = document.getElementById("word");
+  var WORDS = ["laptop", "desktop", "monitor", "accessory", "license"].filter(function (c) { return P.some(function (p) { return p.category === c && p.status !== "sold"; }); })
+      .map(function (c) { return CAT_LAT[c].toUpperCase().replace(/Y$/, "IE") + "S"; }).concat(["REPAIR"]), GLY = "<>/_{}[]#$=+01", wi = 0, wordEl = document.getElementById("word");
   function decode(to) {
     var from = wordEl.textContent, len = Math.max(from.length, to.length), f = 0, total = 22;
     (function step() {

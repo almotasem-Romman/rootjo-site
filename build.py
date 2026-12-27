@@ -50,12 +50,13 @@ LBL = {
     "eyecare": ("راحة العين", "Eye care"), "audio": ("الصوت", "Audio"), "mount": ("التثبيت والإمالة", "Mount & tilt"),
     "camera": ("الكاميرا", "Camera"), "npu": ("الذكاء الاصطناعي", "AI engine"), "charger": ("الشاحن", "Charger"),
     "cooling": ("التبريد", "Cooling"), "case": ("الكيس", "Case"), "psu": ("مزود الطاقة", "Power supply"),
+    "connection": ("التوصيل", "Connection"), "mic": ("المايكروفون", "Microphone"), "controls": ("أزرار التحكم", "Controls"), "cable": ("الكيبل", "Cable"),
     "colors": ("دقة الألوان", "Color accuracy"), "usbhub": ("منافذ USB", "USB hub"),
 }
 COND = {"new": ("جديد بالكرتونة", "New in box"), "open-box": ("جديد بدون كرتونة", "New, no box"),
         "used": ("مستعمل", "Used"), "like-new": ("مستعمل بحالة الجديد", "Used, like new"), "digital": ("ترخيص رقمي", "Digital license")}
-CAT_LAT = {"laptop": "Laptop", "desktop": "Desktop", "monitor": "Monitor", "license": "License"}
-CSLUG = {"laptop": "laptops", "desktop": "desktops", "monitor": "monitors", "license": "licenses", "repair": "repair"}
+CAT_LAT = {"laptop": "Laptop", "desktop": "Desktop", "monitor": "Monitor", "accessory": "Accessory", "license": "License"}
+CSLUG = {"laptop": "laptops", "desktop": "desktops", "monitor": "monitors", "accessory": "accessories", "license": "licenses", "repair": "repair"}
 PERKS = {
     "win11": ("ويندوز 11 برو أصلي", "Genuine Windows 11 Pro", '<rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/>'),
     "office": ("أوفيس برو بلس أصلي", "Genuine MS Office Pro Plus", '<path d="M4 6l9-3 7 3v12l-7 3-9-3z"/><path d="M13 3v18"/>'),
@@ -68,6 +69,7 @@ SECTIONS = [
     ("laptop", "لابتوبات", "Laptops", "جديد بالكرتونة ومستعمل بحالة ممتازة، وكل جهاز بكفالة واضحة.", "New in box and used in excellent condition, each with a clear warranty."),
     ("desktop", "كمبيوترات مكتبية", "Desktops", "كمبيوترات جاهزة أو تجميع حسب ميزانيتك.", "Ready-made desktops, or one built to your budget."),
     ("monitor", "شاشات", "Monitors", "شاشات جديدة بالكرتونة وبكفالة.", "New-in-box monitors with warranty."),
+    ("accessory", "إكسسوارات", "Accessories", "سماعات وإكسسوارات كمبيوتر أصلية وجديدة بالكرتونة.", "Original, new-in-box headsets and computer accessories."),
     ("license", "تراخيص البرامج", "Software licenses", "ويندوز وأوفيس ومايكروسوفت 365 أصلي، والمفتاح بيوصلك بعد الدفع مباشرة.", "Genuine Windows, Office and Microsoft 365, with the key sent right after payment."),
     ("repair", "الصيانة والتجهيز", "Repair & setup", "فحص وإصلاح وترقية وتهيئة لجهازك، ومنعطيك التكلفة قبل أي شغل.", "Diagnosis, repair, upgrades and setup for your device, with the cost quoted before any work."),
 ]
@@ -140,6 +142,14 @@ PAGES = {
             + [("شو كفالة الشاشات؟", "What warranty do monitors have?",
                 "كل شاشة جديدة كفالتها مكتوبة عليها وعلى صفحتها." + WLINK % "سياسة الكفالة كاملة",
                 "Every new monitor has its warranty written on it and on its page." + WLINK % "Full warranty policy"), Q_PAY]),
+    "accessory": dict(h=("سماعات وإكسسوارات كمبيوتر في الأردن", "Headsets and computer accessories in Jordan"),
+        title="سماعات وإكسسوارات كمبيوتر في الأردن | Accessories in Jordan - Root",
+        intro=("سماعات وإكسسوارات أصلية وجديدة بالكرتونة، للشغل والدراسة والاجتماعات. التوصيل لكل المملكة، وبتدفع بعد ما تفحص القطعة.",
+               "Original, new-in-box headsets and accessories for work, study and meetings. We deliver across Jordan, and you pay after checking the item."),
+        faq=_faq_price(_avail_in("accessory"), "قديش أسعار السماعات والإكسسوارات؟", "How much do headsets and accessories cost?", "أسعار الإكسسوارات", "Accessories")
+            + [("شو الفرق بين سماعة USB وسماعة 3.5mm؟", "What's the difference between a USB and a 3.5mm headset?",
+                "سماعة USB بتشبك على منفذ USB بالكمبيوتر وبتشتغل مباشرة. سماعة 3.5mm بتشبك على مدخل السماعات، فبتزبط على الكمبيوتر وعلى أي موبايل فيه هاد المدخل.",
+                "A USB headset plugs into the computer's USB port and works right away. A 3.5mm headset uses the headphone jack, so it works with a computer and with any phone that has that jack."), Q_PAY]),
     "license": dict(h=("تراخيص ويندوز وأوفيس في الأردن", "Windows and Office licenses in Jordan"),
         title="تراخيص ويندوز وأوفيس في الأردن | Software licenses - Root",
         intro=("ويندوز وأوفيس ومايكروسوفت 365 أصلي وبرامج ثانية، والمفتاح بيوصلك بعد الدفع مباشرة.",
@@ -208,6 +218,11 @@ def hud_label(x, cat):
     if cat == "monitor":
         for pat, lab in [(r'"|inch', "SIZE"), (r"hz|ms\b", "REFRESH"), (r"\bips\b|\bva\b|oled|tn\b", "PANEL"), (r"hdr|srgb|dci", "COLOR"),
                          (r"usb|hdmi|dp\b", "PORTS"), (r"stand|pivot|height|vesa", "STAND"), (r"\d+:\d+", "RATIO")]:
+            if re.search(pat, v):
+                return lab
+        return "SPEC"
+    if cat == "accessory":
+        for pat, lab in [(r"mic\b", "MIC"), (r"control|mute", "CONTROLS"), (r"usb|jack|bluetooth|wireless", "CONNECTION"), (r"cable", "CABLE"), (r"stereo|driver|\bhd\b|sound", "AUDIO")]:
             if re.search(pat, v):
                 return lab
         return "SPEC"
@@ -293,7 +308,7 @@ STORE_LD = json.dumps({"@context": "https://schema.org", "@type": ["Store", "Com
     "logo": {"@type": "ImageObject", "@id": BASE + "/#logo", "url": BASE + "/img/logo.png", "contentUrl": BASE + "/img/logo.png",
              "width": 509, "height": 333, "caption": "Root Computers logo"},
     "image": [BASE + "/img/og-image.jpg", BASE + "/img/logo.png", BASE + "/img/favicon.png"],
-    "description": "Online store in Jordan selling new and used laptops, desktops, monitors and genuine software licenses, with warranty, delivery across Jordan and payment after the customer receives and checks the device. متجر إلكتروني أردني للابتوبات والكمبيوترات الجديدة والمستعملة بكفالة.",
+    "description": "Online store in Jordan selling new and used laptops, desktops, monitors, accessories and genuine software licenses, with warranty, delivery across Jordan and payment after the customer receives and checks the device. متجر إلكتروني أردني للابتوبات والكمبيوترات الجديدة والمستعملة بكفالة.",
     "telephone": "+" + WA, "email": "info@rootjo.com",
     "contactPoint": [{"@type": "ContactPoint", "telephone": "+962799167971", "contactType": "sales", "availableLanguage": ["ar", "en"]},
                      {"@type": "ContactPoint", "telephone": "+962791851390", "contactType": "customer service", "availableLanguage": ["ar", "en"]}],
@@ -516,7 +531,7 @@ html[dir="rtl"] .specs dd{text-align:right}
 '''
 
 
-ALL_AR = {"laptop": "اللابتوبات", "desktop": "الكمبيوترات", "monitor": "الشاشات", "license": "التراخيص"}
+ALL_AR = {"laptop": "اللابتوبات", "desktop": "الكمبيوترات", "monitor": "الشاشات", "accessory": "الإكسسوارات", "license": "التراخيص"}
 
 
 def has_gpu(p):
@@ -541,6 +556,8 @@ def distance(p, o):
 
 def similar(p, n=4):
     pool = [o for o in visible if o["slug"] != p["slug"] and o.get("status") == "available"]
+    if p["category"] == "accessory":  # a headset page shows accessories only, never the nearest-priced monitor or license
+        pool = [o for o in pool if o["category"] == "accessory"]
     return sorted(pool, key=lambda o: (round(distance(p, o), 4), home_sort(o), o["slug"]))[:n]
 
 
@@ -864,7 +881,7 @@ def _llm_line(p):
     return f"- [{p['name']}]({BASE}/p/{p['slug']}): {p['price']} JD{old}, {c}{', ' + note if note else ''}. " + ", ".join(v for k, v in p.get("specs", [])[:4])
 _avail = [p for p in sorted(visible, key=home_sort) if p.get("status") != "sold"]
 _ll = [f"# Root Computers (روت)\n",
-       "> Root (rootjo.com) is an online computer store in Jordan. It sells new laptops (in box, with the maker's or supplier's warranty) and used laptops in excellent condition (2-month warranty), plus desktops, monitors and genuine Windows and Microsoft Office licenses, and offers repair and upgrades. Delivery covers all of Jordan (3 JD in Amman, 5 JD elsewhere) and customers pay on delivery after checking the device. Most Windows laptops come with genuine Windows 11 Pro and Microsoft Office Pro Plus and a free bag and wireless mouse (each product page lists what is included).\n",
+       "> Root (rootjo.com) is an online computer store in Jordan. It sells new laptops (in box, with the maker's or supplier's warranty) and used laptops in excellent condition (2-month warranty), plus desktops, monitors, headsets and accessories, and genuine Windows and Microsoft Office licenses, and offers repair and upgrades. Delivery covers all of Jordan (3 JD in Amman, 5 JD elsewhere) and customers pay on delivery after checking the device. Most Windows laptops come with genuine Windows 11 Pro and Microsoft Office Pro Plus and a free bag and wireless mouse (each product page lists what is included).\n",
        "روت متجر إلكتروني أردني للابتوبات والكمبيوترات الجديدة والمستعملة. الأجهزة المستعملة بكفالة شهرين، والجديدة بكفالتها. توصيل لكل المملكة (3 دنانير داخل عمّان و5 خارجها) والدفع عند الاستلام بعد المعاينة.\n",
        "## Contact\n",
        f"- Website: {BASE}/",
@@ -887,7 +904,7 @@ open(os.path.join(OUT, ".nojekyll"), "w").write("")
 # sitemap use, so Google sees one URL per page. Set PREVIEW=1 for the claude.ai preview, which needs .html links.
 if not os.environ.get("PREVIEW"):
     import re as _re, glob as _glob
-    _PAGES = r"(?:p/[a-z0-9-]+|laptops|used-laptops|desktops|monitors|licenses|repair|warranty|feedback|index)"
+    _PAGES = r"(?:p/[a-z0-9-]+|laptops|used-laptops|desktops|monitors|accessories|licenses|repair|warranty|feedback|index)"
     def _clean(m):
         path, frag = m.group(2), m.group(3) or ""
         path = "" if path == "index" else path

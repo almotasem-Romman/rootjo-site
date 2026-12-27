@@ -5224,6 +5224,218 @@
     "added": "2026-10-13"
   },
   {
+    "slug": "logitech-h540",
+    "status": "available",
+    "category": "accessory",
+    "condition": "new",
+    "condition_note_ar": "كفالة رسمية",
+    "condition_note_en": "Official warranty",
+    "name": "Logitech H540 Headset",
+    "brand": "Logitech",
+    "price": 37,
+    "old_price": 49,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/logitech-h540.webp",
+    "card_specs": [
+      "USB-A",
+      "HD sound + EQ",
+      "Noise-cancelling mic",
+      "On-ear controls"
+    ],
+    "specs": [
+      [
+        "connection",
+        "USB-A, plug and play"
+      ],
+      [
+        "audio",
+        "HD digital stereo, built-in equalizer"
+      ],
+      [
+        "mic",
+        "Noise-cancelling"
+      ],
+      [
+        "controls",
+        "On-ear volume and mute, mute light"
+      ],
+      [
+        "platforms",
+        "Windows, macOS, Chrome OS"
+      ],
+      [
+        "color",
+        "Black"
+      ]
+    ],
+    "perks": [
+      "delivery"
+    ],
+    "about_ar": "سماعة Logitech H540 جديدة بالكرتونة. صوت HD مع إيكولايزر مدمج، ومايكروفون عازل للضجيج، وأزرار تحكم على السماعة نفسها مع لمبة بتبيّن إذا المايك مكتوم. مخدات وطوق جلد مبطّن.",
+    "about_en": "HD sound with a built-in equalizer, a noise-cancelling mic, and on-ear controls with a light that shows when the mic is muted. Padded leatherette cushions and headband. New in the box.",
+    "added": "2026-12-27"
+  },
+  {
+    "slug": "logitech-h390",
+    "status": "available",
+    "category": "accessory",
+    "condition": "new",
+    "condition_note_ar": "كفالة رسمية",
+    "condition_note_en": "Official warranty",
+    "name": "Logitech H390 Headset",
+    "brand": "Logitech",
+    "price": 29,
+    "old_price": 36,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/logitech-h390.webp",
+    "card_specs": [
+      "USB-A",
+      "30mm stereo drivers",
+      "Noise-cancelling mic",
+      "In-line controls"
+    ],
+    "specs": [
+      [
+        "connection",
+        "USB-A, plug and play"
+      ],
+      [
+        "audio",
+        "Digital stereo, 30mm drivers"
+      ],
+      [
+        "mic",
+        "Noise-cancelling, rotating boom"
+      ],
+      [
+        "controls",
+        "In-line volume and mute"
+      ],
+      [
+        "cable",
+        "1.9 m"
+      ],
+      [
+        "color",
+        "Black"
+      ]
+    ],
+    "perks": [
+      "delivery"
+    ],
+    "about_ar": "سماعة Logitech H390 جديدة بالكرتونة. صوت ستيريو من سماعات 30mm، ومايكروفون عازل للضجيج بينطوي لفوق، وتحكم بالصوت وكتم المايك من الكيبل. مخدات جلد مريحة وسهلة التنظيف.",
+    "about_en": "Stereo sound from 30mm drivers, a noise-cancelling mic that folds away, and volume and mute controls on the cable. Comfortable leatherette cushions that are easy to clean. New in the box.",
+    "added": "2026-12-27"
+  },
+  {
+    "slug": "logitech-h340",
+    "status": "available",
+    "category": "accessory",
+    "condition": "new",
+    "condition_note_ar": "كفالة رسمية",
+    "condition_note_en": "Official warranty",
+    "name": "Logitech H340 Headset",
+    "brand": "Logitech",
+    "price": 24,
+    "old_price": 29,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/logitech-h340.webp",
+    "card_specs": [
+      "USB-A",
+      "Digital stereo",
+      "Noise-cancelling mic",
+      "1.9m cable"
+    ],
+    "specs": [
+      [
+        "connection",
+        "USB-A, plug and play"
+      ],
+      [
+        "audio",
+        "Digital stereo"
+      ],
+      [
+        "mic",
+        "Noise-cancelling"
+      ],
+      [
+        "cable",
+        "1.9 m"
+      ],
+      [
+        "platforms",
+        "Windows, macOS, Chrome OS"
+      ],
+      [
+        "color",
+        "Black"
+      ]
+    ],
+    "perks": [
+      "delivery"
+    ],
+    "about_ar": "سماعة Logitech H340 جديدة بالكرتونة. سماعة خفيفة للمكالمات والاجتماعات والدروس، بصوت ستيريو ديجيتال ومايكروفون عازل للضجيج. بتشبكها على USB وبتشتغل مباشرة.",
+    "about_en": "A light headset for calls, meetings and classes, with digital stereo sound and a noise-cancelling mic. Plug it into USB and it works right away. New in the box.",
+    "added": "2026-12-27"
+  },
+  {
+    "slug": "logitech-h151",
+    "status": "available",
+    "category": "accessory",
+    "condition": "new",
+    "condition_note_ar": "كفالة رسمية",
+    "condition_note_en": "Official warranty",
+    "name": "Logitech H151 Headset",
+    "brand": "Logitech",
+    "price": 19,
+    "old_price": 33,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/logitech-h151.webp",
+    "card_specs": [
+      "3.5mm jack",
+      "Stereo",
+      "Noise-cancelling mic",
+      "In-line controls"
+    ],
+    "specs": [
+      [
+        "connection",
+        "Single 3.5mm jack"
+      ],
+      [
+        "audio",
+        "Stereo"
+      ],
+      [
+        "mic",
+        "Noise-cancelling, left or right side"
+      ],
+      [
+        "controls",
+        "In-line volume and mute"
+      ],
+      [
+        "platforms",
+        "Windows, macOS, Chrome OS, iOS, Android (3.5mm jack)"
+      ],
+      [
+        "color",
+        "Black"
+      ]
+    ],
+    "perks": [
+      "delivery"
+    ],
+    "about_ar": "سماعة Logitech H151 جديدة بالكرتونة. سماعة بمدخل 3.5mm بتزبط على الكمبيوتر وعلى الموبايل اللي فيه مدخل سماعات. مايكروفون عازل للضجيج بتلبسه يمين أو يسار، وتحكم بالصوت من الكيبل.",
+    "about_en": "A 3.5mm headset for computers and for phones with a headphone jack. The noise-cancelling mic can be worn on either side, with volume control on the cable. New in the box.",
+    "added": "2026-12-27"
+  },
+  {
     "slug": "autodesk-3ds-max-1-year",
     "status": "available",
     "category": "license",
