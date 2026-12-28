@@ -3801,6 +3801,81 @@
     "added": "2026-10-13"
   },
   {
+    "slug": "apple-mac-mini-m4",
+    "status": "available",
+    "category": "desktop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "Apple Mac mini M4",
+    "brand": "Apple",
+    "price": 1264,
+    "old_price": 1294,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/apple-mac-mini-m4.webp",
+    "card_specs": [
+      "M4 10-core CPU",
+      "10-core GPU",
+      "24GB Unified",
+      "512GB SSD"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Apple M4 chip, 10-core CPU (4 performance + 6 efficiency)"
+      ],
+      [
+        "gpu",
+        "10-core GPU with ray tracing"
+      ],
+      [
+        "npu",
+        "16-core Neural Engine"
+      ],
+      [
+        "ram",
+        "24GB unified memory"
+      ],
+      [
+        "storage",
+        "512GB SSD"
+      ],
+      [
+        "ports",
+        "Front: 2x USB-C 10Gbps, headphone jack; rear: 3x Thunderbolt 4, HDMI, Gigabit Ethernet"
+      ],
+      [
+        "monitor",
+        "Supports up to 3 displays"
+      ],
+      [
+        "wifi",
+        "Wi-Fi 6E, Bluetooth 5.3"
+      ],
+      [
+        "weight",
+        "0.67 kg, 12.7 x 12.7 x 5 cm"
+      ],
+      [
+        "os",
+        "macOS"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "macos",
+      "gift_mouse",
+      "delivery"
+    ],
+    "about_ar": "ماك ميني جديد بالكرتونة بشريحة Apple M4 (معالج 10 نواة وكرت 10 نواة)، ذاكرة 24GB وتخزين 512GB. حجمه 12.7 سم بس، وفيه 3 منافذ Thunderbolt 4 وبيشغّل لحد 3 شاشات. للتصميم والمونتاج والبرمجة، بكفالة سنة.",
+    "about_en": "A new-in-box Mac mini with the Apple M4 chip (10-core CPU, 10-core GPU), 24GB unified memory and a 512GB SSD. Just 12.7 cm wide, with 3 Thunderbolt 4 ports and support for up to 3 displays. For design, editing and development, with a 1-year warranty.",
+    "added": "2026-12-28"
+  },
+  {
     "slug": "gaming-pc-ultra7-265f-rtx5060",
     "status": "available",
     "category": "desktop",
@@ -4201,8 +4276,8 @@
     "condition_note_en": "1-year warranty",
     "name": "HP ProDesk 2 Tower G1i",
     "brand": "HP",
-    "price": 474,
-    "old_price": 504,
+    "price": 514,
+    "old_price": 544,
     "badge_ar": "",
     "badge_en": "",
     "image": "img/products/hp-prodesk-2-tower-g1i.webp",
@@ -4235,7 +4310,7 @@
       ],
       [
         "ports",
-        "Front: USB-C 10Gbps, 3x USB-A 5Gbps; rear: 4x USB 2.0, HDMI 1.4"
+        "Front: USB-C 10Gbps, 3x USB-A 5Gbps; rear: 4x USB 2.0, HDMI 1.4, DisplayPort 1.4"
       ],
       [
         "inbox",
@@ -4700,8 +4775,8 @@
     "condition_note_en": "2-year warranty",
     "name": "MSI PRO MP225 E12VL",
     "brand": "MSI",
-    "price": 70,
-    "old_price": 100,
+    "price": 69,
+    "old_price": 99,
     "badge_ar": "",
     "badge_en": "",
     "image": "img/products/msi-pro-mp225-e12vl.webp",

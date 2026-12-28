@@ -1,4 +1,8 @@
 {
+  "apple-mac-mini-m4": {
+    "date": "2026-12-28",
+    "fp": "40b4aedf6bbf5710"
+  },
   "apple-macbook-neo-13": {
     "date": "2026-12-17",
     "fp": "24ad1e84b7d0f540"
@@ -184,8 +188,8 @@
     "fp": "6468b2e1e730cb79"
   },
   "hp-prodesk-2-tower-g1i": {
-    "date": "2026-12-21",
-    "fp": "394fd1fcd03f603c"
+    "date": "2026-12-28",
+    "fp": "6679d3f3901952d4"
   },
   "hp-zbook-15u-g5": {
     "date": "2026-12-17",
@@ -308,8 +312,8 @@
     "fp": "211230506a61e732"
   },
   "msi-pro-mp225-e12vl": {
-    "date": "2026-12-21",
-    "fp": "f53c133a67359f0c"
+    "date": "2026-12-28",
+    "fp": "0e311f10a50000f5"
   },
   "office-2021-pro-plus": {
     "date": "2026-12-17",
