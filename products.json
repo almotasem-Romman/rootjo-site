@@ -3873,6 +3873,94 @@
     "added": "2026-10-13"
   },
   {
+    "slug": "lenovo-thinkcentre-neo-50a-24-g6",
+    "status": "available",
+    "category": "desktop",
+    "condition": "new",
+    "condition_note_ar": "كفالة 3 سنوات",
+    "condition_note_en": "3-year warranty",
+    "name": "Lenovo ThinkCentre neo 50a 24 Gen 6",
+    "brand": "Lenovo",
+    "price": 689,
+    "old_price": 719,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/lenovo-thinkcentre-neo-50a-24-g6.webp",
+    "card_specs": [
+      "Core Ultra 5 226V",
+      "16GB LPDDR5X",
+      "512GB SSD",
+      "23.8\" FHD Touch"
+    ],
+    "specs": [
+      [
+        "type",
+        "All-in-One desktop, touchscreen"
+      ],
+      [
+        "cpu",
+        "Intel Core Ultra 5 226V, up to 4.5GHz, 8 cores / 8 threads"
+      ],
+      [
+        "ram",
+        "16GB LPDDR5X-8533 (soldered)"
+      ],
+      [
+        "storage",
+        "512GB PCIe 4.0 NVMe SSD"
+      ],
+      [
+        "display",
+        "23.8\" FHD (1920 x 1080) IPS, 10-point touch, 250 nits, 99% sRGB"
+      ],
+      [
+        "gpu",
+        "Intel Arc Graphics 140V"
+      ],
+      [
+        "camera",
+        "5MP"
+      ],
+      [
+        "audio",
+        "2x 3W Harman speakers"
+      ],
+      [
+        "wifi",
+        "Wi-Fi 6, Bluetooth 5.2"
+      ],
+      [
+        "ports",
+        "USB-C 10Gbps, USB-A 10Gbps, 2x USB-A 2.0, HDMI 2.1, HDMI-in, Gigabit Ethernet"
+      ],
+      [
+        "inbox",
+        "Lenovo USB keyboard and mouse"
+      ],
+      [
+        "color",
+        "Luna Grey"
+      ],
+      [
+        "weight",
+        "6 kg"
+      ],
+      [
+        "warranty",
+        "3 years"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift_mouse",
+      "delivery"
+    ],
+    "about_ar": "كمبيوتر Lenovo ThinkCentre neo 50a الكل بواحد: الشاشة والجهاز قطعة وحدة، بشاشة لمس 23.8 إنش FHD ومعالج Intel Core Ultra 5 226V ورام 16GB وتخزين 512GB. معه كيبورد وماوس، جديد بالكرتونة بكفالة 3 سنوات.",
+    "about_en": "A Lenovo ThinkCentre neo 50a all-in-one: the screen and the computer are one piece, with a 23.8-inch FHD touchscreen, Intel Core Ultra 5 226V, 16GB of RAM and a 512GB SSD. Keyboard and mouse included. New in box with a 3-year warranty.",
+    "added": "2026-12-29"
+  },
+  {
     "slug": "apple-mac-mini-m4",
     "status": "hidden",
     "category": "desktop",
