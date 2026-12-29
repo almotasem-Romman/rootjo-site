@@ -1,1 +1,2 @@
-OK apple-mac-mini-m4 rawalpha -> (1301, 516)
+OK hp-omnibook-3-14 rawalpha -> (955, 788)
+FAIL hp-omnibook-3-14-full HTTP Error 404: Not Found
