@@ -1,6 +1,6 @@
 # Root Computers (روت)
 
-> Root (rootjo.com) is an online computer store in Jordan. It sells new laptops (in box, with the maker's or supplier's warranty) and used laptops in excellent condition (2-month warranty), plus desktops, monitors and genuine Windows and Microsoft Office licenses, and offers repair and upgrades. Delivery covers all of Jordan (3 JD in Amman, 5 JD elsewhere) and customers pay on delivery after checking the device. Most Windows laptops come with genuine Windows 11 Pro and Microsoft Office Pro Plus and a free bag and wireless mouse (each product page lists what is included).
+> Root (rootjo.com) is an online computer store in Jordan. It sells new laptops (in box, with the maker's or supplier's warranty) and used laptops in excellent condition (2-month warranty), plus desktops, monitors, headsets and accessories, and genuine Windows and Microsoft Office licenses, and offers repair and upgrades. Delivery covers all of Jordan (3 JD in Amman, 5 JD elsewhere) and customers pay on delivery after checking the device. Most Windows laptops come with genuine Windows 11 Pro and Microsoft Office Pro Plus and a free bag and wireless mouse (each product page lists what is included).
 
 روت متجر إلكتروني أردني للابتوبات والكمبيوترات الجديدة والمستعملة. الأجهزة المستعملة بكفالة شهرين، والجديدة بكفالتها. توصيل لكل المملكة (3 دنانير داخل عمّان و5 خارجها) والدفع عند الاستلام بعد المعاينة.
 
@@ -23,23 +23,29 @@
 - [Laptops](https://rootjo.com/laptops): New in box and used in excellent condition, each with a clear warranty.
 - [Desktops](https://rootjo.com/desktops): Ready-made desktops, or one built to your budget.
 - [Monitors](https://rootjo.com/monitors): New-in-box monitors with warranty.
+- [Accessories](https://rootjo.com/accessories): Original, new-in-box headsets and computer accessories.
 - [Software licenses](https://rootjo.com/licenses): Genuine Windows, Office and Microsoft 365, with the key sent right after payment.
 - [Repair & setup](https://rootjo.com/repair): Diagnosis, repair, upgrades and setup for your device, with the cost quoted before any work.
 - [Used laptops](https://rootjo.com/used-laptops): Used laptops in excellent condition from Dell, HP, Lenovo and others, with the warranty written on each one. We deliver across Jordan, and you pay after checking the device.
 
-## Devices in stock (updated 2026-12-25, prices in Jordanian dinars)
+## Devices in stock (updated 2026-12-29, prices in Jordanian dinars)
 
 - [Dell Latitude 7430](https://rootjo.com/p/dell-latitude-7430): 374 JD (was 409 JD), Used, 2-month warranty. Intel Core i7-1265U vPro (12th Gen), 32GB 3200MT/s, 500GB SSD, 14" FHD
+- [HP OmniBook 3 14-ht0004ne](https://rootjo.com/p/hp-omnibook-3-14-ht0004ne): 694 JD (was 724 JD), New in box, 1-year warranty. Intel Core 7 350, up to 4.8GHz, 6 cores, 12GB LPDDR5x-7467, 512GB PCIe Gen4 NVMe SSD, 14" FHD+ (1920 x 1200) IPS, 300 nits, anti-glare
+- [Logitech H540 Headset](https://rootjo.com/p/logitech-h540): 37 JD (was 49 JD), New in box, Official warranty. USB-A, plug and play, HD digital stereo, built-in equalizer, Noise-cancelling, On-ear volume and mute, mute light
+- [Logitech H390 Headset](https://rootjo.com/p/logitech-h390): 29 JD (was 36 JD), New in box, Official warranty. USB-A, plug and play, Digital stereo, 30mm drivers, Noise-cancelling, rotating boom, In-line volume and mute
+- [Logitech H340 Headset](https://rootjo.com/p/logitech-h340): 24 JD (was 29 JD), New in box, Official warranty. USB-A, plug and play, Digital stereo, Noise-cancelling, 1.9 m
+- [Logitech H151 Headset](https://rootjo.com/p/logitech-h151): 19 JD (was 33 JD), New in box, Official warranty. Single 3.5mm jack, Stereo, Noise-cancelling, left or right side, In-line volume and mute
 - [Lenovo Legion R24e](https://rootjo.com/p/lenovo-legion-r24e): 98 JD (was 128 JD), New in box, 3-year warranty. 23.8" FHD (1920×1080) IPS, 180Hz VRR, 0.5ms MPRT, AMD FreeSync, 99% sRGB, 1000:1, 300 nits, HDMI 2.1 (TMDS), DisplayPort 1.4, 3.5mm audio out
 - [Gaming PC · Ultra 7 265F · RTX 5060](https://rootjo.com/p/gaming-pc-ultra7-265f-rtx5060): 1414 JD (was 1444 JD), New in box, 1-year warranty. Intel Core Ultra 7 265F, 20 cores, up to 5.3GHz, 30MB cache, NVIDIA GeForce RTX 5060 8GB GDDR7, 16GB DDR5 6000MHz Kingston FURY RGB, 1TB NV3 M.2 NVMe SSD (up to 6000MB/s)
 - [Gaming PC · i5-12400F · RTX 3050](https://rootjo.com/p/gaming-pc-i5-12400f-rtx3050): 754 JD (was 784 JD), New in box, 1-year warranty. Intel Core i5-12400F, up to 4.4GHz, 6 cores / 12 threads, NVIDIA GeForce RTX 3050 6GB GDDR6, dual fan, 16GB DDR4 3200MHz Kingston, 500GB NV3 NVMe SSD (up to 5000MB/s)
 - [MSI Cubi 5 1M + PRO MP251 25"](https://rootjo.com/p/msi-cubi-5-1m-pro-mp251): 514 JD (was 544 JD), New in box, 3-year warranty. Intel Core 3 100U (6C/8T, up to 4.7GHz), 8GB DDR5-5200, 512GB NVMe M.2 SSD, Intel Graphics (integrated)
 - [MSI Cubi 5 1M Mini PC](https://rootjo.com/p/msi-cubi-5-1m): 444 JD (was 474 JD), New in box, 3-year warranty. Intel Core 3 100U (6C/8T, up to 4.7GHz), 8GB DDR5-5200 (up to 64GB), 512GB NVMe M.2 SSD + free 2.5" bay, Intel Graphics (integrated)
-- [HP ProDesk 2 Tower G1i](https://rootjo.com/p/hp-prodesk-2-tower-g1i): 474 JD (was 504 JD), New in box, 1-year warranty. Intel Core i3-14100 (14th Gen), up to 4.7GHz, 4 cores / 8 threads, 8GB DDR5-4800, 512GB NVMe SSD, Intel UHD Graphics 730
+- [HP ProDesk 2 Tower G1i](https://rootjo.com/p/hp-prodesk-2-tower-g1i): 514 JD (was 544 JD), New in box, 1-year warranty. Intel Core i3-14100 (14th Gen), up to 4.7GHz, 4 cores / 8 threads, 8GB DDR5-4800, 512GB NVMe SSD, Intel UHD Graphics 730
 - [ASUS ProArt PA278QGV](https://rootjo.com/p/asus-proart-pa278qgv): 275 JD (was 305 JD), New in box, 1-year warranty. 27" QHD (2560×1440) IPS, anti-glare, 120Hz VRR (Adaptive-Sync), 5ms GtG, 95% DCI-P3, 100% sRGB, 10-bit, Calman Verified ΔE<2, HDR10, 350 nits, 1500:1
 - [Lenovo ThinkVision T24-40](https://rootjo.com/p/lenovo-thinkvision-t24-40): 139 JD (was 169 JD), New in box, 3-year warranty. 23.8" FHD (1920×1080) IPS, 120Hz, 4ms (extreme mode), 99% sRGB, 1500:1, HDMI 1.4, DisplayPort 1.2, VGA
 - [Dell Pro E2725HM](https://rootjo.com/p/dell-pro-e2725hm): 120 JD (was 150 JD), New in box, 3-year warranty. 27" FHD (1920×1080) IPS, anti-glare, 100Hz, 5ms (fast mode), 300 nits, 1000:1, HDMI 1.4, DisplayPort 1.2, VGA
-- [MSI PRO MP225 E12VL](https://rootjo.com/p/msi-pro-mp225-e12vl): 70 JD (was 100 JD), New in box, 2-year warranty. 21.45" FHD (1920×1080) VA, anti-glare, 120Hz, 1ms MPRT, Adaptive-Sync, 100% sRGB, 4000:1, 300 nits, HDMI 1.4b, VGA
+- [MSI PRO MP225 E12VL](https://rootjo.com/p/msi-pro-mp225-e12vl): 69 JD (was 99 JD), New in box, 2-year warranty. 21.45" FHD (1920×1080) VA, anti-glare, 120Hz, 1ms MPRT, Adaptive-Sync, 100% sRGB, 4000:1, 300 nits, HDMI 1.4b, VGA
 - [Dell P2725H](https://rootjo.com/p/dell-p2725h): 175 JD (was 205 JD), New in box, 3-year warranty. 27" FHD (1920×1080) IPS, 100Hz, 5ms (fast mode), 99% sRGB, 1500:1, 300 nits, HDMI 1.4, DisplayPort 1.2, VGA
 - [Lenovo ThinkVision S27-4e](https://rootjo.com/p/lenovo-thinkvision-s27-4e): 110 JD (was 140 JD), New in box, 3-year warranty. 27" FHD (1920×1080) IPS, 100Hz, 4ms (extreme mode), 99% sRGB, 1500:1, 250 nits, HDMI 1.4, VGA
 - [ASUS TUF Gaming F16](https://rootjo.com/p/asus-tuf-gaming-f16-core5-210h): 844 JD (was 874 JD), New in box, 1-year warranty. Intel Core 5 210H, 8GB DDR5, 512GB NVMe SSD, 16" FHD+ 144Hz
