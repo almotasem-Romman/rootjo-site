@@ -1,2 +1,1 @@
-FAIL lenovo-neo-50a-24-g6 OpenCV(5.1.0) /io/opencv/modules/dnn/src/onnx/onnx_importer2.cpp:745: error: (-215:Assertion failed) model_proto.has_graph() in function 'parseModel'
-
+OK lenovo-neo-50a-24-g6 x1 -> (1600, 1330)
