@@ -1,2 +1,1 @@
-hp-omnibook-3-14 https://images.gts.jo/cache/catalog/2026/Laptop/HP-/-OmniBook-3-14/Abe_14_DFPlus_OmniBook3_CS_GlacierSilver_T_FHD_IR_Backlit_FreeDos_Catalog_FrontRight_5943503-1200x1200.png rawalpha noup
-hp-omnibook-3-14-full https://images.gts.jo/catalog/2026/Laptop/HP-/-OmniBook-3-14/Abe_14_DFPlus_OmniBook3_CS_GlacierSilver_T_FHD_IR_Backlit_FreeDos_Catalog_FrontRight_5943503.png rawalpha noup
+lenovo-neo-50a-24-g6 https://images.gts.jo/cache/catalog/A2024/lenovo/50a/csm_02_Thinkcentre_Neo_50a_G5_Hero_Front_63110aa250-1200x1200.jpg biggest fill
