@@ -3874,7 +3874,7 @@
   },
   {
     "slug": "apple-mac-mini-m4",
-    "status": "available",
+    "status": "hidden",
     "category": "desktop",
     "condition": "new",
     "condition_note_ar": "كفالة سنة",
