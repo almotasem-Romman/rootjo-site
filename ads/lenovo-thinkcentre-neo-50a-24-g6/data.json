@@ -1,0 +1,57 @@
+{
+ "line": "ThinkCentre 24 Gen 6",
+ "cover": "neo 50a",
+ "name": "Lenovo ThinkCentre neo 50a 24 Gen 6",
+ "emoji": "🖥️",
+ "big": [
+  {
+   "v": "Ultra 5",
+   "u": "",
+   "s": "226V · up to 4.5GHz"
+  },
+  {
+   "v": "16",
+   "u": "GB",
+   "s": "LPDDR5X RAM"
+  },
+  {
+   "v": "512",
+   "u": "GB",
+   "s": "NVMe SSD"
+  }
+ ],
+ "more": [
+  "23.8\" FHD Touch",
+  "5MP Camera",
+  "Keyboard + Mouse"
+ ],
+ "cond": "جديد بالكرتونة",
+ "war": "كفالة 3 سنوات",
+ "price": "689",
+ "old": "719",
+ "laptop": false,
+ "specs": [
+  "All-in-One Desktop",
+  "Intel® Core™ Ultra 5 226V (8C/8T, up to 4.5GHz)",
+  "16GB LPDDR5X-8533",
+  "512GB SSD NVMe Gen4",
+  "23.8\" FHD IPS Touch, 99% sRGB",
+  "Intel® Arc™ 140V Graphics",
+  "5MP Camera · Harman Speakers",
+  "Wi-Fi 6 · Bluetooth 5.2 · HDMI 2.1 · USB-C",
+  "Lenovo Keyboard + Mouse in the box"
+ ],
+ "tags": [
+  "#Lenovo",
+  "#ThinkCentre",
+  "#AllInOne",
+  "#كمبيوترات_الأردن"
+ ],
+ "perks": [
+  "Windows 11 Pro",
+  "Office Pro Plus"
+ ],
+ "gift": "هدية ماوس لاسلكي",
+ "brand": "<span style=\"display:inline-block;background:#E2231A;color:#fff;font:700 24px/1 Poppins;padding:9px 13px;letter-spacing:.01em\">Lenovo</span>",
+ "brand_bg": "#E2231A"
+}
