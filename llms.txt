@@ -15,6 +15,7 @@
 ## Policies
 
 - [Warranty policy](https://rootjo.com/warranty): used devices 2 months; new devices carry the warranty stated on each product page. Chargers are not covered by the warranty.
+- [Privacy policy](https://rootjo.com/privacy): what information Root uses and how to ask for its deletion.
 - [Customer feedback](https://rootjo.com/feedback): real messages from customers.
 - Ordering: choose a device on the site and order on WhatsApp, or request any model and Root sources it.
 
@@ -28,7 +29,7 @@
 - [Repair & setup](https://rootjo.com/repair): Diagnosis, repair, upgrades and setup for your device, with the cost quoted before any work.
 - [Used laptops](https://rootjo.com/used-laptops): Used laptops in excellent condition from Dell, HP, Lenovo and others, with the warranty written on each one. We deliver across Jordan, and you pay after checking the device.
 
-## Devices in stock (updated 2026-12-29, prices in Jordanian dinars)
+## Devices in stock (updated 2026-12-30, prices in Jordanian dinars)
 
 - [Dell Latitude 7430](https://rootjo.com/p/dell-latitude-7430): 374 JD (was 409 JD), Used, 2-month warranty. Intel Core i7-1265U vPro (12th Gen), 32GB 3200MT/s, 500GB SSD, 14" FHD
 - [HP OmniBook 3 14-ht0004ne](https://rootjo.com/p/hp-omnibook-3-14-ht0004ne): 694 JD (was 724 JD), New in box, 1-year warranty. Intel Core 7 350, up to 4.8GHz, 6 cores, 12GB LPDDR5x-7467, 512GB PCIe Gen4 NVMe SSD, 14" FHD+ (1920 x 1200) IPS, 300 nits, anti-glare
