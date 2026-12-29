@@ -461,7 +461,7 @@ def shell(*, pre, title, desc, canonical, og_image, og_type, ld, css, main, wher
 <main class="wrap">
 {main}
 </main>
-<footer class="foot">{sec_links(pre)}<div class="wrap"><span class="lat">Root · Your Tech Partner · <a href="{pre}index.html">rootjo.com</a> · <a href="{pre}warranty.html">{bi("سياسة الكفالة", "Warranty policy")}</a> · <a href="{pre}feedback.html">{bi("آراء الزبائن", "Feedback")}</a> · <a href="https://g.page/r/CftHztVLJC8HEBM/review" target="_blank" rel="noopener">{bi("قيّمنا على Google", "Review us on Google")}</a></span><span><a href="https://www.instagram.com/rootcomputers/" target="_blank" rel="noopener">@rootcomputers</a> · info@rootjo.com · +962 7 9916 7971</span></div></footer>
+<footer class="foot">{sec_links(pre)}<div class="wrap"><span class="lat">Root · Your Tech Partner · <a href="{pre}index.html">rootjo.com</a> · <a href="{pre}warranty.html">{bi("سياسة الكفالة", "Warranty policy")}</a> · <a href="{pre}privacy.html">{bi("سياسة الخصوصية", "Privacy policy")}</a> · <a href="{pre}feedback.html">{bi("آراء الزبائن", "Feedback")}</a> · <a href="https://g.page/r/CftHztVLJC8HEBM/review" target="_blank" rel="noopener">{bi("قيّمنا على Google", "Review us on Google")}</a></span><span><a href="https://www.instagram.com/rootcomputers/" target="_blank" rel="noopener">@rootcomputers</a> · info@rootjo.com · +962 7 9916 7971</span></div></footer>
 {WA_SYMBOL}
 <script>
 (function(){{
@@ -807,6 +807,48 @@ open(os.path.join(OUT, "warranty.html"), "w", encoding="utf-8").write(shell(pre=
     canonical=f"{BASE}/warranty", og_image=f"{BASE}/img/og-image.jpg", og_type="website",
     ld={"@context": "https://schema.org", "@type": "WebPage", "name": "Warranty policy - Root", "url": f"{BASE}/warranty"},
     css=TCSS, main=wmain, where="warranty"))
+# ---------- privacy policy ----------
+PRV = [
+    ("شو بنجمع لما تطلب؟", "What we collect when you order",
+     "لما تراسلنا أو تطلب على واتساب أو بالتلفون أو الإيميل، بنستخدم المعلومات اللي بتعطينا ياها: اسمك، رقمك، عنوان التوصيل، والجهاز اللي بدك ياه.",
+     "When you message or order by WhatsApp, phone or email, we use the details you give us: your name, number, delivery address and the device you want."),
+    ("نموذج «اطلب جهاز»", "The “Request a device” form",
+     "النموذج بيجهّز رسالة واتساب بالخيارات اللي اخترتها، وبتنبعت بس لما ترسلها إنت. الموقع ما بيخزّن اللي كتبته.",
+     "The form prepares a WhatsApp message from your choices, and it is sent only when you send it yourself. The site does not store what you typed."),
+    ("ليش بنستخدمها؟", "Why we use it",
+     "لنأكد طلبك ونوصّله، ونتابع الكفالة، ونرد على أسئلتك.",
+     "To confirm and deliver your order, follow up on the warranty and answer your questions."),
+    ("مع مين بنشاركها؟", "Who we share it with",
+     "ما بنبيع معلوماتك لأي جهة. بنشارك مع اللي بيوصّل الطلب المعلومات اللازمة للتوصيل بس، أو إذا طلبها القانون.",
+     "We do not sell your information. We share only what is needed for delivery with the person delivering your order, or when the law requires it."),
+    ("الدفع", "Payment",
+     "الموقع ما بيطلب بطاقات بنكية وما بيخزّن أي معلومات دفع. لا تبعتلنا رقم بطاقتك أو كلمات السر على أي وسيلة تواصل.",
+     "The site does not ask for bank cards or store any payment details. Never send us your card number or passwords through any channel."),
+    ("إحصائيات الموقع", "Site statistics",
+     "بنستخدم Google Analytics لنعرف عدد الزيارات والصفحات اللي بتنفتح والضغط على زر واتساب. هالخدمة بتستخدم ملفات تعريف الارتباط (cookies)، وبتقدر توقفها من إعدادات المتصفح.",
+     "We use Google Analytics to see visits, the pages opened and clicks on the WhatsApp button. It uses cookies, which you can block in your browser settings."),
+    ("تفضيلاتك", "Your preferences",
+     "اللغة والوضع الليلي وفلاتر البحث بتنحفظ على جهازك إنت بس، وما بتوصلنا.",
+     "Your language, dark mode and search filters are saved on your own device only and never reach us."),
+    ("خدمات خارجية", "Outside services",
+     "خطوط الموقع بتتحمّل من Google Fonts، والروابط بتفتح واتساب وإنستغرام وGoogle. كل خدمة إلها سياسة خصوصية خاصة فيها.",
+     "The site's fonts load from Google Fonts, and links open WhatsApp, Instagram and Google. Each service has its own privacy policy."),
+    ("تطبيق Root Publisher", "The Root Publisher app",
+     "تطبيق داخلي بنستخدمه لنشر عروض Root على صفحتنا بفيسبوك وحسابنا بإنستغرام. ما بيستخدمه الزوار، وما بيجمع أي معلومات عنهم.",
+     "An internal app we use to post Root's offers on our own Facebook Page and Instagram account. Visitors do not use it, and it collects no information about them."),
+    ("حذف معلوماتك", "Deleting your information",
+     "بتقدر تطلب نسخة من معلوماتك أو تصحيحها أو حذفها: ابعت إيميل على info@rootjo.com أو راسلنا على واتساب ‎+962 7 9916 7971‎.",
+     "You can ask for a copy of your information, or ask us to correct or delete it: email info@rootjo.com or message us on WhatsApp at +962 7 9916 7971."),
+]
+prv = "".join(f'<section class="glass"><h2>{bi(E(a), E(b))}</h2><p>{bi(E(c), E(d))}</p></section>' for a, b, c, d in PRV)
+pmain = f'''  <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">{bi("الرئيسية", "Home")}</a></nav>
+  <div class="doc"><div><span class="k">Privacy</span><h1>{bi("سياسة الخصوصية", "Privacy policy")}</h1><p>{bi("آخر تحديث: 30/12/2026", "Last updated: 30 December 2026")}</p></div>{prv}
+  <a class="btn pri" href="mailto:info@rootjo.com">{bi("راسلنا على الإيميل", "Email us")}</a></div>'''
+open(os.path.join(OUT, "privacy.html"), "w", encoding="utf-8").write(shell(pre="", title="سياسة الخصوصية | Privacy policy - Root Computers",
+    desc="شو المعلومات اللي بيستخدمها Root وكيف بتطلب حذفها. What information Root uses and how to ask for its deletion.",
+    canonical=f"{BASE}/privacy", og_image=f"{BASE}/img/og-image.jpg", og_type="website",
+    ld={"@context": "https://schema.org", "@type": "WebPage", "name": "Privacy policy - Root", "url": f"{BASE}/privacy"},
+    css=TCSS, main=pmain, where="privacy"))
 FCSS = SUB_CSS + '''
 .fbhead{display:grid;gap:6px;margin:30px 0 26px}
 .fbhead h1{margin:0;font-weight:600;font-size:clamp(32px,5vw,52px);line-height:1.15}
@@ -863,7 +905,7 @@ for p in visible:
         lm[p["slug"]] = {"fp": fp, "date": today}
 lm = {k: v for k, v in lm.items() if any(p["slug"] == k for p in visible)}
 open(LM_PATH, "w", encoding="utf-8").write(json.dumps(lm, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
-urls = [(BASE + "/", today), (f"{BASE}/warranty", today), (f"{BASE}/feedback", today)] + [(f"{BASE}/{CSLUG[c[0]]}", today) for c in SECTIONS] + [(f"{BASE}/{USED_SLUG}", today)] + [(f"{BASE}/p/{p['slug']}", lm[p["slug"]]["date"]) for p in visible]
+urls = [(BASE + "/", today), (f"{BASE}/warranty", today), (f"{BASE}/privacy", today), (f"{BASE}/feedback", today)] + [(f"{BASE}/{CSLUG[c[0]]}", today) for c in SECTIONS] + [(f"{BASE}/{USED_SLUG}", today)] + [(f"{BASE}/p/{p['slug']}", lm[p["slug"]]["date"]) for p in visible]
 SM_IMG = {BASE + "/": [BASE + "/img/logo.png", BASE + "/img/og-image.jpg"]}
 SM_IMG.update({f"{BASE}/p/{p['slug']}": [f"{BASE}/{p['image']}"] for p in visible if p.get("image")})
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + \
@@ -891,6 +933,7 @@ _ll = [f"# Root Computers (روت)\n",
        "- Instagram: https://www.instagram.com/rootcomputers/ (@rootcomputers)\n",
        "## Policies\n",
        f"- [Warranty policy]({BASE}/warranty): used devices 2 months; new devices carry the warranty stated on each product page. Chargers are not covered by the warranty.",
+       f"- [Privacy policy]({BASE}/privacy): what information Root uses and how to ask for its deletion.",
        f"- [Customer feedback]({BASE}/feedback): real messages from customers.",
        "- Ordering: choose a device on the site and order on WhatsApp, or request any model and Root sources it.\n",
        "## Sections\n"] + [f"- [{s[2]}]({BASE}/{CSLUG[s[0]]}): {s[4]}" for s in SECTIONS] + \
@@ -904,7 +947,7 @@ open(os.path.join(OUT, ".nojekyll"), "w").write("")
 # sitemap use, so Google sees one URL per page. Set PREVIEW=1 for the claude.ai preview, which needs .html links.
 if not os.environ.get("PREVIEW"):
     import re as _re, glob as _glob
-    _PAGES = r"(?:p/[a-z0-9-]+|laptops|used-laptops|desktops|monitors|accessories|licenses|repair|warranty|feedback|index)"
+    _PAGES = r"(?:p/[a-z0-9-]+|laptops|used-laptops|desktops|monitors|accessories|licenses|repair|warranty|privacy|feedback|index)"
     def _clean(m):
         path, frag = m.group(2), m.group(3) or ""
         path = "" if path == "index" else path
