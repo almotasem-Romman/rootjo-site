@@ -73,26 +73,34 @@ def main():
     todo = []
     for f in sorted(glob.glob("posts/*/post.json")):
         d = os.path.dirname(f)
-        if os.path.exists(os.path.join(d, "published.json")):
-            continue
         post = json.load(open(f, encoding="utf-8"))
-        if post.get("status") == "approved":
-            todo.append((d, post))
+        if post.get("status") != "approved":
+            continue
+        pj = os.path.join(d, "published.json")
+        done = json.load(open(pj, encoding="utf-8")) if os.path.exists(pj) else {}
+        left = [t for t in post.get("targets", ["instagram", "facebook"]) if t not in done]
+        if left:
+            todo.append((d, post, left, done))
     if not todo:
         print("No approved posts waiting. Nothing published.")
         return
-    for d, post in todo:
+    failed = []
+    for d, post, left, out in todo:
         url = f"{RAW}/{d}/{post.get('image', 'image.jpg')}"
-        targets = post.get("targets", ["instagram", "facebook"])
-        out = {"published_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-        print(f"Publishing {d} -> {targets}")
-        if "instagram" in targets:
-            out["instagram"] = ig_publish(ig["id"], url, post["caption"])
-            print("  Instagram:", out["instagram"]["permalink"])
-        if "facebook" in targets:
-            out["facebook"] = fb_publish(page, url, post["caption"])
-            print("  Facebook:", out["facebook"]["permalink"])
-        json.dump(out, open(os.path.join(d, "published.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"Publishing {d} -> {left}")
+        for t in left:
+            try:
+                out[t] = ig_publish(ig["id"], url, post["caption"]) if t == "instagram" else fb_publish(page, url, post["caption"])
+            except SystemExit as e:
+                failed.append(f"{d} on {t}: {e}")
+                print("  FAILED", failed[-1])
+                continue
+            out["published_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            print(f"  {t}:", out[t]["permalink"])
+            # saved after every network, so a retry never posts twice where it already worked
+            json.dump(out, open(os.path.join(d, "published.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if failed:
+        raise SystemExit("Not published: " + " | ".join(failed))
 
 
 if __name__ == "__main__":
