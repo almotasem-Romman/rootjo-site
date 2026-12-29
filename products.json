@@ -1,5 +1,77 @@
 [
   {
+    "slug": "hp-omnibook-3-14-ht0004ne",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "HP OmniBook 3 14-ht0004ne",
+    "brand": "HP",
+    "price": 694,
+    "old_price": 724,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/hp-omnibook-3-14-ht0004ne.webp",
+    "card_specs": [
+      "Core 7 350",
+      "12GB LPDDR5x",
+      "512GB SSD",
+      "14\" FHD+ IPS"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Intel Core 7 350, up to 4.8GHz, 6 cores"
+      ],
+      [
+        "ram",
+        "12GB LPDDR5x-7467"
+      ],
+      [
+        "storage",
+        "512GB PCIe Gen4 NVMe SSD"
+      ],
+      [
+        "display",
+        "14\" FHD+ (1920 x 1200) IPS, 300 nits, anti-glare"
+      ],
+      [
+        "gpu",
+        "Intel Graphics"
+      ],
+      [
+        "camera",
+        "1080p FHD IR camera"
+      ],
+      [
+        "wifi",
+        "Wi-Fi 6, Bluetooth 5.4"
+      ],
+      [
+        "ports",
+        "2x USB-C 10Gbps (PD, DisplayPort 1.4), 2x USB-A 5Gbps, HDMI 1.4b"
+      ],
+      [
+        "battery",
+        "41Wh"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب HP OmniBook 3 بشاشة 14 إنش FHD+ ومعالج Intel Core 7 350 ورام 12GB LPDDR5x وتخزين 512GB، مع كاميرا FHD. جديد بالكرتونة بكفالة سنة.",
+    "about_en": "An HP OmniBook 3 with a 14-inch FHD+ screen, Intel Core 7 350, 12GB LPDDR5x and a 512GB SSD, plus an FHD camera. New in box with a 1-year warranty.",
+    "added": "2026-12-29"
+  },
+  {
     "slug": "asus-tuf-gaming-f16-core5-210h",
     "status": "available",
     "category": "laptop",
