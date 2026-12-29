@@ -1,0 +1,53 @@
+{
+ "line": "IdeaPad 15IRH10",
+ "cover": "Slim 3",
+ "name": "Lenovo IdeaPad Slim 3 15IRH10",
+ "big": [
+  {
+   "v": "Core™ i5",
+   "u": "",
+   "s": "13420H · 13th Gen"
+  },
+  {
+   "v": "8",
+   "u": "GB",
+   "s": "DDR5 RAM"
+  },
+  {
+   "v": "512",
+   "u": "GB",
+   "s": "NVMe SSD"
+  }
+ ],
+ "more": [
+  "15.3\" FHD+ IPS",
+  "8 Cores",
+  "Wi-Fi 6"
+ ],
+ "cond": "جديد بالكرتونة",
+ "war": "كفالة سنة",
+ "price": "489",
+ "old": "519",
+ "specs": [
+  "Intel® Core™ i5-13420H (8 Cores, 12 Threads, up to 4.6GHz)",
+  "8GB DDR5",
+  "512GB SSD NVMe Gen4",
+  "15.3\" FHD+ (1920x1200) IPS, 300 nits, Anti-glare",
+  "Intel® UHD Graphics",
+  "2x USB-A · USB-C (PD + DP) · HDMI · SD",
+  "Wi-Fi 6 · Bluetooth 5.2",
+  "Dolby Audio · 50Wh Battery"
+ ],
+ "perks": [
+  "Windows 11 Pro",
+  "Office Pro Plus"
+ ],
+ "gift": "شنطة + ماوس لاسلكي",
+ "tags": [
+  "#Lenovo",
+  "#IdeaPad",
+  "#لابتوبات_الأردن"
+ ],
+ "brand": "<span style=\"display:inline-block;background:#E2231A;color:#fff;font:700 24px/1 Poppins;padding:9px 13px;letter-spacing:.01em\">Lenovo</span>",
+ "brand_bg": "#E2231A"
+}
