@@ -1,0 +1,53 @@
+{
+ "line": "14-ht0004ne",
+ "cover": "OmniBook 3",
+ "name": "HP OmniBook 3 14-ht0004ne",
+ "big": [
+  {
+   "v": "Core™ 7",
+   "u": "",
+   "s": "350 · up to 4.8GHz"
+  },
+  {
+   "v": "12",
+   "u": "GB",
+   "s": "LPDDR5x RAM"
+  },
+  {
+   "v": "512",
+   "u": "GB",
+   "s": "NVMe SSD"
+  }
+ ],
+ "more": [
+  "14\" FHD+ IPS",
+  "FHD IR Camera",
+  "Wi-Fi 6"
+ ],
+ "cond": "جديد بالكرتونة",
+ "war": "كفالة سنة",
+ "price": "694",
+ "old": "724",
+ "specs": [
+  "Intel® Core™ 7 350 (6 Cores, up to 4.8GHz)",
+  "12GB LPDDR5x-7467",
+  "512GB SSD NVMe Gen4",
+  "14\" FHD+ (1920x1200) IPS, 300 nits",
+  "Intel® Graphics",
+  "FHD IR Camera",
+  "2x USB-C · 2x USB-A · HDMI",
+  "Wi-Fi 6 · Bluetooth 5.4"
+ ],
+ "perks": [
+  "Windows 11 Pro",
+  "Office Pro Plus"
+ ],
+ "gift": "شنطة + ماوس لاسلكي",
+ "tags": [
+  "#HP",
+  "#OmniBook",
+  "#لابتوبات_الأردن"
+ ],
+ "brand": "<span style=\"font:800 26px/1 Poppins;letter-spacing:.02em\">HP</span>",
+ "brand_bg": "#0096D6"
+}
