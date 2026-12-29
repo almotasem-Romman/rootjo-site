@@ -2,6 +2,7 @@
 
 posts/<id>/post.json : {"status": "approved", "caption": "...", "image": "image.jpg", "targets": ["instagram", "facebook"]}
 posts/<id>/image.jpg : JPEG, 1080x1440 (3:4) or 1080x1350 (4:5)
+posts/<id>/story.jpg : JPEG, 1080x1920, for the targets "instagram_story" and "facebook_story" (stories last 24 hours, no caption or link)
 After publishing, posts/<id>/published.json is written with the post ids and links.
 A push with no approved posts only checks that the token works and prints the connected accounts.
 """
@@ -44,8 +45,9 @@ def accounts():
     return page, ig
 
 
-def ig_publish(ig_id, image_url, caption):
-    c = call("POST", f"{ig_id}/media", image_url=image_url, caption=caption)
+def ig_publish(ig_id, image_url, caption=None, story=False):
+    kind = {"media_type": "STORIES"} if story else {"caption": caption}
+    c = call("POST", f"{ig_id}/media", image_url=image_url, **kind)
     cid = c["id"]
     for _ in range(30):
         s = call("GET", cid, fields="status_code,status").get("status_code")
@@ -63,6 +65,13 @@ def fb_publish(page, image_url, caption):
     r = call("POST", f"{page['id']}/photos", url=image_url, message=caption, access_token=page["access_token"])
     pid = r.get("post_id") or r.get("id")
     return {"id": pid, "permalink": f"https://www.facebook.com/{pid}"}
+
+
+def fb_story(page, image_url):
+    tok = page["access_token"]
+    photo = call("POST", f"{page['id']}/photos", url=image_url, published="false", access_token=tok)["id"]
+    r = call("POST", f"{page['id']}/photo_stories", photo_id=photo, access_token=tok)
+    return {"id": r.get("post_id", photo), "permalink": f"https://www.facebook.com/stories/{page['id']}"}
 
 
 def main():
@@ -87,10 +96,20 @@ def main():
     failed = []
     for d, post, left, out in todo:
         url = f"{RAW}/{d}/{post.get('image', 'image.jpg')}"
+        story = f"{RAW}/{d}/{post.get('story', 'story.jpg')}"
         print(f"Publishing {d} -> {left}")
         for t in left:
             try:
-                out[t] = ig_publish(ig["id"], url, post["caption"]) if t == "instagram" else fb_publish(page, url, post["caption"])
+                if t == "instagram":
+                    out[t] = ig_publish(ig["id"], url, post["caption"])
+                elif t == "facebook":
+                    out[t] = fb_publish(page, url, post["caption"])
+                elif t == "instagram_story":
+                    out[t] = ig_publish(ig["id"], story, story=True)
+                elif t == "facebook_story":
+                    out[t] = fb_story(page, story)
+                else:
+                    raise SystemExit(f"unknown target {t}")
             except SystemExit as e:
                 failed.append(f"{d} on {t}: {e}")
                 print("  FAILED", failed[-1])
