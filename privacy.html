@@ -182,6 +182,20 @@ html[dir="rtl"] .buy .p{border-inline-start:1px solid rgba(255,255,255,.14)}
   .empty{padding:36px 14px}
 }
 
+/* ---------- glass touches: light on the rim, a soft press. Nothing here changes size or place ---------- */
+:root{--rim:linear-gradient(140deg,rgba(255,255,255,1),rgba(255,255,255,.12) 30%,rgba(27,42,82,.05) 58%,rgba(40,205,228,.65));--glow:.30;--glow2:.13}
+html[data-theme="dark"]{--rim:linear-gradient(140deg,rgba(255,255,255,.42),rgba(255,255,255,.04) 32%,rgba(255,255,255,.02) 60%,rgba(40,205,228,.55));--glow:.24;--glow2:.24}
+:where(.bar,.glass,.qbox){position:relative}
+.card::after,.bar::after,.dock::after,.tb::after,.glass::after,.qbox::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.25px;background:var(--rim);pointer-events:none;z-index:2;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.card,.buy,.btn,.dock a,.dock button{-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:no-preference){
+  .card,.card .buy,a.btn,button.btn,.dock a,.dock button{transition:scale .22s cubic-bezier(.2,.8,.2,1),transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .2s,border-color .2s}
+  .card:active{scale:.985}
+  .buy:active,.btn:active{scale:.965}
+  .dock a:active,.dock button:active{scale:.9}
+}
+
 .curwrap{position:relative;display:inline-flex}
 .ibtn.cur svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ibtn.cur .cc{font:600 11.5px/1 var(--f-lat);letter-spacing:.08em;direction:ltr}
@@ -239,7 +253,7 @@ html[lang="en"] .doc h1{font-family:var(--f-lat);font-weight:500;text-transform:
 .nf .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 </style>
 </head>
-<body>
+<body ontouchstart="">
 <canvas id="field" aria-hidden="true"></canvas>
 <header class="top"><div class="wrap bar">
   <a class="logo" href="/" aria-label="Root"><img class="lg-l" src="img/logo.png" alt="Root Computers logo"><img class="lg-d" src="img/logo-light-on-dark.png" alt="Root Computers logo"><span class="lname">Root</span></a>
