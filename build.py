@@ -295,7 +295,7 @@ def home_sort(p):
 grid0 = "".join(card(p, "", bilingual=False) for p in sorted(visible, key=home_sort))
 data = json.dumps(visible, ensure_ascii=False).replace("</", "<\\/")
 # official brand logos of the brands strip (brands.json: Simple Icons / Iconify "logos" files, not redrawn)
-BRANDS = "".join(f'<symbol id="lg-{x["id"]}" viewBox="{x["vb"]}">{x["body"]}</symbol>' for x in json.load(open(os.path.join(HERE, "brands.json"), encoding="utf-8")))
+BRANDS = "".join(f'<symbol id="lg-{x["id"]}" viewBox="{x["vb"]}">{x["body"]}</symbol>' for x in json.load(open(os.path.join(HERE, "brands.json"), encoding="utf-8")) if not x["as_text"])  # as_text: the owner of the mark asks for a licence, so the strip shows the name
 body = src.replace("__CUR_CSS__", CUR_CSS).replace("__CUR_BTN__", CUR_BTN).replace("__CUR_JS__", CUR_JS).replace("__PRODUCTS__", data).replace("__GA_ID__", cfg["ga_id"]).replace("__GRID__", grid0).replace("__BRANDS__", BRANDS)
 open(os.path.join(OUT, "index.preview.html"), "w", encoding="utf-8").write(body)
 
