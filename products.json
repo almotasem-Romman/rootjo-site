@@ -1,5 +1,85 @@
 [
   {
+    "slug": "hp-200-g2i-16",
+    "status": "available",
+    "category": "laptop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "HP 200 G2i 16\"",
+    "brand": "HP",
+    "price": 434,
+    "old_price": 464,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/hp-200-g2i-16.webp",
+    "card_specs": [
+      "Core 3 100U",
+      "8GB DDR5",
+      "512GB SSD",
+      "16\" FHD+ IPS"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Intel Core 3 100U, up to 4.7GHz, 6 cores / 8 threads"
+      ],
+      [
+        "ram",
+        "8GB DDR5-5200, 2 slots"
+      ],
+      [
+        "storage",
+        "512GB PCIe Gen4 NVMe SSD"
+      ],
+      [
+        "display",
+        "16\" FHD+ (1920 x 1200) IPS, 300 nits, anti-glare"
+      ],
+      [
+        "gpu",
+        "Intel Graphics"
+      ],
+      [
+        "camera",
+        "1080p FHD camera"
+      ],
+      [
+        "keyboard",
+        "Numeric keypad, spill-resistant"
+      ],
+      [
+        "wifi",
+        "Wi-Fi 6, Bluetooth 5.4"
+      ],
+      [
+        "ports",
+        "2x USB-C 10Gbps (PD, DisplayPort 1.4), 2x USB-A 5Gbps, HDMI"
+      ],
+      [
+        "battery",
+        "41Wh"
+      ],
+      [
+        "color",
+        "Iron Gray"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift",
+      "delivery"
+    ],
+    "about_ar": "لابتوب HP 200 G2i بشاشة كبيرة 16 إنش FHD+ ومعالج Intel Core 3 100U ورام 8GB DDR5 وتخزين 512GB، وكيبورد فيه لوحة أرقام. مناسب للدراسة وشغل المكتب. جديد بالكرتونة بكفالة سنة.",
+    "about_en": "An HP 200 G2i with a large 16-inch FHD+ screen, Intel Core 3 100U, 8GB DDR5, a 512GB SSD and a numeric keypad. Good for study and office work. New in box with a 1-year warranty.",
+    "added": "2026-12-30"
+  },
+  {
     "slug": "lenovo-ideapad-slim-3-15irh10",
     "status": "available",
     "category": "laptop",
@@ -3889,6 +3969,74 @@
     "added": "2026-10-13"
   },
   {
+    "slug": "asus-expertcenter-p500mv-mp251",
+    "status": "available",
+    "category": "desktop",
+    "condition": "new",
+    "condition_note_ar": "كفالة سنة",
+    "condition_note_en": "1-year warranty",
+    "name": "ASUS ExpertCenter P500 + MSI MP251 24.5\"",
+    "brand": "ASUS",
+    "price": 784,
+    "old_price": 814,
+    "badge_ar": "باقة مع شاشة",
+    "badge_en": "Monitor bundle",
+    "image": "img/products/asus-expertcenter-p500mv-mp251.webp",
+    "card_specs": [
+      "Core 7 240H",
+      "16GB DDR5",
+      "512GB SSD",
+      "24.5\" IPS 144Hz"
+    ],
+    "specs": [
+      [
+        "cpu",
+        "Intel Core 7 240H, up to 5.2GHz, 10 cores / 16 threads"
+      ],
+      [
+        "ram",
+        "16GB DDR5, up to 64GB"
+      ],
+      [
+        "storage",
+        "512GB PCIe Gen4 NVMe SSD"
+      ],
+      [
+        "gpu",
+        "Intel UHD Graphics"
+      ],
+      [
+        "monitor",
+        "MSI PRO MP251 E14L 24.5\" FHD IPS, 144Hz, 1ms MPRT, 99% sRGB"
+      ],
+      [
+        "wifi",
+        "Wi-Fi 6, Bluetooth 5.4, Gigabit Ethernet"
+      ],
+      [
+        "ports",
+        "USB-C, HDMI 1.4, DisplayPort 1.4, SD and smart card readers"
+      ],
+      [
+        "inbox",
+        "Wired keyboard and mouse"
+      ],
+      [
+        "warranty",
+        "1 year"
+      ]
+    ],
+    "perks": [
+      "win11",
+      "office",
+      "gift_mouse",
+      "delivery"
+    ],
+    "about_ar": "باقة كاملة: كمبيوتر ASUS ExpertCenter P500 بمعالج Core 7 240H ورام 16GB DDR5 وتخزين 512GB، مع شاشة MSI PRO بحجم 24.5 إنش IPS بتردد 144Hz. جاهزة للمكتب والشغل اليومي. جديدة بالكرتونة بكفالة سنة.",
+    "about_en": "A complete bundle: an ASUS ExpertCenter P500 with a Core 7 240H, 16GB DDR5 and a 512GB SSD, plus a 24.5-inch MSI PRO IPS 144Hz monitor. Ready for the office and daily work. New in box with a 1-year warranty.",
+    "added": "2026-12-30"
+  },
+  {
     "slug": "lenovo-thinkcentre-neo-50a-24-g6",
     "status": "available",
     "category": "desktop",
@@ -4696,6 +4844,112 @@
     "about_ar": "باقة كاملة: كمبيوتر صغير MSI Cubi مع شاشة 22 إنش 100Hz. بياخذ مساحة قليلة ومناسب للمكاتب والبيت. جديد بالكرتونة مع كفالة 3 سنوات.",
     "about_en": "A complete bundle: an MSI Cubi mini PC with a 22-inch 100Hz monitor. Takes up little space and suits offices and homes. New in the box with a 3-year warranty.",
     "added": "2026-10-11"
+  },
+  {
+    "slug": "samsung-essential-g3-24-hg314",
+    "status": "available",
+    "category": "monitor",
+    "condition": "new",
+    "condition_note_ar": "كفالة 3 سنوات",
+    "condition_note_en": "3-year warranty",
+    "name": "Samsung Essential G3 24\"",
+    "brand": "Samsung",
+    "price": 99,
+    "old_price": 129,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/samsung-essential-g3-24-hg314.webp",
+    "card_specs": [
+      "24\" FHD IPS",
+      "144Hz · 1ms",
+      "AMD FreeSync",
+      "HDMI · DP"
+    ],
+    "specs": [
+      [
+        "display",
+        "24\" FHD (1920×1080) IPS"
+      ],
+      [
+        "refresh",
+        "144Hz, 1ms MPRT, AMD FreeSync"
+      ],
+      [
+        "colors",
+        "1000:1, 250 nits"
+      ],
+      [
+        "eyecare",
+        "Eye Saver Mode, less screen flicker"
+      ],
+      [
+        "ports",
+        "HDMI, DisplayPort, headphone out"
+      ],
+      [
+        "warranty",
+        "3 years"
+      ]
+    ],
+    "perks": [
+      "delivery"
+    ],
+    "about_ar": "شاشة Samsung Essential G3 بحجم 24 إنش IPS دقة FHD وتردد 144Hz واستجابة 1ms مع AMD FreeSync. للألعاب والدراسة والمكتب. جديدة بالكرتونة بكفالة 3 سنوات.",
+    "about_en": "A 24-inch Samsung Essential G3 monitor: FHD IPS at 144Hz with 1ms MPRT and AMD FreeSync. For gaming, study and the office. New in box with a 3-year warranty.",
+    "added": "2026-12-30"
+  },
+  {
+    "slug": "samsung-essential-g3-27-hg314",
+    "status": "available",
+    "category": "monitor",
+    "condition": "new",
+    "condition_note_ar": "كفالة 3 سنوات",
+    "condition_note_en": "3-year warranty",
+    "name": "Samsung Essential G3 27\"",
+    "brand": "Samsung",
+    "price": 109,
+    "old_price": 139,
+    "badge_ar": "",
+    "badge_en": "",
+    "image": "img/products/samsung-essential-g3-27-hg314.webp",
+    "card_specs": [
+      "27\" FHD IPS",
+      "144Hz · 1ms",
+      "AMD FreeSync",
+      "HDMI · DP"
+    ],
+    "specs": [
+      [
+        "display",
+        "27\" FHD (1920×1080) IPS"
+      ],
+      [
+        "refresh",
+        "144Hz, 1ms MPRT, AMD FreeSync"
+      ],
+      [
+        "colors",
+        "1000:1, 250 nits"
+      ],
+      [
+        "eyecare",
+        "Eye Saver Mode, less screen flicker"
+      ],
+      [
+        "ports",
+        "HDMI, DisplayPort, headphone out"
+      ],
+      [
+        "warranty",
+        "3 years"
+      ]
+    ],
+    "perks": [
+      "delivery"
+    ],
+    "about_ar": "شاشة Samsung Essential G3 بحجم 27 إنش IPS دقة FHD وتردد 144Hz واستجابة 1ms مع AMD FreeSync. للألعاب والدراسة والمكتب. جديدة بالكرتونة بكفالة 3 سنوات.",
+    "about_en": "A 27-inch Samsung Essential G3 monitor: FHD IPS at 144Hz with 1ms MPRT and AMD FreeSync. For gaming, study and the office. New in box with a 3-year warranty.",
+    "added": "2026-12-30"
   },
   {
     "slug": "lenovo-legion-r24e",

@@ -3,6 +3,10 @@
     "date": "2026-12-17",
     "fp": "24ad1e84b7d0f540"
   },
+  "asus-expertcenter-p500mv-mp251": {
+    "date": "2026-12-30",
+    "fp": "b1b025eb8b1e1bb1"
+  },
   "asus-proart-pa278qgv": {
     "date": "2026-12-21",
     "fp": "4f0ac05564de0828"
@@ -158,6 +162,10 @@
   "gaming-pc-ultra7-265f-rtx5060": {
     "date": "2026-12-21",
     "fp": "bfe0734f0cb085a7"
+  },
+  "hp-200-g2i-16": {
+    "date": "2026-12-30",
+    "fp": "d3c096206049cc31"
   },
   "hp-elitebook-840-g10": {
     "date": "2026-12-17",
@@ -326,6 +334,14 @@
   "office-2024-pro-plus": {
     "date": "2026-12-17",
     "fp": "e69f22164c0adcd5"
+  },
+  "samsung-essential-g3-24-hg314": {
+    "date": "2026-12-30",
+    "fp": "d01b1f031a9ecda4"
+  },
+  "samsung-essential-g3-27-hg314": {
+    "date": "2026-12-30",
+    "fp": "e2d317dc2be86527"
   },
   "thinkpad-e16-gen1": {
     "date": "2026-12-17",
