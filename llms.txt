@@ -31,7 +31,6 @@
 
 ## Devices in stock (updated 2026-12-30, prices in Jordanian dinars)
 
-- [Dell Latitude 7430](https://rootjo.com/p/dell-latitude-7430): 374 JD (was 409 JD), Used, 2-month warranty. Intel Core i7-1265U vPro (12th Gen), 32GB 3200MT/s, 500GB SSD, 14" FHD
 - [HP 200 G2i 16"](https://rootjo.com/p/hp-200-g2i-16): 434 JD (was 464 JD), New in box, 1-year warranty. Intel Core 3 100U, up to 4.7GHz, 6 cores / 8 threads, 8GB DDR5-5200, 2 slots, 512GB PCIe Gen4 NVMe SSD, 16" FHD+ (1920 x 1200) IPS, 300 nits, anti-glare
 - [Lenovo IdeaPad Slim 3 15IRH10](https://rootjo.com/p/lenovo-ideapad-slim-3-15irh10): 489 JD (was 519 JD), New in box, 1-year warranty. Intel Core i5-13420H (13th Gen, 8 cores / 12 threads, up to 4.6GHz), 8GB DDR5, 512GB PCIe 4.0 NVMe SSD, 15.3" FHD+ (1920 x 1200) IPS, 300 nits, anti-glare
 - [ASUS ExpertCenter P500 + MSI MP251 24.5"](https://rootjo.com/p/asus-expertcenter-p500mv-mp251): 784 JD (was 814 JD), New in box, 1-year warranty. Intel Core 7 240H, up to 5.2GHz, 10 cores / 16 threads, 16GB DDR5, up to 64GB, 512GB PCIe Gen4 NVMe SSD, Intel UHD Graphics
