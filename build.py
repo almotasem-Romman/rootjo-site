@@ -354,7 +354,7 @@ head = f'''<!doctype html>
 '''
 body_live = re.sub(r'<meta name="claude:viewport-fit-sides"[^>]*>\n?', "", body)
 assert body_live.count("</style>") == 1
-live = head + body_live.replace("</style>", "\n</style>\n</head>\n<body>", 1) + "\n</body>\n</html>\n"
+live = head + body_live.replace("</style>", "\n</style>\n</head>\n<body ontouchstart="">", 1) + "\n</body>\n</html>\n"
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(live)
 
 # ---------- shared shell for product + section pages ----------
@@ -447,7 +447,7 @@ def shell(*, pre, title, desc, canonical, og_image, og_type, ld, css, main, wher
 {"".join(chr(10) * (k > 0) + '<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>" for k, x in enumerate(ld if isinstance(ld, list) else [ld]))}
 <style>{css}</style>
 </head>
-<body>
+<body ontouchstart="">
 <canvas id="field" aria-hidden="true"></canvas>
 <header class="top"><div class="wrap bar">
   <a class="logo" href="{pre}index.html" aria-label="Root"><img class="lg-l" src="{pre}img/logo.png" alt="Root Computers logo"><img class="lg-d" src="{pre}img/logo-light-on-dark.png" alt="Root Computers logo"><span class="lname">Root</span></a>
@@ -487,16 +487,16 @@ def shell(*, pre, title, desc, canonical, og_image, og_type, ld, css, main, wher
 PCSS = SUB_CSS + '''
 .prod{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;padding-block:10px 50px;align-items:start}
 .gal{position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px);border-radius:28px;aspect-ratio:4/3;max-width:100%;overflow:hidden;
-  background:radial-gradient(60% 55% at 50% 52%,var(--spot),var(--spot2) 75%)}
+  background:radial-gradient(44% 46% at 68% 44%,rgba(40,205,228,var(--glow)),rgba(40,205,228,0)),radial-gradient(42% 44% at 28% 66%,rgba(74,96,214,var(--glow2)),rgba(74,96,214,0)),radial-gradient(60% 55% at 50% 52%,var(--spot),var(--spot2) 75%)}
 .gal img{width:100%;height:100%;object-fit:contain;padding:44px 30px 26px;filter:drop-shadow(0 26px 22px rgba(15,23,48,.22))}
 .gal .cmeta{position:absolute;inset:18px 20px auto;padding:0}
 .sold .gal img{filter:grayscale(1);opacity:.5}
 .info{display:flex;flex-direction:column;gap:16px;min-width:0}
 .pname{margin:0;font-family:var(--f-lat);font-weight:500;font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:.01em;text-transform:uppercase;direction:ltr;text-align:left;text-wrap:balance}
 html[dir="rtl"] .pname{text-align:right}
-.pprice{display:flex;align-items:baseline;gap:12px;direction:ltr;font-family:var(--f-lat);justify-content:flex-end}
+.pprice{display:flex;height:54.25px;align-items:baseline;gap:12px;direction:ltr;font-family:var(--f-lat);justify-content:flex-end}
 html[dir="ltr"] .pprice{justify-content:flex-start}
-.pprice b{font-weight:400;font-size:52px;line-height:1;color:var(--head);font-variant-numeric:tabular-nums}
+.pprice b{font-weight:500;font-size:60px;line-height:.8667;color:var(--head);font-variant-numeric:tabular-nums}
 .pprice b small{font-size:17px;letter-spacing:.12em;color:var(--cyan-ink);margin-left:5px}
 .pprice s{color:var(--faint);font-size:19px}
 .offerline{margin:0;align-self:flex-start;padding:7px 14px;border-radius:10px;background:#c81e1e;color:#fff;font-weight:600;font-size:15px}
@@ -527,7 +527,7 @@ html[dir="rtl"] .specs dd{text-align:right}
 /* four alternatives fill the two-column grid on phones and tablets; three fit the desktop row */
 @media (min-width:861px){.more>:nth-child(4){display:none}}
 @media (max-width:860px){.prod{grid-template-columns:1fr;gap:20px}.gal{position:relative;top:auto}.more{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.acts,.perks,.more{grid-template-columns:1fr}.pprice b{font-size:44px}.specs div{grid-template-columns:1fr;gap:2px;padding:11px 18px}}
+@media (max-width:520px){.acts,.perks,.more{grid-template-columns:1fr}.pprice b{font-size:51px;line-height:.8627}.pprice{height:48.25px}.specs div{grid-template-columns:1fr;gap:2px;padding:11px 18px}}
 '''
 
 
