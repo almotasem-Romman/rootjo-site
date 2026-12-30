@@ -21,6 +21,9 @@ if os.path.exists(os.path.join(HERE, "config.json")):
 BASE = cfg["base_url"].rstrip("/")
 WA = cfg["whatsapp"]
 products = json.load(open(os.path.join(HERE, "products.json"), encoding="utf-8"))
+for p in products:  # an entry without a brand takes it from its name, so no card or page shows an empty one
+    if not p.get("brand"):
+        p["brand"] = "Microsoft" if re.match(r"(?i)(microsoft|windows|office)\b", p["name"]) else p["name"].split()[0]
 visible = [p for p in products if p.get("status") != "hidden"]
 TODAY = datetime.date.today()
 today = TODAY.isoformat()
@@ -195,9 +198,14 @@ def offer_on(p):
     return bool(p.get("offer_until")) and p.get("status") != "sold" and TODAY <= datetime.date.fromisoformat(p["offer_until"])
 
 
-def offer_tag(p):
+def offer_tag(p, plain):
     u = p["offer_until"]
-    return f'<span class="tag offer" data-until="{u}">Offer · {u[8:]}/{u[5:7]}</span>'
+    return f'<span class="tag offer" data-until="{u}" data-added="{p.get("added") or ""}" data-plain="{plain}">Offer · {u[8:]}/{u[5:7]}</span>'
+
+
+def new_tag(p, plain):
+    """The page script turns this back into the plain tag once the 10 days pass, without waiting for a rebuild."""
+    return f'<span class="tag new" data-added="{p["added"]}" data-plain="{plain}">New in</span>'
 
 
 LAST_TAG = '<span class="tag offer">Last one</span>'
@@ -262,16 +270,17 @@ def card(p, pre, bilingual=True):
     ctext = bi(ctext_ar, ctext_en) if bilingual else ctext_ar
     m_ar, m_en = order_msgs(p)
     hud = "".join(f"<li><em>{hud_label(x, p['category'])}</em>{E(x)}</li>" for x in (p.get("card_specs") or [])[:4])
+    plain = "Used" if p.get("condition") in ("used", "like-new") else "Digital" if p.get("condition") == "digital" else "New"
     if sold:
         tag = '<span class="tag">Sold out</span>'
     elif offer_on(p):
-        tag = offer_tag(p)
+        tag = offer_tag(p, plain)
     elif p.get("last_one"):
         tag = LAST_TAG
     elif is_new(p):
-        tag = '<span class="tag new">New in</span>'
+        tag = new_tag(p, plain)
     else:
-        tag = '<span class="tag">' + ("Used" if p.get("condition") in ("used", "like-new") else "Digital" if p.get("condition") == "digital" else "New") + "</span>"
+        tag = f'<span class="tag">{plain}</span>'
     url = f"{pre}p/{p['slug']}.html"
     lab_ar = "اطلب مشابه" if sold else "اطلبه"
     lab_en = "Ask for similar" if sold else "Order"
@@ -383,7 +392,7 @@ body{padding-bottom:30px}
 .foot .seclinks{justify-content:flex-start;gap:4px 18px;margin-bottom:14px;font-size:14.5px}
 .foot .seclinks a{color:var(--ink);text-decoration:none;padding-block:6px}
 .foot .seclinks a:hover{text-decoration:underline;text-underline-offset:4px}
-@media (max-width:520px){.ibtn.solid .lbl{display:none}}
+@media (max-width:520px){.ibtn.solid .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 '''
 
@@ -463,14 +472,15 @@ def shell(*, pre, title, desc, canonical, og_image, og_type, ld, css, main, wher
 <main class="wrap">
 {main}
 </main>
-<footer class="foot">{sec_links(pre)}<div class="wrap"><span class="lat">Root · Your Tech Partner · <a href="{pre}index.html">rootjo.com</a> · <a href="{pre}warranty.html">{bi("سياسة الكفالة", "Warranty policy")}</a> · <a href="{pre}privacy.html">{bi("سياسة الخصوصية", "Privacy policy")}</a> · <a href="{pre}feedback.html">{bi("آراء الزبائن", "Feedback")}</a> · <a href="https://g.page/r/CftHztVLJC8HEBM/review" target="_blank" rel="noopener">{bi("قيّمنا على Google", "Review us on Google")}</a></span><span><a href="https://www.instagram.com/rootcomputers/" target="_blank" rel="noopener">@rootcomputers</a> · info@rootjo.com · +962 7 9916 7971</span></div></footer>
+<footer class="foot">{sec_links(pre)}<div class="wrap"><span class="lat">Root · Your Tech Partner · <a href="{pre}index.html">rootjo.com</a> · <a href="{pre}warranty.html">{bi("سياسة الكفالة", "Warranty policy")}</a> · <a href="{pre}privacy.html">{bi("سياسة الخصوصية", "Privacy policy")}</a> · <a href="{pre}feedback.html">{bi("آراء الزبائن", "Feedback")}</a> · <a href="https://g.page/r/CftHztVLJC8HEBM/review" target="_blank" rel="noopener">{bi("قيّمنا على Google", "Review us on Google")}</a></span><span><bdi dir="ltr"><a href="https://www.instagram.com/rootcomputers/" target="_blank" rel="noopener">@rootcomputers</a></bdi> · <bdi dir="ltr">info@rootjo.com</bdi> · <bdi dir="ltr">+962 7 9916 7971</bdi></span></div></footer>
 {WA_SYMBOL}
 <script>
 (function(){{
   var h=document.documentElement;
   function apply(){{document.querySelectorAll("[data-href-en]").forEach(function(a){{if(!a.dataset.hrefAr)a.dataset.hrefAr=a.getAttribute("href");a.setAttribute("href",h.lang==="en"?a.dataset.hrefEn:a.dataset.hrefAr)}});}}
   apply();
-  document.querySelectorAll("[data-until]").forEach(function(e){{if(Date.now()<=Date.parse(e.dataset.until+"T23:59:59+03:00"))return;if(e.classList.contains("tag")){{e.className="tag";e.textContent="In stock"}}else e.remove()}});
+  document.querySelectorAll("[data-until]").forEach(function(e){{if(Date.now()<=Date.parse(e.dataset.until+"T23:59:59+03:00"))return;if(e.classList.contains("tag")){{e.className="tag new";e.textContent="New in"}}else e.remove()}});
+  document.querySelectorAll(".tag.new[data-added]").forEach(function(e){{if(!e.dataset.added||Math.floor((Date.now()-new Date(e.dataset.added+"T00:00:00"))/864e5)>10){{e.className="tag";e.textContent=e.dataset.plain}}}});
   document.getElementById("langBtn").addEventListener("click",function(){{var l=h.lang==="en"?"ar":"en";h.lang=l;h.dir=l==="en"?"ltr":"rtl";try{{localStorage.setItem("root-lang",l)}}catch(e){{}}apply();}});
   var GA="{cfg['ga_id']}";window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}
   if(/^G-[A-Z0-9]+$/.test(GA)&&!window.__gaHead){{var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA;document.head.appendChild(s);gtag("js",new Date());gtag("config",GA);}}
@@ -563,6 +573,10 @@ def similar(p, n=4):
     return sorted(pool, key=lambda o: (round(distance(p, o), 4), home_sort(o), o["slug"]))[:n]
 
 
+TRUST_DELIVERY = bi("التوصيل 3 دنانير داخل عمّان و5 دنانير لباقي المحافظات، والدفع بعد المعاينة", "Delivery: 3 JD in Amman, 5 JD elsewhere, and you pay after checking it")
+TRUST_LICENSE = bi("ترخيص رقمي بدون توصيل، والتفعيل بيوصلك بعد الدفع مباشرة", "A digital license with no delivery: the activation is sent right after payment")  # licenses are not delivered
+
+
 def product_page(p, others):
     sold = p.get("status") == "sold"
     name = p["name"]
@@ -572,7 +586,7 @@ def product_page(p, others):
     c = COND.get(p.get("condition"), ("", ""))
     na, ne = p.get("condition_note_ar") or "", p.get("condition_note_en") or ""
     cond_html = bi(E(c[0]) + (f" · {E(na)}" if na else ""), E(c[1]) + (f" · {E(ne)}" if ne else ""))
-    tag = '<span class="tag">Sold out</span>' if sold else offer_tag(p) if offer_on(p) else LAST_TAG if p.get("last_one") else ('<span class="tag new">New in</span>' if is_new(p) else '<span class="tag">In stock</span>')
+    tag = '<span class="tag">Sold out</span>' if sold else offer_tag(p, "In stock") if offer_on(p) else LAST_TAG if p.get("last_one") else (new_tag(p, "In stock") if is_new(p) else '<span class="tag">In stock</span>')
     specs = "".join(f'<div><dt>{bi(*map(E, LBL.get(k, (k, k))))}</dt><dd>{E(v)}</dd></div>' for k, v in p.get("specs", []))
     perks = "".join(f'<div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true">{PERKS[k][2]}</svg>{bi(PERKS[k][0], PERKS[k][1])}</div>' for k in p.get("perks", []) if k in PERKS)
     more = "".join(card(o, "../") for o in others[:4])
@@ -647,7 +661,7 @@ def product_page(p, others):
       </div>
       {f'<div class="perks">{perks}</div>' if perks else ''}
       <ul class="trust">
-        <li>{bi("التوصيل 3 دنانير داخل عمّان و5 دنانير لباقي المحافظات، والدفع بعد المعاينة", "Delivery: 3 JD in Amman, 5 JD elsewhere, and you pay after checking it")}</li>
+        <li>{TRUST_LICENSE if p["category"] == "license" else TRUST_DELIVERY}</li>
         <li>{bi("بدك مواصفات ثانية؟ منوفرلك أي جهاز بالطلب", "Need different specs? We source any device to order")}</li>
       </ul>
     </div>
@@ -873,7 +887,7 @@ html[lang="en"] .fbhead h1{font-family:var(--f-lat);font-weight:500;text-transfo
 .gr .who .g{margin-inline-start:auto;font-family:var(--f-lat);font-size:12px;letter-spacing:.04em;opacity:.8}
 '''
 FB = sorted(f for f in os.listdir(os.path.join(HERE, "img", "feedback")) if f.endswith(".webp"))
-shots = "".join(f'<a class="shot" href="img/feedback/{f}" target="_blank" rel="noopener"><img src="img/feedback/{f}" alt="" loading="lazy"></a>' for f in FB)
+shots = "".join(f'<a class="shot" href="img/feedback/{f}" target="_blank" rel="noopener"><img src="img/feedback/{f}" alt="رسالة زبون {i} - Customer message {i}" loading="lazy"></a>' for i, f in enumerate(FB, 1))
 GREV = json.load(open(os.path.join(HERE, "google_reviews.json"), encoding="utf-8"))
 grev = "".join(f'<figure class="gr"><span class="st" aria-label="5/5">★★★★★</span><p dir="auto">{html.escape(r["text"])}</p><figcaption class="who"><b dir="auto">{html.escape(r["name"])}</b>{(" · " + html.escape(r["badge"])) if r.get("badge") else ""}<span class="g">Google</span></figcaption></figure>' for r in GREV)
 MAPS = "https://maps.google.com/?cid=13142959769482303562"

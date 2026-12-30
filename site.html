@@ -213,6 +213,7 @@ html[dir="rtl"] .sel select{padding-inline:14px 36px}
 .tag{white-space:nowrap}
 .tag.offer{border-color:transparent;background:#c81e1e;color:#fff;white-space:nowrap;letter-spacing:.06em}
 .tag.new::before{content:"";display:inline-block;width:6px;height:2px;background:var(--cyan);vertical-align:3px;margin-right:6px}
+html[data-theme="dark"] .tag.new::before{background:var(--on-navy)}
 .cimg{display:block;border:0;background:none;padding:0;cursor:pointer;text-decoration:none;aspect-ratio:4/3;width:100%;max-width:100%;
   background:radial-gradient(60% 55% at 50% 52%,var(--spot),var(--spot0) 72%)}
 .cimg img{width:100%;height:100%;object-fit:contain;padding:14px 18px 8px;filter:drop-shadow(0 16px 14px rgba(15,23,48,.2));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -348,6 +349,7 @@ footer .fline a{color:var(--muted)}
   box-shadow:0 30px 60px -44px rgba(15,23,48,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .req fieldset{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
 .req legend{padding:0;margin-bottom:8px;font-family:var(--f-lat);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+html[lang="en"] .req legend span{display:none}
 .req legend span{font-family:var(--f-ar);letter-spacing:0;text-transform:none;font-size:15px;color:var(--ink);font-weight:600;margin-inline-start:8px}
 .picks{display:flex;flex-wrap:wrap;gap:6px}
 .pick{position:relative;cursor:pointer}
@@ -775,27 +777,39 @@ __CUR_CSS__
     return String(s || "").toLowerCase().replace(/[ً-ٟـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
       .replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/["'’]/g, "").replace(/\s+/g, " ").trim();
   }
-  var ALIAS = { "لابتوب": "laptop", "لابتوبات": "laptop", "كمبيوتر": "desktop", "شاشه": "monitor", "شاشات": "monitor", "سماعه": "headset", "سماعات": "headset", "اكسسوار": "accessory", "اكسسوارات": "accessory", "لوجيتك": "logitech", "لوجتك": "logitech", "مايك": "mic", "ترخيص": "license", "تراخيص": "license", "ماك": "macbook", "ابل": "apple", "لينوفو": "lenovo", "ديل": "dell", "اتش بي": "hp", "اسوس": "asus", "جديد": "new", "مستعمل": "used", "لمس": "touch", "ويندوز": "windows", "اوفيس": "office" };
+  /* names of two words are joined first, so they are searched as one brand or series */
+  var PHRASE = [["كمبيوتر محمول", "لابتوب"], ["كمبيوتر مكتبي", "كمبيوتر"], ["اتش بي", "hp"], ["ماك بوك", "macbook"], ["ثينك باد", "thinkpad"], ["ثنك باد", "thinkpad"], ["ايديا باد", "ideapad"], ["فيفو بوك", "vivobook"], ["ام اس اي", "msi"]];
+  var ALIAS = { "سماعه": "headset", "سماعات": "headset", "هيدسيت": "headset", "لوجيتك": "logitech", "لوجتك": "logitech", "مايك": "mic", "ماك": "macbook", "ابل": "apple", "لينوفو": "lenovo", "ديل": "dell", "اسوس": "asus", "سامسونج": "samsung", "سامسونغ": "samsung", "مايكروسوفت": "microsoft", "ماتلاب": "matlab", "اوتوديسك": "autodesk", "مايا": "maya", "فيزيو": "visio", "ثينكباد": "thinkpad", "ايدياباد": "ideapad", "فيفوبوك": "vivobook", "لمس": "touch", "تاتش": "touch", "العاب": "gaming", "جيمنج": "gaming", "جيمينج": "gaming", "قيمنق": "gaming", "ويندوز": "windows", "اوفيس": "office" };
+  /* words that name a section or a condition are matched on the section or condition itself, not on the description text */
+  var CATQ = { "لابتوب": "laptop", "لابتوبات": "laptop", laptop: "laptop", laptops: "laptop", "كمبيوتر": "desktop", "كمبيوترات": "desktop", desktop: "desktop", desktops: "desktop", "شاشه": "monitor", "شاشات": "monitor", monitor: "monitor", monitors: "monitor", "اكسسوار": "accessory", "اكسسوارات": "accessory", accessory: "accessory", accessories: "accessory", "ترخيص": "license", "تراخيص": "license", license: "license", licenses: "license" };
+  var CONDQ = { "جديد": "new", "جديده": "new", "new": "new", "مستعمل": "used", "مستعمله": "used", used: "used" };
   P.forEach(function (p) {
     var c = COND[p.condition] || ["", ""];
     p._s = norm([p.name, p.brand, p.category, CAT_LAT[p.category], (p.card_specs || []).join(" "), (p.specs || []).map(function (x) { return x[1]; }).join(" "), p.about_ar, p.about_en, c[0], c[1], p.condition, p.condition === "like-new" || p.condition === "used" ? "used" : "new"].join(" "));
   });
-  function match(p, q) {
-    if (!q) return true;
-    return norm(q).split(" ").every(function (t) { var a = ALIAS[t]; return p._s.indexOf(t) > -1 || (a && p._s.indexOf(a) > -1); });
+  function words(q) { q = " " + norm(q) + " "; PHRASE.forEach(function (x) { q = q.split(" " + x[0] + " ").join(" " + x[1] + " "); }); q = q.trim(); return q ? q.split(" ") : []; }
+  /* strict: "شاشة" means the monitors section. Loose (when strict finds nothing, as in "شاشة لمس"): the word may be anywhere in the text */
+  function match(p, W, strict) {
+    return W.every(function (t) {
+      if (CONDQ[t]) return (CONDQ[t] === "used") === (p.condition === "used" || p.condition === "like-new");
+      var c = CATQ[t], a = ALIAS[t] || c;
+      if (c && strict) return p.category === c;
+      return p._s.indexOf(t) > -1 || (!!a && p._s.indexOf(a) > -1);
+    });
   }
 
   /* ---------- state ---------- */
   var S = { q: "", cat: "all", cond: "all", stock: "all", sort: "new" };
   var grid = document.getElementById("grid"), q1 = document.getElementById("q1"), q2 = document.getElementById("q2");
   var today = new Date();
-  function isNew(p) { if (!p.added || p.status === "sold") return false; var d = (today - new Date(p.added + "T00:00:00")) / 864e5; return d >= 0 && d <= 10; }
+  function isNew(p) { if (!p.added || p.status === "sold") return false; var d = Math.floor((today - new Date(p.added + "T00:00:00")) / 864e5); return d >= 0 && d <= 10; }
   function offerOn(p) { return !!p.offer_until && p.status !== "sold" && Date.now() <= Date.parse(p.offer_until + "T23:59:59+03:00"); }
   function dm(d) { return d.slice(8) + "/" + d.slice(5, 7); }
   function condOk(p) { if (S.cond === "all") return true; var c = CONDS.filter(function (x) { return x.id === S.cond; })[0]; return c.m.indexOf(p.condition) > -1; }
   function stockOk(p) { return S.stock === "all" || (S.stock === "in") === (p.status !== "sold"); }
   function list(ignoreCat) {
-    var out = P.filter(function (p) { return (ignoreCat || S.cat === "all" || p.category === S.cat) && condOk(p) && stockOk(p) && match(p, S.q); });
+    var W = words(S.q), strict = S.cat === "all" && P.some(function (p) { return match(p, W, true); });
+    var out = P.filter(function (p) { return (ignoreCat || S.cat === "all" || p.category === S.cat) && condOk(p) && stockOk(p) && match(p, W, strict); });
     out.sort(function (a, b) {
       var s = (a.status === "sold") - (b.status === "sold"); if (s) return s;
       if (S.sort === "lo") return a.price - b.price;
@@ -900,18 +914,27 @@ __CUR_CSS__
     var av = P.filter(function (p) { return p.status !== "sold"; });
     document.getElementById("tabP").innerHTML = CATS.filter(function (c) { return c.id !== "all"; }).map(function (c, k) {
       var n = av.filter(function (p) { return p.category === c.id; }).length;
-      var row = '<button class="srow" type="button" data-cat="' + c.id + '"><b>' + c.big + "</b><small>" + esc(c.ar) + " · " + n + "</small></button>";
+      var row = '<button class="srow" type="button" data-cat="' + c.id + '"><b>' + c.big + "</b><small>" + (en() ? n + " in stock" : esc(c.ar) + " · " + n) + "</small></button>";
       if (c.id === "laptop") row += '<div class="subrow"><button type="button" data-cat="laptop" data-cond="new">New in box</button><button type="button" data-cat="laptop" data-cond="used">Used</button><button type="button" data-cat="laptop" data-sort="lo">Lowest price</button></div>';
       return row;
     }).join("") + '<a class="srow" href="#repair" data-close><b>Repair</b><small>' + T("الصيانة", "Service") + '</small></a><a class="srow" href="#request" data-close><b>Made to order</b><small>' + T("اطلب جهاز", "Request") + "</small></a>";
   }
-  function openSheet() { sheet.hidden = false; scrim.hidden = false; document.getElementById("sheetClose").focus(); }
-  function closeSheet() { sheet.hidden = true; scrim.hidden = true; }
+  var sheetFrom = null;
+  function openSheet() { sheetFrom = document.activeElement; sheet.hidden = false; scrim.hidden = false; document.getElementById("sheetClose").focus(); }
+  /* back = closed without picking anything, so the focus returns to the button that opened the menu */
+  function closeSheet(back) { sheet.hidden = true; scrim.hidden = true; if (back === true && sheetFrom && sheetFrom.focus) sheetFrom.focus({ preventScroll: true }); }
   document.querySelectorAll('[data-act="menu"]').forEach(function (b) { b.addEventListener("click", openSheet); });
   document.querySelectorAll('[data-act="search"]').forEach(function (b) { b.addEventListener("click", function () { toShop(true); }); });
-  document.getElementById("sheetClose").addEventListener("click", closeSheet);
-  scrim.addEventListener("click", closeSheet);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) closeSheet(); });
+  document.getElementById("sheetClose").addEventListener("click", function () { closeSheet(true); });
+  scrim.addEventListener("click", function () { closeSheet(true); });
+  document.addEventListener("keydown", function (e) {
+    if (sheet.hidden) return;
+    if (e.key === "Escape") return closeSheet(true);
+    if (e.key !== "Tab") return;
+    var f = [].filter.call(sheet.querySelectorAll("a,button"), function (x) { return x.offsetParent !== null; }), a = f[0], z = f[f.length - 1], c = document.activeElement;
+    if (!sheet.contains(c) || (e.shiftKey && c === a)) { e.preventDefault(); (e.shiftKey ? z : a).focus(); }
+    else if (!e.shiftKey && c === z) { e.preventDefault(); a.focus(); }
+  });
   sheet.addEventListener("click", function (e) {
     var t = e.target.closest(".stab");
     if (t) { sheet.querySelectorAll(".stab").forEach(function (x) { x.setAttribute("aria-selected", x === t); }); document.getElementById("tabP").hidden = t.dataset.tab !== "p"; document.getElementById("tabM").hidden = t.dataset.tab !== "m"; return; }

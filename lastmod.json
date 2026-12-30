@@ -12,72 +12,72 @@
     "fp": "4f0ac05564de0828"
   },
   "asus-rog-strix-g16-rtx5050": {
-    "date": "2026-12-20",
-    "fp": "f7cfc68df2af601d"
+    "date": "2026-12-30",
+    "fp": "2bd00f69adf843cf"
   },
   "asus-rog-strix-scar-18": {
-    "date": "2026-12-17",
-    "fp": "7a60003764cb3536"
+    "date": "2026-12-30",
+    "fp": "f4b120c7c2e01409"
   },
   "asus-rog-zephyrus-g14-oled": {
-    "date": "2026-12-17",
-    "fp": "f8b2fe8d0d7363a3"
+    "date": "2026-12-30",
+    "fp": "c5278fcba6f45259"
   },
   "asus-tuf-gaming-a15": {
-    "date": "2026-12-20",
-    "fp": "0c97eb809e5cfd5c"
+    "date": "2026-12-30",
+    "fp": "a3f8066ffabeed5f"
   },
   "asus-tuf-gaming-a15-ryzen7-8845hs": {
-    "date": "2026-12-20",
-    "fp": "d1460c28e9e180fc"
+    "date": "2026-12-30",
+    "fp": "18c60a894e8fdd0a"
   },
   "asus-tuf-gaming-a16": {
     "date": "2026-12-17",
     "fp": "a5e05316dcd07e16"
   },
   "asus-tuf-gaming-f16-core5-210h": {
-    "date": "2026-12-20",
-    "fp": "3d6ca25700d72ae6"
+    "date": "2026-12-30",
+    "fp": "079b8e0ca649f5df"
   },
   "asus-tuf-gaming-f16-i7-14650hx-rtx5050": {
-    "date": "2026-12-20",
-    "fp": "c9a534775c64c7f5"
+    "date": "2026-12-30",
+    "fp": "47b090d3d4655668"
   },
   "asus-vivobook-14-flip-ultra5-226v": {
-    "date": "2026-12-20",
-    "fp": "bde7a0a6c26d0238"
+    "date": "2026-12-30",
+    "fp": "6eb50e5e912a456b"
   },
   "asus-vivobook-14-flip-ultra7-256v": {
-    "date": "2026-12-20",
-    "fp": "2015acd185b200f1"
+    "date": "2026-12-30",
+    "fp": "b1c7a2844203bfe8"
   },
   "asus-vivobook-14-ryzen-ai-5-330": {
-    "date": "2026-12-20",
-    "fp": "1303957da3ddf319"
+    "date": "2026-12-30",
+    "fp": "d1bb825ab6b1c052"
   },
   "asus-vivobook-14-ryzen-ai-7-445": {
-    "date": "2026-12-20",
-    "fp": "fd5405d2e2592257"
+    "date": "2026-12-30",
+    "fp": "81db20e9b081a405"
   },
   "asus-vivobook-14-snapdragon-x": {
-    "date": "2026-12-20",
-    "fp": "5bef412a7086a8ae"
+    "date": "2026-12-30",
+    "fp": "00b045a1fe11c5e8"
   },
   "asus-vivobook-15-core5-120u": {
-    "date": "2026-12-20",
-    "fp": "36a53a1ed4ad5a59"
+    "date": "2026-12-30",
+    "fp": "ce8c6bd5635a5e69"
   },
   "asus-vivobook-15-core7-150u": {
-    "date": "2026-12-20",
-    "fp": "0fa31a4d8790ad38"
+    "date": "2026-12-30",
+    "fp": "24ef0db04197780f"
   },
   "asus-vivobook-15-i7-13620h": {
-    "date": "2026-12-20",
-    "fp": "2eb3e5fd894d3c96"
+    "date": "2026-12-30",
+    "fp": "cea66503f6872461"
   },
   "asus-vivobook-15-x1504va": {
-    "date": "2026-12-20",
-    "fp": "c9516622c902cac4"
+    "date": "2026-12-30",
+    "fp": "c1a18c4b7f68bcc0"
   },
   "asus-vivobook-pro-15-oled-ultra9-1tb": {
     "date": "2026-12-17",
@@ -88,12 +88,12 @@
     "fp": "ec3f6b164c8c638f"
   },
   "asus-vivobook-s16-core7-240h": {
-    "date": "2026-12-20",
-    "fp": "e98fad95d912fedb"
+    "date": "2026-12-30",
+    "fp": "3316409fe92c843f"
   },
   "asus-vivobook-s16-ultra7-355": {
-    "date": "2026-12-20",
-    "fp": "4766b6c8b11920cc"
+    "date": "2026-12-30",
+    "fp": "3532c4c290cddcb6"
   },
   "autodesk-3ds-max-1-year": {
     "date": "2026-12-17",
@@ -124,8 +124,8 @@
     "fp": "f09f4fcd92cb8f2c"
   },
   "dell-latitude-5550": {
-    "date": "2026-12-17",
-    "fp": "b10bbc750c21126a"
+    "date": "2026-12-30",
+    "fp": "08457124f14d6dfa"
   },
   "dell-latitude-7320": {
     "date": "2026-12-17",
@@ -140,8 +140,8 @@
     "fp": "1e90599a2cc722e5"
   },
   "dell-latitude-7650": {
-    "date": "2026-12-17",
-    "fp": "3115f9957c521cc0"
+    "date": "2026-12-30",
+    "fp": "9073d7c2b8d875fa"
   },
   "dell-p2725h": {
     "date": "2026-12-21",
@@ -168,16 +168,16 @@
     "fp": "d3c096206049cc31"
   },
   "hp-elitebook-840-g10": {
-    "date": "2026-12-17",
-    "fp": "2cd715af81e52157"
+    "date": "2026-12-30",
+    "fp": "144e9da55e2f6489"
   },
   "hp-elitebook-840-g10-i7-1370p": {
     "date": "2026-12-17",
     "fp": "054efae9fc37fe9a"
   },
   "hp-envy-x360-15": {
-    "date": "2026-12-17",
-    "fp": "bf1bd066044a6e97"
+    "date": "2026-12-30",
+    "fp": "98b988a0c9945c21"
   },
   "hp-omnibook-3-14-ht0004ne": {
     "date": "2026-12-29",
@@ -204,8 +204,8 @@
     "fp": "7e857d2bee7efa6b"
   },
   "hp-zbook-firefly-14-g7": {
-    "date": "2026-12-17",
-    "fp": "aafe2179562189a5"
+    "date": "2026-12-30",
+    "fp": "ad136997ed2f5566"
   },
   "lenovo-ideapad-1-15ijl7": {
     "date": "2026-12-17",
@@ -252,8 +252,8 @@
     "fp": "33bb919530834aa4"
   },
   "lenovo-thinkpad-e16-gen4": {
-    "date": "2026-12-17",
-    "fp": "ad36e8f0af56b9ac"
+    "date": "2026-12-30",
+    "fp": "be479d3835072d29"
   },
   "lenovo-thinkpad-p1-workstation": {
     "date": "2026-12-17",
@@ -304,16 +304,16 @@
     "fp": "94f6f54a498cf4d3"
   },
   "microsoft-365-personal": {
-    "date": "2026-12-17",
-    "fp": "89a871de133aab82"
+    "date": "2026-12-30",
+    "fp": "b2dd4174fb7bdd5d"
   },
   "microsoft-project-professional-2021": {
-    "date": "2026-12-17",
-    "fp": "ec59a4ce4d96971a"
+    "date": "2026-12-30",
+    "fp": "540de437b4c77017"
   },
   "microsoft-visio-professional-2021": {
-    "date": "2026-12-17",
-    "fp": "a64d578037fb51d5"
+    "date": "2026-12-30",
+    "fp": "7e5cdb3d9fb17cf7"
   },
   "msi-cubi-5-1m": {
     "date": "2026-12-21",
@@ -328,8 +328,8 @@
     "fp": "0e311f10a50000f5"
   },
   "office-2021-pro-plus": {
-    "date": "2026-12-17",
-    "fp": "02c28664464c8c65"
+    "date": "2026-12-30",
+    "fp": "83521fe96f5aa572"
   },
   "office-2024-pro-plus": {
     "date": "2026-12-17",
@@ -344,19 +344,19 @@
     "fp": "e2d317dc2be86527"
   },
   "thinkpad-e16-gen1": {
-    "date": "2026-12-17",
-    "fp": "fd402f1e6e7b6b57"
+    "date": "2026-12-30",
+    "fp": "6c5daf127ec2294e"
   },
   "thinkpad-x1-carbon-gen9": {
-    "date": "2026-12-17",
-    "fp": "411a71d042a478f2"
+    "date": "2026-12-30",
+    "fp": "e3d33f64260fb9eb"
   },
   "windows-11-pro": {
-    "date": "2026-12-17",
-    "fp": "7c1b53bd01a9d5fa"
+    "date": "2026-12-30",
+    "fp": "b3d875a227c3489e"
   },
   "windows-server-2019-standard": {
-    "date": "2026-12-17",
-    "fp": "589d1fdbb0b19e24"
+    "date": "2026-12-30",
+    "fp": "86230903c8e20d32"
   }
 }
