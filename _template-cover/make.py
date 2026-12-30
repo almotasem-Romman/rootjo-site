@@ -71,6 +71,18 @@ if offer and laptop:
     OFFER = f'left:{cx_+9:.0f}px;top:{cy_-7:.0f}px;transform:translateX(-50%)'
 badge = f'<div class="brand" style="{"zoom:1.35" if none else "background:" + D["brand_bg"] + ";padding:10px 16px"}">{brand}</div>'
 
+# light glass touches, the owner's choice of 2026-12-30 (same feel as rootjo.com): lit edge on the price bar, a thin glass
+# panel around the specs, faint code signs beside the device. Signs that would touch the device are dropped here, text is checked in the page.
+def signs():
+    a = Image.open(os.path.join(B, 'laptop_lit.png')).convert('RGBA').getchannel('A').point(lambda q: 255 if q > 20 else 0); out = []
+    for q, sx, sy, z in [('>_',70,300,46),('1',120,445,36),('#',52,560,40),(';',66,760,44),('{ }',960,250,44),('0',1010,430,38),('&lt;/&gt;',935,610,42),('$',985,780,40),
+                         ('{ }',60,400,42),('0',70,505,38),('$',84,840,40),('1',1000,500,36),('#',985,860,40)]:
+        n = 1 if len(q) == 1 else 3 if q == '{ }' or '&' in q else 2; r = [(sx-24-x)/s, (sy-24-y)/s, (sx+n*z*.6+24-x)/s, (sy+z+24-y)/s]
+        if r[2] > 0 and r[3] > 0 and r[0] < lw and r[1] < lh and a.crop([int(max(0, r[0])), int(max(0, r[1])), int(min(lw, r[2]))+1, int(min(lh, r[3]))+1]).getbbox(): continue
+        out.append(f'<div class="abs sg" style="left:{sx}px;top:{sy}px;font-size:{z}px">{q}</div>')
+    return ''.join(out)
+MASK = '-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude'
+
 HTML = f'''<!doctype html><html><head><meta charset="utf-8"><style>{FF}
 *{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:1080px;height:1440px;overflow:hidden}}
 body{{--navy:#1A2C50;--deep:#0F1C38;--cyan:#1ABDCC;--mute:#5B6B85;--teal:#0E8C99;position:relative;font-family:Poppins,Cairo,sans-serif;color:var(--navy);text-rendering:geometricPrecision;
@@ -96,10 +108,16 @@ sup{{font:700 .32em/0 Poppins;vertical-align:baseline;position:relative;top:-1.2
 .n{{display:flex;align-items:center}}.n .pr{{font:900 124px/1 Montserrat;letter-spacing:-.02em}}.jd{{padding-left:26px}}.jd i{{display:block;font:800 38px/1 Montserrat;color:var(--cyan)}}
 .ph{{display:flex;flex-direction:column;gap:16px;font:700 38px/1 Poppins}}.ph span{{display:flex;gap:14px;align-items:center;white-space:nowrap}}
 .offer{{{OFFER}}}.offer.b>span{{display:block}}.offer>span{{background:#E2231A;color:#fff;font:800 34px/1 Cairo,Poppins;padding:11px 28px 15px;border-radius:30px;white-space:nowrap}}
+.bar{{box-shadow:0 0 0 1px rgba(26,189,204,.25),0 9px 28px -7px rgba(26,189,204,.6),0 4px 12px rgba(15,28,56,.22)}}.bar>*{{position:relative}}
+.bar:before{{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px 150px at 92% 110%,rgba(56,226,242,.30),transparent 70%)}}
+.bar:after{{content:"";position:absolute;inset:0;border-radius:inherit;padding:4px;background:linear-gradient(115deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,.12) 20%,rgba(26,189,204,.10) 48%,rgba(56,226,242,.85) 78%,#7DF3FF 92%,#38E2F2 100%);{MASK};filter:drop-shadow(0 0 5px rgba(56,226,242,.9))}}
+.glass{{left:32px;right:32px;top:{K-12}px;height:228px;border-radius:32px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(240,250,252,.55));box-shadow:0 14px 34px -14px rgba(26,44,80,.22)}}
+.glass:after{{content:"";position:absolute;inset:0;border-radius:inherit;padding:2.5px;background:linear-gradient(115deg,#fff 0%,rgba(26,44,80,.10) 25%,rgba(26,44,80,.10) 55%,rgba(26,189,204,.75) 90%,#1ABDCC 100%);{MASK}}}
+.sg{{font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;font-weight:600;line-height:1;white-space:pre;color:var(--navy);opacity:.17}}
 </style></head><body>
-<div class="abs big" data-w="{L.get("cover_w", 990)}" data-top="{y:.0f}" data-over="{84 if tall else -18}" data-cap="{200 if tall else 185}"><span>{D["cover"]}</span></div>
+{signs()}<div class="abs big" data-w="{L.get("cover_w", 990)}" data-top="{y:.0f}" data-over="{84 if tall else -18}" data-cap="{200 if tall else 185}"><span>{D["cover"]}</span></div>
 <img class="abs" src="logo.png" style="left:40px;top:40px;height:84px"><div class="abs nm b">{line}{badge}</div>{dev}{side}
-<div class="abs k b">{col(D["big"][0], 338)}{col(D["big"][1], 276)}{col(D["big"][2], 326)}</div>
+<div class="abs glass"></div><div class="abs k b">{col(D["big"][0], 308)}{col(D["big"][1], 276)}{col(D["big"][2], 308)}</div>
 <div class="abs o b">{fit("", " <em>·</em> ".join(D["more"]), 1016)}</div>
 <div class="abs bar"><div class="n b"><div class="fit pr" data-w="380">{D["price"]}</div><div class="jd"><i>JD</i><span class="old" style="font-size:46px;line-height:1;color:#AFC0DA;margin-top:12px;display:block">{D["old"]}</span></div></div>
 <div class="ph b"><span>{ic("wa")}{D.get("wa", "0799167971")}</span><span>{ic("phone")}{D.get("tel", "0791851390")}</span></div></div>{offer}
@@ -111,7 +129,11 @@ window.ready=document.fonts.ready.then(async()=>{{
  const q=document.querySelector('.offer.b');if(q){{const r=q.getBoundingClientRect(),d=Math.max(0,r.right-1040);q.style.left=parseFloat(getComputedStyle(q).left)-d+'px'}}
  const b=document.querySelector('.big'),t=b.firstChild,cap=+b.dataset.cap,lim=+b.dataset.top+ +b.dataset.over;
  let f=Math.min(330,330*b.dataset.w/t.getBoundingClientRect().width,(lim-cap)/.7);
- b.style.fontSize=f+'px';const free=+b.dataset.top-20-cap-.7*f;b.style.top=(cap+Math.max(0,free/2)-.1455*f)+'px';}});
+ b.style.fontSize=f+'px';const free=+b.dataset.top-20-cap-.7*f;b.style.top=(cap+Math.max(0,free/2)-.1455*f)+'px';
+ // code signs: never closer than 22px to a word or to each other, at most 4 on each side
+ const R=e=>{{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()}},no=[...document.querySelectorAll('.b,.big span,.offer')].map(R),k=[0,0];
+ for(const e of document.querySelectorAll('.sg')){{const q=R(e),d=q.left>540?1:0;if(k[d]>3||no.some(z=>q.left<z.right+22&&z.left<q.right+22&&q.top<z.bottom+22&&z.top<q.bottom+22))e.remove();else{{k[d]++;no.push(q)}}}}
+}});
 </script></body></html>'''
 open(os.path.join(B, 'ad.html'), 'w', encoding='utf-8').write(HTML)
 

@@ -33,3 +33,7 @@ On laptops the three big specs are 76px (units 34px), about 15% under the 90px (
 Rows under the device sit at fixed heights and the navy bar is 176px high (slimmed from 232 on the owner's word, so the laptop stays large). Don't add rows.
 
 The image leaves out delivery, payment after inspection, the website, the e-mail and the smaller specs: caption.txt carries them, always send it with the image.
+
+## Light glass touches (owner's choice, 2026-12-30)
+Every ad gets them by itself: a lit cyan edge on the price bar, a thin glass panel around the specs, faint code signs beside the device
+(signs that would touch the device or a word are left out). He refused a colour glow behind the device: don't add it. Nothing else in the layout moved.

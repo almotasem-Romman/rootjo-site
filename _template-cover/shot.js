@@ -8,7 +8,7 @@ await Promise.all((process.argv.slice(2).length?process.argv.slice(2):[__dirname
  const r=await p.evaluate(()=>{const o=[];let min=999;
   for(const x of['700 40px Poppins','900 40px Montserrat','800 40px Cairo'])if(!document.fonts.check(x,x.includes('Cairo')?'ر':'R'))o.push('font missing '+x);
   for(const i of document.images)if(!i.naturalWidth)o.push('image missing '+i.src);
-  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.data.trim()||n.parentElement.closest('script,sup,.brand'))continue;
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.data.trim()||n.parentElement.closest('script,sup,.brand,.sg'))continue;
    const s=parseFloat(getComputedStyle(n.parentElement).fontSize),g=document.createRange();g.selectNodeContents(n);const q=g.getBoundingClientRect();min=Math.min(min,s);
    if(s<26)o.push('text under 26px ('+s.toFixed(1)+'): '+n.data);if(q.left<24||q.right>1056)o.push('near the edge: '+n.data)}
   const B=[...document.querySelectorAll('.b')].flatMap(e=>{const g=document.createRange();g.selectNodeContents(e);return[[e.className,g.getBoundingClientRect()]]});
