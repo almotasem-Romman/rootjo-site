@@ -192,6 +192,11 @@ html[lang="en"] .shd h2{font-family:var(--f-lat);font-weight:500;text-transform:
 .seg button i{font-style:normal;font-family:var(--f-lat);font-size:12px;color:var(--faint)}
 .seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(15,23,48,.12)}
 .seg button[aria-pressed="true"] i{color:var(--cyan-ink)}
+.rng{display:flex;gap:10px;flex:0 1 380px;min-width:0}.rng[hidden]{display:none}
+.rng label{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;height:44px;padding-inline:14px;border-radius:14px;background:var(--paper);border:1px solid var(--line);cursor:text}
+.rng label:focus-within{border-color:var(--cyan-ink)}
+.rng span{flex:none;font-size:14px;color:var(--muted)}.rng small{flex:none;font-family:var(--f-lat);font-size:12px;color:var(--faint)}
+.rng input{flex:1;min-width:0;width:0;border:0;outline:none;background:transparent;font:500 16px/1 var(--f-lat);color:var(--ink);text-align:center;direction:ltr}
 .sel{position:relative;flex:none}
 .sel select{appearance:none;-webkit-appearance:none;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font:inherit;font-size:14.5px;color:var(--ink);padding-inline:14px 36px;cursor:pointer}
 html[dir="rtl"] .sel select{padding-inline:14px 36px}
@@ -435,10 +440,13 @@ footer .lat{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
   .tb-row:first-child{flex-wrap:nowrap}.sbox{flex:1 1 auto}.sel select{padding-inline:10px 28px;max-width:130px}
   .tb{padding:8px;border-radius:18px}
   .tb-row.f .seg{flex:1 1 100%;min-width:0}
+  #prices{gap:2px}#prices button{flex:1 0 auto;justify-content:center;padding-inline:8px;font-size:13.5px}.rng{flex:1 1 100%}
   .steps,.contact,.svcs{grid-template-columns:1fr}
   .req .two{grid-template-columns:1fr}
   .stats{gap:22px}
 }
+@media (max-width:384px){#prices button{padding-inline:5px;font-size:12.5px}}
+@media (max-width:340px){#prices{gap:0}#prices button{padding-inline:3px;font-size:11.5px}.rng label{padding-inline:10px;gap:5px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -525,7 +533,11 @@ __CUR_CSS__
           <div class="seg" id="cats" role="group" aria-label="القسم"></div>
           <div class="seg" id="conds" role="group" aria-label="الحالة"></div>
           <div class="seg" id="stock" role="group" aria-label="التوفر"></div>
-          <div class="seg" id="prices" role="group" aria-label="الميزانية"></div>
+          <div class="seg" id="prices" role="group" aria-label="السعر"></div>
+          <div class="rng" id="rng" role="group" aria-label="نطاق السعر" hidden>
+            <label><span data-i18n="p_from">من</span><input id="pLo" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="0"><small data-cu>JD</small></label>
+            <label><span data-i18n="p_to">إلى</span><input id="pHi" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="∞"><small data-cu>JD</small></label>
+          </div>
         </div>
         <div class="tb-meta"><span id="count"></span><button type="button" id="reset" hidden data-i18n="reset">مسح الفلاتر</button></div>
       </div>
@@ -714,14 +726,14 @@ __CUR_CSS__
   ];
   var PRICES = [
     { id: "all", ar: "أي سعر", en: "Any price" },
-    { id: "a", lat: "< 400", lo: 0, hi: 399 },
-    { id: "b", lat: "400–800", lo: 400, hi: 800 },
-    { id: "c", lat: "800+", lo: 801, hi: 1e9 }
+    { id: "lo", ar: "من الأقل", en: "Low to high" },
+    { id: "hi", ar: "من الأعلى", en: "High to low" },
+    { id: "custom", ar: "مخصص", en: "Custom" }
   ];
   var SORTS = [
     { id: "new", ar: "الأحدث", en: "Newest" },
-    { id: "lo", ar: "السعر: من الأقل", en: "Price: low to high" },
-    { id: "hi", ar: "السعر: من الأعلى", en: "Price: high to low" },
+    { id: "lo", ar: "الأقل سعراً", en: "Low to high" },
+    { id: "hi", ar: "الأعلى سعراً", en: "High to low" },
     { id: "az", ar: "الاسم", en: "Name A–Z" }
   ];
   var COND = { "new": ["جديد بالكرتونة", "New in box"], "open-box": ["جديد بدون كرتونة", "New, no box"], used: ["مستعمل", "Used"], "like-new": ["مستعمل بحالة الجديد", "Used, like new"], digital: ["ترخيص رقمي", "Digital license"] };
@@ -787,13 +799,15 @@ __CUR_CSS__
   }
 
   /* ---------- state ---------- */
-  var S = { q: "", cat: "all", cond: "all", stock: "all", price: "all", sort: "new" };
+  var S = { q: "", cat: "all", cond: "all", stock: "all", price: "all", sort: "new", lo: "", hi: "", cr: "1" };
+  var rng = document.getElementById("rng"), pLo = document.getElementById("pLo"), pHi = document.getElementById("pHi");
   var grid = document.getElementById("grid"), q1 = document.getElementById("q1"), q2 = document.getElementById("q2");
   var today = new Date();
   function isNew(p) { if (!p.added || p.status === "sold") return false; var d = (today - new Date(p.added + "T00:00:00")) / 864e5; return d >= 0 && d <= 10; }
   function offerOn(p) { return !!p.offer_until && p.status !== "sold" && Date.now() <= Date.parse(p.offer_until + "T23:59:59+03:00"); }
   function dm(d) { return d.slice(8) + "/" + d.slice(5, 7); }
-  function priceOk(p) { if (S.price === "all") return true; var r = PRICES.filter(function (x) { return x.id === S.price; })[0]; return p.price >= r.lo && p.price <= r.hi; }
+  /* custom range: typed in the currency the page shows, compared with the price as shown. "to" is ignored while it is still below "from" (mid-typing) */
+  function priceOk(p) { if (S.price !== "custom") return true; var v = Math.round(p.price * +S.cr), a = +S.lo || 0, b = +S.hi || 0; return v >= a && (!b || b < a || v <= b); }
   function condOk(p) { if (S.cond === "all") return true; var c = CONDS.filter(function (x) { return x.id === S.cond; })[0]; return c.m.indexOf(p.condition) > -1; }
   function stockOk(p) { return S.stock === "all" || (S.stock === "in") === (p.status !== "sold"); }
   function list(ignoreCat) {
@@ -839,19 +853,42 @@ __CUR_CSS__
     segBtns(document.getElementById("conds"), CONDS, "cond");
     segBtns(document.getElementById("stock"), STOCKS, "stock");
     segBtns(document.getElementById("prices"), PRICES, "price");
+    /* Custom is a filter, low/high is an order: they can be on together. "Any price" is on when neither is */
+    document.querySelectorAll("#prices button").forEach(function (b) { var v = b.dataset.v; b.setAttribute("aria-pressed", String(v === "custom" ? S.price === "custom" : v === "all" ? S.price !== "custom" && S.sort !== "lo" && S.sort !== "hi" : S.sort === v)); });
+    rng.hidden = S.price !== "custom"; if (pLo.value !== S.lo) pLo.value = S.lo; if (pHi.value !== S.hi) pHi.value = S.hi;
     var L = list(false);
     var avail = L.filter(function (p) { return p.status !== "sold"; }).length;
     var Lav = L.filter(function (p) { return p.status !== "sold"; }), Lso = L.filter(function (p) { return p.status === "sold"; });
     grid.innerHTML = L.length ? Lav.map(card).join("") + (Lso.length && Lav.length ? '<div class="soldh">' + T("انباعت مؤخراً", "Sold recently") + "</div>" + Lso.map(function (p, i) { return card(p, Lav.length + i); }).join("") : Lso.map(function (p, i) { return card(p, Lav.length + i); }).join("")) :
       '<div class="empty"><b>0 results</b><span>' + T("ما في جهاز بهالمواصفات حالياً.", "Nothing matches right now.") + '</span><a href="#request">' + T("اطلبه ومنوفره لك ←", "Request it and we'll source it →") + "</a></div>";
     document.getElementById("count").innerHTML = T('<b>' + avail + "</b> متوفر من أصل " + L.length, "<b>" + avail + "</b> available of " + L.length);
-    var dirty = S.q || S.cat !== "all" || S.cond !== "all" || S.stock !== "all" || S.price !== "all";
+    var dirty = S.q || S.cat !== "all" || S.cond !== "all" || S.stock !== "all" || S.price !== "all" || S.sort === "lo" || S.sort === "hi";
     document.getElementById("reset").hidden = !dirty;
     document.getElementById("clr").hidden = !S.q;
   }
   document.getElementById("tb").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-k]"); if (!b) return;
+    if (b.dataset.k === "price") return pickPrice(b.dataset.v);
     S[b.dataset.k] = b.dataset.v; render();
+  });
+  function noPrice() { S.price = "all"; S.lo = S.hi = ""; if (S.sort === "lo" || S.sort === "hi") S.sort = "new"; fillSort(); }
+  function pickPrice(v) {
+    if (v === "all") noPrice();
+    else if (v === "custom") { var on = S.price !== "custom"; S.price = on ? "custom" : "all"; if (!on) S.lo = S.hi = ""; }
+    else { S.sort = S.sort === v ? "new" : v; fillSort(); }
+    render(); var f = v === "custom" && S.price === "custom" ? pLo : document.querySelector('#prices [data-v="' + v + '"]'); if (f) f.focus({ preventScroll: true });
+  }
+  function digits(x) { return x.replace(/[٠-٩۰-۹]/g, function (d) { return d.charCodeAt(0) & 15; }).replace(/\D/g, "").replace(/^0+(?=\d)/, ""); }
+  [pLo, pHi].forEach(function (i) {
+    i.addEventListener("input", function () { var v = digits(i.value); if (v !== i.value) i.value = v; S[i === pLo ? "lo" : "hi"] = v; render(); });
+    i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); i.blur(); } });
+  });
+  /* typed the wrong way round: swap, but only after leaving both fields */
+  rng.addEventListener("focusout", function (e) { if (e.relatedTarget && rng.contains(e.relatedTarget)) return; if (+S.hi && +S.lo > +S.hi) { var t = S.lo; S.lo = S.hi; S.hi = t; render(); } });
+  /* the visitor changed the currency: carry the typed range over */
+  window.addEventListener("root-cur", function () {
+    var n = window.RootCur ? window.RootCur.r : 1, o = +S.cr || 1; if (n === o) return;
+    ["lo", "hi"].forEach(function (k) { if (+S[k]) S[k] = String(Math.round(+S[k] / o * n)); }); S.cr = String(n); render();
   });
   var sortSel = document.getElementById("sort");
   function fillSort() { sortSel.innerHTML = SORTS.map(function (s) { return '<option value="' + s.id + '"' + (S.sort === s.id ? " selected" : "") + ">" + (en() ? s.en : s.ar) + "</option>"; }).join(""); }
@@ -860,7 +897,7 @@ __CUR_CSS__
   q2.addEventListener("input", function () { setQ(q2.value, q2); });
   q1.addEventListener("input", function () { setQ(q1.value, q1); });
   document.getElementById("clr").addEventListener("click", function () { setQ(""); q2.focus(); });
-  document.getElementById("reset").addEventListener("click", function () { S.cat = S.cond = S.stock = S.price = "all"; setQ(""); });
+  document.getElementById("reset").addEventListener("click", function () { S.cat = S.cond = S.stock = "all"; noPrice(); setQ(""); });
   function toShop(focus) { document.getElementById("shop").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); if (focus) setTimeout(function () { q2.focus({ preventScroll: true }); }, reduce ? 0 : 450); }
   document.getElementById("qForm").addEventListener("submit", function (e) { e.preventDefault(); setQ(q1.value, q1); toShop(false); });
 
@@ -896,6 +933,7 @@ __CUR_CSS__
       var n = performance.getEntriesByType("navigation")[0], o = JSON.parse(sessionStorage.getItem("root-shop") || "null");
       if (!o || !n || n.type !== "back_forward") return;
       Object.keys(S).forEach(function (k) { if (typeof o[k] === "string") S[k] = o[k]; });
+      if (S.price !== "custom") S.price = "all";
       q1.value = q2.value = S.q;
     } catch (e) {}
   })();
@@ -907,7 +945,7 @@ __CUR_CSS__
     document.getElementById("tabP").innerHTML = CATS.filter(function (c) { return c.id !== "all"; }).map(function (c, k) {
       var n = av.filter(function (p) { return p.category === c.id; }).length;
       var row = '<button class="srow" type="button" data-cat="' + c.id + '"><b>' + c.big + "</b><small>" + esc(c.ar) + " · " + n + "</small></button>";
-      if (c.id === "laptop") row += '<div class="subrow"><button type="button" data-cat="laptop" data-cond="new">New in box</button><button type="button" data-cat="laptop" data-cond="used">Used</button><button type="button" data-cat="laptop" data-price="a">Under 400 JD</button></div>';
+      if (c.id === "laptop") row += '<div class="subrow"><button type="button" data-cat="laptop" data-cond="new">New in box</button><button type="button" data-cat="laptop" data-cond="used">Used</button><button type="button" data-cat="laptop" data-max="400">Under 400 JD</button></div>';
       return row;
     }).join("") + '<a class="srow" href="#repair" data-close><b>Repair</b><small>' + T("الصيانة", "Service") + '</small></a><a class="srow" href="#request" data-close><b>Made to order</b><small>' + T("اطلب جهاز", "Request") + "</small></a>";
   }
@@ -922,7 +960,7 @@ __CUR_CSS__
     var t = e.target.closest(".stab");
     if (t) { sheet.querySelectorAll(".stab").forEach(function (x) { x.setAttribute("aria-selected", x === t); }); document.getElementById("tabP").hidden = t.dataset.tab !== "p"; document.getElementById("tabM").hidden = t.dataset.tab !== "m"; return; }
     var c = e.target.closest("[data-cat]");
-    if (c) { S.cat = c.dataset.cat; S.cond = c.dataset.cond || "all"; S.price = c.dataset.price || "all"; render(); closeSheet(); toShop(false); return; }
+    if (c) { S.cat = c.dataset.cat; S.cond = c.dataset.cond || "all"; S.price = c.dataset.max ? "custom" : "all"; S.lo = ""; S.hi = c.dataset.max ? String(Math.round(+c.dataset.max * +S.cr)) : ""; render(); closeSheet(); toShop(false); return; }
     if (e.target.closest("[data-close]")) closeSheet();
   });
 
@@ -931,7 +969,7 @@ __CUR_CSS__
     n_shop: "Shop", n_how: "How to buy", n_req: "Request", n_why: "Why Root", n_faq: "FAQ", n_ct: "Contact", menu: "Menu", wa: "WhatsApp", search: "Search",
     h1: "Your next", lead: "An online store specializing in every kind of computer, new and used, plus software licenses, repair and more...",
     f1: "Delivery across Jordan", f2: "Pay after you check it", f3: "Warranty listed on every device",
-    s_h: "Everything in stock", s_p: "Search by name or spec, and filter by section, condition, availability and budget.", reset: "Clear filters",
+    s_h: "Everything in stock", s_p: "Search by name or spec, and filter by section, condition, availability and budget.", reset: "Clear filters", p_from: "From", p_to: "To",
     h_h: "Four steps, and you pay last", st1h: "Pick a device", st1p: "From the shop, or request one we don't list and we'll source it.", st2h: "Order on WhatsApp", st2p: "The message is ready with the device and its price. Just tap send.",
     st3h: "Delivered to your door", st3p: "3 JD inside Amman, 5 JD to every other governorate.", st4h: "Check it, then pay", st4p: "You only pay once you've seen the device and you're happy with it.",
     r_h: "Can't find it? We'll source it", r_p: "Pick what you need and you'll get a tidy WhatsApp message. We reply with options and prices.", r_t: "Type", r_t1: "Laptop", r_t2: "Desktop", r_t3: "Monitor", r_c: "Condition", r_c1: "New", r_c2: "Used", r_c3: "Either",
@@ -1052,7 +1090,7 @@ __CUR_CSS__
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
       e.preventDefault();
       if (!sheet.hidden) closeSheet();
-      S.cat = S.cond = S.stock = S.price = "all"; S.sort = "new"; fillSort(); setQ("");
+      S.cat = S.cond = S.stock = "all"; noPrice(); S.sort = "new"; fillSort(); setQ("");
       try { history.replaceState(null, "", location.pathname + location.search); } catch (x) {}
       window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     });
