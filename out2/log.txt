@@ -1,1 +1,5 @@
-OK lenovo-neo-50a-24-g6 x1 -> (1600, 1330)
+OK hp-200-g2i-16 rawalpha -> (1150, 944)
+OK hp-200-g2i-16-b rawalpha -> (1159, 952)
+OK samsung-hg314-24 x1 -> (1220, 1293)
+OK samsung-hg314-27 x1 -> (1244, 1295)
+OK asus-p500mv-front rawalpha -> (377, 864)
