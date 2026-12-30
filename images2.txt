@@ -1,1 +1,5 @@
-lenovo-neo-50a-24-g6 https://images.gts.jo/cache/catalog/A2024/lenovo/50a/csm_02_Thinkcentre_Neo_50a_G5_Hero_Front_63110aa250-1200x1200.jpg noup biggest fill
+hp-200-g2i-16 https://images.gts.jo/cache/catalog/2026/Laptop/HP-/HP-200-G2i-/Bantie6U_16_BPS_DF_IronGray_T--1200x1200.png rawalpha noup
+hp-200-g2i-16-b https://images.gts.jo/cache/catalog/2026/Laptop/HP-/HP-200-G2i-/Bantie6U_16_BPS_DF_IronGray-1200x1200.png rawalpha noup
+samsung-hg314-24 https://images.icecat.biz/img/gallery/7b26d8cdd7ddc4dcbdb14e71815556b8c156a13c.jpg noup
+samsung-hg314-27 https://images.icecat.biz/img/gallery/09fc7d914d961e9b84263c80b32e0497d67325ac.jpg noup
+asus-p500mv-front https://eshop.asus.com/media/catalog/product/e/x/expertcenterp500mv_product_photo_black_light_on_01_2400x2400.png rawalpha noup
