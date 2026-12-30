@@ -965,3 +965,12 @@ if not os.environ.get("PREVIEW"):
             open(_f, "w", encoding="utf-8").write(_h2)
 
 print(f"built {len(visible)} products -> {OUT}")
+
+# guard: never ship a page that uses an icon it does not carry, or that still holds a placeholder
+for _r, _d, _fs in os.walk(OUT if "OUT" in globals() else os.path.join(HERE, "out")):
+    for _f in _fs:
+        if _f.endswith(".html"):
+            _h = open(os.path.join(_r, _f), encoding="utf-8").read()
+            _miss = set(re.findall(r'<use href="#([\w-]+)"/>', _h)) - set(re.findall(r'\bid="([^"]+)"', _h))
+            _ph = re.findall(r"__[A-Z]{3,}[A-Z_]*__", _h)
+            if _miss or _ph: sys.exit(f"BUILD STOPPED: {_f} missing icons {_miss} placeholders {_ph[:3]}")
