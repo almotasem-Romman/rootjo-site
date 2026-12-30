@@ -301,7 +301,15 @@ def card(p, pre, bilingual=True):
 def home_sort(p):
     return (p.get("status") == "sold", not p.get("pinned"), "".join(chr(0x10FFFF - ord(ch)) for ch in (p.get("added") or "")))
 
-grid0 = "".join(card(p, "", bilingual=False) for p in sorted(visible, key=home_sort))
+N_SOLD = sum(p.get("status") == "sold" for p in visible)
+
+
+def sold_btn(bilingual=True):
+    """one button at the end of a list instead of all the sold devices"""
+    return f'<a class="soldbtn" href="sold.html"><span>{bi("أجهزة انباعت", "Sold devices") if bilingual else "أجهزة انباعت"}</span><b>{N_SOLD}</b><i></i></a>' if N_SOLD else ""
+
+
+grid0 = "".join(card(p, "", bilingual=False) for p in sorted(visible, key=home_sort) if p.get("status") != "sold") + sold_btn(False)
 data = json.dumps(visible, ensure_ascii=False).replace("</", "<\\/")
 # official brand logos of the brands strip (brands.json: Simple Icons / Iconify "logos" files, not redrawn)
 BRANDS = "".join(f'<symbol id="lg-{x["id"]}" viewBox="{x["vb"]}">{x["body"]}</symbol>' for x in json.load(open(os.path.join(HERE, "brands.json"), encoding="utf-8")) if not x["as_text"])  # as_text: the owner of the mark asks for a licence, so the strip shows the name
@@ -755,7 +763,7 @@ def cat_page(cid):
     else:
         items = sorted([p for p in visible if (p["category"] == "laptop" and p.get("condition") in USED if cid == "used" else p["category"] == cid)], key=home_sort)
         n = sum(p.get("status") != "sold" for p in items)
-        grid = '<div class="grid">' + "".join(card(p, "") for p in items) + "</div>"
+        grid = '<div class="grid">' + "".join(card(p, "") for p in items if p.get("status") != "sold") + (sold_btn() if n < len(items) else "") + "</div>"
         count = f'<span class="count"><b>{n}</b>{bi("متوفر", "in stock")}</span>' if n else f'<span class="count">{bi("حسب الطلب", "Made to order")}</span>'
     up = f'<a href="{CSLUG["laptop"]}.html">{bi("لابتوبات", "Laptops")}</a>' if cid == "used" else ""
     main = f'''  <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">{bi("الرئيسية", "Home")}</a>{up}</nav>
@@ -775,6 +783,20 @@ def cat_page(cid):
 for sec in SECTIONS:
     open(os.path.join(OUT, CSLUG[sec[0]] + ".html"), "w", encoding="utf-8").write(cat_page(sec[0]))
 open(os.path.join(OUT, USED_SLUG + ".html"), "w", encoding="utf-8").write(cat_page("used"))
+
+# ---------- sold devices: the record of everything sold ----------
+_sold = sorted([p for p in visible if p.get("status") == "sold"], key=home_sort)
+_snav = "".join(f'<a href="{sl}.html">{bi(E(a), E(e))}</a>' for sl, a, e in NAV)
+_smain = f'''  <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">{bi("الرئيسية", "Home")}</a></nav>
+  <nav class="catnav" aria-label="Sections">{_snav}</nav>
+  <div class="chead"><div><span class="k">Sold</span><h1>{bi("أجهزة انباعت", "Sold devices")}</h1><p>{bi("سجل الأجهزة اللي بعناها. عجبك واحد منهم؟ راسلنا ومنوفرلك مثله أو قريب منه.", "A record of the devices we have sold. Like one of them? Message us and we'll find you the same or something close.")}</p></div><span class="count"><b>{len(_sold)}</b>{bi("انباعت", "sold")}</span></div>
+  <div class="grid">{"".join(card(p, "") for p in _sold)}</div>
+  <div class="askbox"><p>{bi("بدك تشوف المتوفر الآن؟", "Want to see what is in stock now?")}</p><a href="index.html#shop">{bi("كل الأجهزة المتوفرة ←", "Everything in stock →")}</a></div>'''
+open(os.path.join(OUT, "sold.html"), "w", encoding="utf-8").write(shell(pre="", title="أجهزة انباعت | Sold devices - Root Computers",
+    desc="سجل الأجهزة اللي باعها Root في الأردن، وبتقدر تطلب جهاز مشابه. A record of the devices Root has sold in Jordan, with the option to ask for a similar one.",
+    canonical=f"{BASE}/sold", og_image=f"{BASE}/img/og-image.jpg", og_type="website",
+    ld={"@context": "https://schema.org", "@type": "CollectionPage", "name": "أجهزة انباعت", "url": f"{BASE}/sold", "isPartOf": {"@type": "WebSite", "name": "Root Computers", "url": BASE + "/"}},
+    css=CCSS, main=_smain, where="sold"))
 
 # ---------- warranty policy + 404 ----------
 TCSS = SUB_CSS + '''
@@ -921,7 +943,7 @@ for p in visible:
         lm[p["slug"]] = {"fp": fp, "date": today}
 lm = {k: v for k, v in lm.items() if any(p["slug"] == k for p in visible)}
 open(LM_PATH, "w", encoding="utf-8").write(json.dumps(lm, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
-urls = [(BASE + "/", today), (f"{BASE}/warranty", today), (f"{BASE}/privacy", today), (f"{BASE}/feedback", today)] + [(f"{BASE}/{CSLUG[c[0]]}", today) for c in SECTIONS] + [(f"{BASE}/{USED_SLUG}", today)] + [(f"{BASE}/p/{p['slug']}", lm[p["slug"]]["date"]) for p in visible]
+urls = [(BASE + "/", today), (f"{BASE}/warranty", today), (f"{BASE}/privacy", today), (f"{BASE}/feedback", today), (f"{BASE}/sold", today)] + [(f"{BASE}/{CSLUG[c[0]]}", today) for c in SECTIONS] + [(f"{BASE}/{USED_SLUG}", today)] + [(f"{BASE}/p/{p['slug']}", lm[p["slug"]]["date"]) for p in visible]
 SM_IMG = {BASE + "/": [BASE + "/img/logo.png", BASE + "/img/og-image.jpg"]}
 SM_IMG.update({f"{BASE}/p/{p['slug']}": [f"{BASE}/{p['image']}"] for p in visible if p.get("image")})
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + \
@@ -963,7 +985,7 @@ open(os.path.join(OUT, ".nojekyll"), "w").write("")
 # sitemap use, so Google sees one URL per page. Set PREVIEW=1 for the claude.ai preview, which needs .html links.
 if not os.environ.get("PREVIEW"):
     import re as _re, glob as _glob
-    _PAGES = r"(?:p/[a-z0-9-]+|laptops|used-laptops|desktops|monitors|accessories|licenses|repair|warranty|privacy|feedback|index)"
+    _PAGES = r"(?:p/[a-z0-9-]+|laptops|used-laptops|desktops|monitors|accessories|licenses|repair|warranty|privacy|feedback|sold|index)"
     def _clean(m):
         path, frag = m.group(2), m.group(3) or ""
         path = "" if path == "index" else path

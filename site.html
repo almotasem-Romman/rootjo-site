@@ -279,6 +279,11 @@ html[data-theme="dark"]{--rim:linear-gradient(140deg,rgba(255,255,255,.42),rgba(
   .buy:active,.btn:active{scale:.965}
   .dock a:active,.dock button:active{scale:.9}
 }
+.soldbtn{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:60px;margin-top:6px;padding:10px 18px;border-radius:18px;border:1px solid var(--line-2);background:var(--w35);color:var(--ink);text-decoration:none;font-weight:500;transition:background .2s,border-color .2s}
+.soldbtn:hover{background:var(--w75);border-color:var(--cyan-ink)}.soldbtn:active{scale:.985}
+.soldbtn b{font-family:var(--f-lat);font-weight:500;font-size:14px;line-height:1;padding:6px 10px;border-radius:99px;background:var(--bg-2);color:var(--muted)}
+.soldbtn i{margin-inline-start:auto;width:9px;height:9px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(-45deg)}
+html[dir="rtl"] .soldbtn i{transform:rotate(135deg)}
 /*@end*/
 
 /* ---------- buttons ---------- */
@@ -714,10 +719,10 @@ __CUR_CSS__
     { id: "new", ar: "جديد", en: "New", m: ["new", "open-box", "digital"] },
     { id: "used", ar: "مستعمل", en: "Used", m: ["used", "like-new"] }
   ];
+  /* "all" = the shop as it opens: only what is in stock. Sold devices live on sold.html, and here only when asked for or searched */
   var STOCKS = [
-    { id: "all", ar: "الكل", en: "All" },
-    { id: "in", ar: "متوفر", en: "In stock" },
-    { id: "out", ar: "غير متوفر", en: "Sold out" }
+    { id: "all", ar: "متوفر", en: "In stock" },
+    { id: "out", ar: "انباع", en: "Sold" }
   ];
   var SORTS = [
     { id: "new", ar: "الأحدث", en: "Newest" },
@@ -806,7 +811,7 @@ __CUR_CSS__
   function offerOn(p) { return !!p.offer_until && p.status !== "sold" && Date.now() <= Date.parse(p.offer_until + "T23:59:59+03:00"); }
   function dm(d) { return d.slice(8) + "/" + d.slice(5, 7); }
   function condOk(p) { if (S.cond === "all") return true; var c = CONDS.filter(function (x) { return x.id === S.cond; })[0]; return c.m.indexOf(p.condition) > -1; }
-  function stockOk(p) { return S.stock === "all" || (S.stock === "in") === (p.status !== "sold"); }
+  function stockOk(p) { return p.status !== "sold" ? S.stock !== "out" : S.stock === "out" || !!S.q; }
   function list(ignoreCat) {
     var W = words(S.q), strict = S.cat === "all" && P.some(function (p) { return match(p, W, true); });
     var out = P.filter(function (p) { return (ignoreCat || S.cat === "all" || p.category === S.cat) && condOk(p) && stockOk(p) && match(p, W, strict); });
@@ -850,11 +855,13 @@ __CUR_CSS__
     fillSel(document.getElementById("conds"), CONDS, "cond");
     fillSel(document.getElementById("stock"), STOCKS, "stock");
     var L = list(false);
-    var avail = L.filter(function (p) { return p.status !== "sold"; }).length;
-    var Lav = L.filter(function (p) { return p.status !== "sold"; }), Lso = L.filter(function (p) { return p.status === "sold"; });
-    grid.innerHTML = L.length ? Lav.map(card).join("") + (Lso.length && Lav.length ? '<div class="soldh">' + T("انباعت مؤخراً", "Sold recently") + "</div>" + Lso.map(function (p, i) { return card(p, Lav.length + i); }).join("") : Lso.map(function (p, i) { return card(p, Lav.length + i); }).join("")) :
-      '<div class="empty"><b>0 results</b><span>' + T("ما في جهاز بهالمواصفات حالياً.", "Nothing matches right now.") + '</span><a href="#request">' + T("اطلبه ومنوفره لك ←", "Request it and we'll source it →") + "</a></div>";
-    document.getElementById("count").innerHTML = T('<b>' + avail + "</b> متوفر من أصل " + L.length, "<b>" + avail + "</b> available of " + L.length);
+    var Lav = L.filter(function (p) { return p.status !== "sold"; }), Lso = L.filter(function (p) { return p.status === "sold"; }), avail = Lav.length;
+    var nSold = P.filter(function (p) { return p.status === "sold"; }).length;
+    var soldCards = Lso.map(function (p, i) { return card(p, Lav.length + i); }).join("");
+    var soldBtn = nSold && !Lso.length ? '<a class="soldbtn" href="sold.html"><span>' + T("أجهزة انباعت", "Sold devices") + "</span><b>" + nSold + "</b><i></i></a>" : "";
+    grid.innerHTML = (L.length ? Lav.map(card).join("") + (Lso.length && Lav.length ? '<div class="soldh">' + T("انباعت", "Sold") + "</div>" : "") + soldCards :
+      '<div class="empty"><b>0 results</b><span>' + T("ما في جهاز بهالمواصفات حالياً.", "Nothing matches right now.") + '</span><a href="#request">' + T("اطلبه ومنوفره لك ←", "Request it and we'll source it →") + "</a></div>") + soldBtn;
+    document.getElementById("count").innerHTML = S.stock === "out" ? "<b>" + Lso.length + "</b> " + T("انباعت", "sold") : "<b>" + avail + "</b> " + T("متوفر", "available") + (Lso.length ? T(" · <b>" + Lso.length + "</b> انباعت", " · <b>" + Lso.length + "</b> sold") : "");
     var dirty = S.q || S.cat !== "all" || S.cond !== "all" || S.stock !== "all";
     document.getElementById("reset").hidden = !dirty;
     document.getElementById("clr").hidden = !S.q;
@@ -904,6 +911,7 @@ __CUR_CSS__
       var n = performance.getEntriesByType("navigation")[0], o = JSON.parse(sessionStorage.getItem("root-shop") || "null");
       if (!o || !n || n.type !== "back_forward") return;
       Object.keys(S).forEach(function (k) { if (typeof o[k] === "string") S[k] = o[k]; });
+      if (S.stock !== "out") S.stock = "all";
       q1.value = q2.value = S.q;
     } catch (e) {}
   })();
