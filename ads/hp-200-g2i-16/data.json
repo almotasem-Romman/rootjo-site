@@ -1,0 +1,54 @@
+{
+ "line": "16\" Laptop",
+ "cover": "200 G2i",
+ "name": "HP 200 G2i 16\"",
+ "big": [
+  {
+   "v": "Core™ 3",
+   "u": "",
+   "s": "100U · up to 4.7GHz"
+  },
+  {
+   "v": "8",
+   "u": "GB",
+   "s": "DDR5 RAM"
+  },
+  {
+   "v": "512",
+   "u": "GB",
+   "s": "NVMe SSD"
+  }
+ ],
+ "more": [
+  "16\" FHD+ IPS",
+  "FHD Camera",
+  "Wi-Fi 6"
+ ],
+ "cond": "جديد بالكرتونة",
+ "war": "كفالة سنة",
+ "price": "434",
+ "old": "464",
+ "specs": [
+  "Intel® Core™ 3 100U (6C/8T, up to 4.7GHz)",
+  "8GB DDR5-5200",
+  "512GB SSD NVMe Gen4",
+  "16\" FHD+ (1920x1200) IPS, 300 nits, Anti-glare",
+  "Intel® Graphics",
+  "FHD 1080p Camera",
+  "2x USB-C (PD + DP) · 2x USB-A · HDMI",
+  "Wi-Fi 6 · Bluetooth 5.4",
+  "Keyboard with Numeric Keypad"
+ ],
+ "perks": [
+  "Windows 11 Pro",
+  "Office Pro Plus"
+ ],
+ "gift": "شنطة + ماوس لاسلكي",
+ "tags": [
+  "#HP",
+  "#HP200",
+  "#لابتوبات_الأردن"
+ ],
+ "brand": "<span style=\"font:800 26px/1 Poppins;letter-spacing:.02em\">HP</span>",
+ "brand_bg": "#0096D6"
+}

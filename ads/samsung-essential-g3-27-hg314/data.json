@@ -1,0 +1,47 @@
+{
+ "line": "Essential HG314",
+ "cover": "G3 27\"",
+ "name": "Samsung Essential G3 27\" (HG314)",
+ "emoji": "🖥️",
+ "big": [
+  {
+   "v": "FHD",
+   "u": "",
+   "s": "27\" IPS"
+  },
+  {
+   "v": "144",
+   "u": "Hz",
+   "s": "Refresh Rate"
+  },
+  {
+   "v": "1",
+   "u": "ms",
+   "s": "MPRT"
+  }
+ ],
+ "more": [
+  "AMD FreeSync",
+  "Eye Saver Mode",
+  "HDMI + DP"
+ ],
+ "cond": "جديدة بالكرتونة",
+ "war": "كفالة 3 سنوات",
+ "price": "109",
+ "old": "139",
+ "specs": [
+  "27\" FHD (1920x1080) IPS",
+  "144Hz · 1ms MPRT",
+  "AMD FreeSync™",
+  "Eye Saver Mode · Less Flicker",
+  "1000:1 · 250 nits",
+  "HDMI · DisplayPort · Headphone out"
+ ],
+ "tags": [
+  "#Samsung",
+  "#Monitor",
+  "#شاشات_الأردن"
+ ],
+ "brand": "<span style=\"display:inline-block;color:#fff;font:800 24px/1 Montserrat;padding:4px 4px;letter-spacing:.05em\">SAMSUNG</span>",
+ "brand_bg": "#1428A0"
+}
