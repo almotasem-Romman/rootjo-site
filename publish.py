@@ -127,6 +127,11 @@ def main():
         raise SystemExit("META_TOKEN secret is missing. Add it in GitHub: Settings > Secrets and variables > Actions.")
     page, ig = accounts()
     print(f"Token OK. Facebook Page: {page['name']} ({page['id']}) | Instagram: @{ig.get('username')} ({ig['id']})")
+    for n, path, f, tok in (("Instagram", ig["id"], "id,permalink,timestamp", TOKEN), ("Facebook", page["id"], "post_id,status,creation_time", page["access_token"])):
+        try:
+            print(f"Live stories on {n}:", call("GET", f"{path}/stories", fields=f, access_token=tok).get("data"))
+        except SystemExit as e:
+            print(f"Live stories on {n}: not readable, {e}")
     bad = remove(page)
     todo = []
     for f in sorted(glob.glob("posts/*/post.json")):
