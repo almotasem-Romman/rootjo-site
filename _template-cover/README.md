@@ -38,4 +38,4 @@ The image leaves out delivery, payment after inspection, the website, the e-mail
 Every ad gets them by itself: a lit cyan edge on the price bar, a thin glass panel around the specs, faint code signs beside the device
 (signs that would touch the device or a word are left out). He refused a colour glow behind the device: don't add it. Nothing else in the layout moved.
 
-`touch`: [x, y] puts a hand (hand.png) touching the screen at that point of the ad: for touchscreen laptops, instead of a "touch screen" badge (owner, 2027-01-01).
+`touch`: [x, y] draws a small tap icon with its fingertip at that point of the ad: for touchscreen laptops, instead of a "touch screen" badge (owner, 2027-01-01; he refused a photo of a hand).
