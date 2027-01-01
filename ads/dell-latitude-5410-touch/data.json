@@ -23,7 +23,10 @@
   "14\" FHD Touch",
   "Backlit Keyboard"
  ],
- "offer": "شاشة لمس",
+ "touch": [
+  474,
+  548
+ ],
  "cond": "مستعمل",
  "war": "كفالة شهرين",
  "price": "294",

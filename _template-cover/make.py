@@ -4,8 +4,9 @@
 # The layout follows the device's shape by itself: tall (tower, software box) = words on both sides,
 # wide (laptop, monitor, mini PC) = the condition line under the device. Long names, prices and specs shrink to fit;
 # shot.js fails when any text drops under 26px, leaves its box or meets another block.
-import json, os, re, sys
-from PIL import Image
+import json, math, os, re, sys
+import numpy as np
+from PIL import Image, ImageFilter
 B = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
 T = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(B, 'data.json'), encoding='utf-8')); L = D.get('layout', {})
@@ -73,12 +74,30 @@ badge = f'<div class="brand" style="{"zoom:1.35" if none else "background:" + D[
 
 # light glass touches, the owner's choice of 2026-12-30 (same feel as rootjo.com): lit edge on the price bar, a thin glass
 # panel around the specs, faint code signs beside the device. Signs that would touch the device are dropped here, text is checked in the page.
+# data.json "touch": [x, y] = a hand touching the screen at that point of the ad (touchscreen laptops; owner's request 2027-01-01, instead of a "touch screen" badge)
+def touch(tx, ty, k=.43, rot=26):
+    hd = Image.open(os.path.join(B, 'hand.png')).convert('RGBA'); px, py = 396, 326; S = 2
+    c, sn = math.cos(math.radians(rot)), math.sin(math.radians(rot)); f = 1 / (k * S)
+    m = (c*f, -sn*f, px - (c*tx - sn*ty)*S*f, sn*f, c*f, py - (sn*tx + c*ty)*S*f)
+    o = hd.transform((1080*S, 1440*S), Image.AFFINE, m, Image.BICUBIC)
+    xc, xe = tx + 905*k, tx + 1195*k   # the sleeve is lengthened so that it runs off the right edge of the ad
+    if xe < 1080: o.paste(o.crop((round(xc*S), 0, round(xe*S), 1440*S)).resize((1080*S-round(xc*S), 1440*S), Image.BICUBIC), (round(xc*S), 0))
+    o = o.resize((1080, 1440), Image.LANCZOS)
+    dv = Image.new('L', (1080, 1440)); dv.paste(Image.open(os.path.join(B, 'laptop_lit.png')).convert('RGBA').getchannel('A').resize((round(w), round(h)), Image.LANCZOS), (round(x), round(y)))
+    al = np.asarray(o.getchannel('A')).astype(float) / 255; yy, xx = np.mgrid[0:1440, 0:1080]; out = np.zeros((1440, 1080))
+    for dx, dy, r, q in ((3, 5, 4, .42), (14, 24, 16, .34)):   # contact shadow, then the soft one; they fall only on the laptop
+        out = np.maximum(out, q * np.asarray(Image.fromarray((np.roll(al, (dy, dx), (0, 1)) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(r))) / 255)
+    out *= np.asarray(dv) / 255.; sh = np.zeros((1440, 1080, 4), 'uint8'); sh[..., :3] = (10, 18, 38); sh[..., 3] = (out * 255).astype('uint8')
+    im = Image.alpha_composite(Image.fromarray(sh), o); im.save(os.path.join(B, 'touch.png')); return o.getchannel('A')
+HAND = touch(*D['touch']) if D.get('touch') else None
+if HAND: dev += '<img class="abs" src="touch.png" style="left:0;top:0;width:1080px">'
 def signs():
     a = Image.open(os.path.join(B, 'laptop_lit.png')).convert('RGBA').getchannel('A').point(lambda q: 255 if q > 20 else 0); out = []
     for q, sx, sy, z in [('>_',70,300,46),('1',120,445,36),('#',52,560,40),(';',66,760,44),('{ }',960,250,44),('0',1010,430,38),('&lt;/&gt;',935,610,42),('$',985,780,40),
                          ('{ }',60,400,42),('0',70,505,38),('$',84,840,40),('1',1000,500,36),('#',985,860,40)]:
         n = 1 if len(q) == 1 else 3 if q == '{ }' or '&' in q else 2; r = [(sx-24-x)/s, (sy-24-y)/s, (sx+n*z*.6+24-x)/s, (sy+z+24-y)/s]
         if r[2] > 0 and r[3] > 0 and r[0] < lw and r[1] < lh and a.crop([int(max(0, r[0])), int(max(0, r[1])), int(min(lw, r[2]))+1, int(min(lh, r[3]))+1]).getbbox(): continue
+        if HAND and HAND.crop((int(sx-12), int(sy-12), int(sx+n*z*.6+12), int(sy+z+12))).getbbox(): continue
         out.append(f'<div class="abs sg" style="left:{sx}px;top:{sy}px;font-size:{z}px">{q}</div>')
     return ''.join(out)
 MASK = '-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude'

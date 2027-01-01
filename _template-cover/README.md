@@ -37,3 +37,5 @@ The image leaves out delivery, payment after inspection, the website, the e-mail
 ## Light glass touches (owner's choice, 2026-12-30)
 Every ad gets them by itself: a lit cyan edge on the price bar, a thin glass panel around the specs, faint code signs beside the device
 (signs that would touch the device or a word are left out). He refused a colour glow behind the device: don't add it. Nothing else in the layout moved.
+
+`touch`: [x, y] puts a hand (hand.png) touching the screen at that point of the ad: for touchscreen laptops, instead of a "touch screen" badge (owner, 2027-01-01).
