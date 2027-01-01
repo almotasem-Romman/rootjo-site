@@ -1,0 +1,51 @@
+{
+ "line": "Latitude",
+ "cover": "5410",
+ "name": "Dell Latitude 5410",
+ "big": [
+  {
+   "v": "Core™ i7",
+   "u": "",
+   "s": "10310U · up to 4.4GHz"
+  },
+  {
+   "v": "8",
+   "u": "GB",
+   "s": "RAM"
+  },
+  {
+   "v": "256",
+   "u": "GB",
+   "s": "M.2 SSD"
+  }
+ ],
+ "more": [
+  "14\" FHD",
+  "Backlit Keyboard"
+ ],
+ "cond": "مستعمل",
+ "war": "كفالة شهرين",
+ "price": "285",
+ "old": "320",
+ "specs": [
+  "Intel® Core™ i7-10310U (up to 4.40GHz)",
+  "8GB RAM",
+  "256GB M.2 SSD",
+  "14\" FHD (1920x1080)",
+  "Intel® UHD Graphics",
+  "Backlit Keyboard",
+  "Original Charger"
+ ],
+ "perks": [
+  "Windows 11 Pro",
+  "Office Pro Plus"
+ ],
+ "gift": "شنطة + ماوس لاسلكي",
+ "tags": [
+  "#Dell",
+  "#Latitude",
+  "#لابتوبات_الأردن"
+ ],
+ "brand": "<span style=\"font:800 30px/1 Poppins;letter-spacing:.04em\">D<span style=\"display:inline-block;transform:rotate(-25deg)\">E</span>LL</span>",
+ "brand_bg": "#0076CE"
+}
