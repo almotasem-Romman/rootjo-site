@@ -1,0 +1,19 @@
+name: indexnow
+# After each publish, tell Bing and the other IndexNow engines which pages changed.
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: python3 .github/indexnow.py

@@ -335,6 +335,70 @@
     "date": "2026-12-17",
     "fp": "e69f22164c0adcd5"
   },
+  "page:accessories": {
+    "date": "2027-01-01",
+    "fp": "e8e06acd4ff00a30"
+  },
+  "page:desktops": {
+    "date": "2027-01-01",
+    "fp": "ef9076f0025b96bc"
+  },
+  "page:feedback": {
+    "date": "2027-01-01",
+    "fp": "41b1bd8447461a16"
+  },
+  "page:how-to-buy": {
+    "date": "2027-01-01",
+    "fp": "2e35f58c4a17bd69"
+  },
+  "page:index": {
+    "date": "2027-01-01",
+    "fp": "5f0c10f2632f1032"
+  },
+  "page:laptops": {
+    "date": "2027-01-01",
+    "fp": "1281252593c374ec"
+  },
+  "page:licenses": {
+    "date": "2027-01-01",
+    "fp": "4bf02cdeb535d933"
+  },
+  "page:monitors": {
+    "date": "2027-01-01",
+    "fp": "3b29a15e76fe0e3d"
+  },
+  "page:privacy": {
+    "date": "2027-01-01",
+    "fp": "aecd5d7b340f826e"
+  },
+  "page:programming-engineering-laptops": {
+    "date": "2027-01-01",
+    "fp": "6b2dc935222c2cb8"
+  },
+  "page:repair": {
+    "date": "2027-01-01",
+    "fp": "0e00c84560450383"
+  },
+  "page:sold": {
+    "date": "2027-01-01",
+    "fp": "afc120fcf17094d4"
+  },
+  "page:student-laptops": {
+    "date": "2027-01-01",
+    "fp": "61019e77d8797527"
+  },
+  "page:used-laptop-checklist": {
+    "date": "2027-01-01",
+    "fp": "072c3d526bfc1642"
+  },
+  "page:used-laptops": {
+    "date": "2027-01-01",
+    "fp": "022941846a1f855e"
+  },
+  "page:warranty": {
+    "date": "2027-01-01",
+    "fp": "fe2c9bab7ba457b8"
+  },
   "samsung-essential-g3-24-hg314": {
     "date": "2026-12-30",
     "fp": "d01b1f031a9ecda4"

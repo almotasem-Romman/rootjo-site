@@ -10,6 +10,7 @@ so the home page stays the single source of the design tokens and the product ca
 """
 import json
 from currency import CUR_CSS, CUR_BTN, CUR_JS
+import guides
 import os, re, shutil, sys, html, datetime, math
 from urllib.parse import quote
 
@@ -28,6 +29,8 @@ visible = [p for p in products if p.get("status") != "hidden"]
 TODAY = datetime.date.today()
 today = TODAY.isoformat()
 E = html.escape
+# Root on Google Maps (the place number inside the g.page review link; the Business Profile id opens a nameless place)
+MAPS = "https://www.google.com/maps?cid=517672390299109371"
 
 if os.path.exists(OUT):
     shutil.rmtree(OUT)
@@ -334,7 +337,7 @@ STORE_LD = json.dumps({"@context": "https://schema.org", "@type": ["Store", "Com
     "address": {"@type": "PostalAddress", "addressCountry": "JO"},
     "areaServed": {"@type": "Country", "name": "Jordan"}, "currenciesAccepted": "JOD", "paymentAccepted": "Cash on delivery",
     "knowsAbout": ["used laptops", "new laptops", "gaming laptops", "business laptops", "Windows licenses", "Microsoft Office licenses", "laptop repair"],
-    "sameAs": ["https://www.instagram.com/rootcomputers/", "https://maps.google.com/?cid=13142959769482303562"],
+    "sameAs": ["https://www.instagram.com/rootcomputers/", "https://www.facebook.com/p/RootComputers-61565581462215/", MAPS],
     "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "JO",
                                 "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted", "url": BASE + "/warranty"}}, ensure_ascii=False)
 SITE_LD = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/",
@@ -400,6 +403,7 @@ body{padding-bottom:30px}
 .foot .seclinks{justify-content:flex-start;gap:4px 18px;margin-bottom:14px;font-size:14.5px}
 .foot .seclinks a{color:var(--ink);text-decoration:none;padding-block:6px}
 .foot .seclinks a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot .glinks a{color:var(--muted)}
 @media (max-width:520px){.ibtn.solid .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 '''
@@ -436,7 +440,11 @@ FIELD_JS = '''
 
 def sec_links(pre):
     links = [(CSLUG["laptop"], "لابتوبات", "Laptops"), (USED_SLUG, "لابتوبات مستعملة", "Used laptops")] + [(CSLUG[c], a, e) for c, a, e, _, _ in SECTIONS if c != "laptop"]
-    return '<nav class="wrap seclinks" aria-label="Sections">' + "".join(f'<a href="{pre}{sl}.html">{bi(E(a), E(e))}</a>' for sl, a, e in links) + "</nav>"
+    return '<nav class="wrap seclinks" aria-label="Sections">' + "".join(f'<a href="{pre}{sl}.html">{bi(E(a), E(e))}</a>' for sl, a, e in links) + "</nav>" + guide_links(pre)
+
+
+def guide_links(pre):
+    return '<nav class="wrap seclinks glinks" aria-label="Guides">' + "".join(f'<a href="{pre}{s}.html">{bi(*guides.NAMES[s])}</a>' for s in guides.SLUGS) + "</nav>"
 
 
 def shell(*, pre, title, desc, canonical, og_image, og_type, ld, css, main, where):
@@ -530,6 +538,7 @@ html[dir="ltr"] .pprice{justify-content:flex-start}
 .perk svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--head);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .trust{list-style:none;margin:0;padding:0;display:grid;gap:6px;color:var(--muted);font-size:14.5px}
 .trust li{display:flex;gap:10px;align-items:baseline}
+.trust a.tl{color:var(--head)}
 .trust li::before{content:">_";font-family:var(--f-lat);color:var(--cyan-ink);direction:ltr;flex:none}
 .sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:10px 0 16px}
 .sh h2{margin:0;font-weight:600;font-size:clamp(24px,3vw,32px)}
@@ -670,7 +679,7 @@ def product_page(p, others):
       {f'<div class="perks">{perks}</div>' if perks else ''}
       <ul class="trust">
         <li>{TRUST_LICENSE if p["category"] == "license" else TRUST_DELIVERY}</li>
-        <li>{bi("بدك مواصفات ثانية؟ منوفرلك أي جهاز بالطلب", "Need different specs? We source any device to order")}</li>
+        {f'<li><a class="tl" href="../used-laptop-checklist.html">{bi("شو تفحص لما يوصلك الجهاز؟", "What to check when it arrives")}</a></li>' if used_lap and not sold else ""}<li>{bi("بدك مواصفات ثانية؟ منوفرلك أي جهاز بالطلب", "Need different specs? We source any device to order")}</li>
       </ul>
     </div>
   </div>
@@ -723,6 +732,15 @@ html[lang="en"] .chead h1{font-family:var(--f-lat);font-weight:500;text-transfor
 .askbox{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:26px 0 0;padding:22px 24px;border-radius:20px;border:1px dashed var(--line-2);background:var(--w4)}
 .askbox p{margin:0;font-weight:500}
 .askbox a{color:var(--head);font-weight:600}
+.gstrip{margin-top:54px}
+.gstrip h2{margin:0 0 14px;font-weight:600;font-size:clamp(24px,3vw,32px)}
+html[lang="en"] .gstrip h2{font-family:var(--f-lat);font-weight:500;text-transform:uppercase}
+.gstrip nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gstrip a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:16px;background:var(--w7);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.5}
+.gstrip a::after{content:"←";color:var(--cyan-ink);font-family:var(--f-lat);flex:none}
+html[lang="en"] .gstrip a::after{content:"→"}
+.gstrip a:hover{border-color:var(--head)}
+@media (max-width:760px){.gstrip nav{grid-template-columns:1fr}}
 .faqsec{margin-top:54px}
 .faqsec h2{margin:0 0 16px;font-weight:600;font-size:clamp(24px,3vw,32px)}
 html[lang="en"] .faqsec h2{font-family:var(--f-lat);font-weight:500;text-transform:uppercase}
@@ -744,6 +762,15 @@ def faq_ld(faq):
 
 
 NAV = [(CSLUG["laptop"], "لابتوبات", "Laptops"), (USED_SLUG, "لابتوبات مستعملة", "Used laptops")] + [(CSLUG[c], a, e) for c, a, e, _, _ in SECTIONS if c != "laptop"]
+
+
+def guide_strip(cid):
+    """Links from the laptop sections to the guides that answer what people ask there."""
+    want = {"laptop": guides.SLUGS[:3], "used": ["used-laptop-checklist", "student-laptops", "how-to-buy"]}.get(cid)
+    if not want:
+        return ""
+    return (f'<div class="gstrip"><h2>{bi("محتار شو تختار؟", "Not sure which to choose?")}</h2><nav aria-label="Guides">'
+            + "".join(f'<a href="{s}.html">{bi(*guides.NAMES[s])}</a>' for s in want) + "</nav></div>\n  ")
 
 
 def cat_page(cid):
@@ -771,7 +798,7 @@ def cat_page(cid):
   <div class="chead"><div><span class="k">{E(kick)}</span><h1>{bi(E(ar), E(en))}</h1><p>{bi(E(dar), E(den))}</p></div>{count}</div>
   {grid}
   <div class="askbox"><p>{bi("ما لقيت اللي بدك ياه؟ قلنا شو بدك ومنوفره لك.", "Can't find what you need? Tell us and we'll source it.")}</p><a href="index.html#request">{bi("اطلب جهازك ←", "Request a device →")}</a></div>
-  {faq_block(pg["faq"])}'''
+  {guide_strip(cid)}{faq_block(pg["faq"])}'''
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": ar, "description": dar, "url": f"{BASE}/{slug}",
           "isPartOf": {"@type": "WebSite", "name": "Root Computers", "url": BASE + "/"}}
     if cid != "repair":
@@ -783,6 +810,14 @@ def cat_page(cid):
 for sec in SECTIONS:
     open(os.path.join(OUT, CSLUG[sec[0]] + ".html"), "w", encoding="utf-8").write(cat_page(sec[0]))
 open(os.path.join(OUT, USED_SLUG + ".html"), "w", encoding="utf-8").write(cat_page("used"))
+
+# ---------- buying guides (guides.py) ----------
+from types import SimpleNamespace
+for _slug, _title, _desc, _ld, _main in guides.build(SimpleNamespace(
+        bi=bi, E=E, jd=_jd, rng=_range, visible=visible, USED=USED, COND=COND, BASE=BASE, today=today, has_gpu=has_gpu,
+        faq_block=faq_block, faq_ld=faq_ld, wa_link=wa_link, WA_USE=WA_USE, Q_PAY=Q_PAY, Q_INBOX=Q_INBOX)):
+    open(os.path.join(OUT, _slug + ".html"), "w", encoding="utf-8").write(shell(pre="", title=_title, desc=_desc, canonical=f"{BASE}/{_slug}",
+        og_image=f"{BASE}/img/og-image.jpg", og_type="article", ld=_ld, css=CCSS + guides.CSS, main=_main, where=f"guide_{_slug}"))
 
 # ---------- sold devices: the record of everything sold ----------
 _sold = sorted([p for p in visible if p.get("status") == "sold"], key=home_sort)
@@ -912,7 +947,6 @@ FB = sorted(f for f in os.listdir(os.path.join(HERE, "img", "feedback")) if f.en
 shots = "".join(f'<a class="shot" href="img/feedback/{f}" target="_blank" rel="noopener"><img src="img/feedback/{f}" alt="رسالة زبون {i} - Customer message {i}" loading="lazy"></a>' for i, f in enumerate(FB, 1))
 GREV = json.load(open(os.path.join(HERE, "google_reviews.json"), encoding="utf-8"))
 grev = "".join(f'<figure class="gr"><span class="st" aria-label="5/5">★★★★★</span><p dir="auto">{html.escape(r["text"])}</p><figcaption class="who"><b dir="auto">{html.escape(r["name"])}</b>{(" · " + html.escape(r["badge"])) if r.get("badge") else ""}<span class="g">Google</span></figcaption></figure>' for r in GREV)
-MAPS = "https://maps.google.com/?cid=13142959769482303562"
 fmain = f'''  <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">{bi("الرئيسية", "Home")}</a></nav>
   <div class="fbhead"><span class="k">Feedback</span><h1>{bi("آراء زبائن Root", "Root customer feedback")}</h1><p>{bi("تقييمات زبائننا على Google، ورسائل حقيقية وصلتنا منهم على انستغرام بعد ما استلموا أجهزتهم.", "Our customers' Google reviews, and real messages they sent us on Instagram after receiving their devices.")}</p></div>
   <div class="fbsec"><h2>{bi("تقييماتنا على Google", "Our Google reviews")}</h2><a href="{MAPS}" target="_blank" rel="noopener">{bi("شوف كل التقييمات على Google", "See all reviews on Google")}</a></div>
@@ -941,9 +975,17 @@ for p in visible:
     fp = hashlib.sha1(json.dumps(p, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
     if lm.get(p["slug"], {}).get("fp") != fp:
         lm[p["slug"]] = {"fp": fp, "date": today}
-lm = {k: v for k, v in lm.items() if any(p["slug"] == k for p in visible)}
+_static = ["index", "warranty", "privacy", "feedback", "sold", USED_SLUG] + [CSLUG[c[0]] for c in SECTIONS] + guides.SLUGS
+for _n in _static:  # section and text pages: the same idea, on the page's own text without the day-dependent bits
+    _h = open(os.path.join(OUT, _n + ".html"), encoding="utf-8").read()
+    _h = _h[_h.index("<main"):_h.index("</main>")]
+    _h = re.sub(r'<span class="tag[^>]*>.*?</span>|<p class="upd">.*?</p>', "", _h)
+    _fp = hashlib.sha1(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", _h)).encode("utf-8")).hexdigest()[:16]
+    if lm.get("page:" + _n, {}).get("fp") != _fp:
+        lm["page:" + _n] = {"fp": _fp, "date": today}
+lm = {k: v for k, v in lm.items() if (k[5:] in _static if k.startswith("page:") else any(p["slug"] == k for p in visible))}
 open(LM_PATH, "w", encoding="utf-8").write(json.dumps(lm, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
-urls = [(BASE + "/", today), (f"{BASE}/warranty", today), (f"{BASE}/privacy", today), (f"{BASE}/feedback", today), (f"{BASE}/sold", today)] + [(f"{BASE}/{CSLUG[c[0]]}", today) for c in SECTIONS] + [(f"{BASE}/{USED_SLUG}", today)] + [(f"{BASE}/p/{p['slug']}", lm[p["slug"]]["date"]) for p in visible]
+urls = [(BASE + "/" + ("" if n == "index" else n), lm["page:" + n]["date"]) for n in _static] + [(f"{BASE}/p/{p['slug']}", lm[p["slug"]]["date"]) for p in visible]
 SM_IMG = {BASE + "/": [BASE + "/img/logo.png", BASE + "/img/og-image.jpg"]}
 SM_IMG.update({f"{BASE}/p/{p['slug']}": [f"{BASE}/{p['image']}"] for p in visible if p.get("image")})
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + \
@@ -959,6 +1001,12 @@ def _llm_line(p):
     note = p.get("condition_note_en") or ""
     old = f" (was {p['old_price']} JD)" if p.get("old_price") else ""
     return f"- [{p['name']}]({BASE}/p/{p['slug']}): {p['price']} JD{old}, {c}{', ' + note if note else ''}. " + ", ".join(v for k, v in p.get("specs", [])[:4])
+GUIDE_LLM = {
+    "student-laptops": "which specs each university major needs in Jordan, and laptops in stock by budget (up to 400, 600 and 850 JD).",
+    "programming-engineering-laptops": "official RAM and graphics requirements of AutoCAD, Revit, SOLIDWORKS and Android Studio, and laptops in stock that fit.",
+    "used-laptop-checklist": "9 checks before paying for a used laptop, with the Windows commands for battery, storage and activation.",
+    "how-to-buy": "how ordering, delivery across Jordan, payment after inspection and the warranty work at Root.",
+}
 _avail = [p for p in sorted(visible, key=home_sort) if p.get("status") != "sold"]
 _ll = [f"# Root Computers (روت)\n",
        "> Root (rootjo.com) is an online computer store in Jordan. It sells new laptops (in box, with the maker's or supplier's warranty) and used laptops in excellent condition (2-month warranty), plus desktops, monitors, headsets and accessories, and genuine Windows and Microsoft Office licenses, and offers repair and upgrades. Delivery covers all of Jordan (3 JD in Amman, 5 JD elsewhere) and customers pay on delivery after checking the device. Most Windows laptops come with genuine Windows 11 Pro and Microsoft Office Pro Plus and a free bag and wireless mouse (each product page lists what is included).\n",
@@ -976,16 +1024,24 @@ _ll = [f"# Root Computers (روت)\n",
        "- Ordering: choose a device on the site and order on WhatsApp, or request any model and Root sources it.\n",
        "## Sections\n"] + [f"- [{s[2]}]({BASE}/{CSLUG[s[0]]}): {s[4]}" for s in SECTIONS] + \
       [f"- [Used laptops]({BASE}/{USED_SLUG}): {PAGES['used']['intro'][1]}"] + \
+      ["", "## Buying guides\n"] + [f"- [{guides.NAMES[s][1]}]({BASE}/{s}): {GUIDE_LLM[s]}" for s in guides.SLUGS] + \
       ["", f"## Devices in stock (updated {today}, prices in Jordanian dinars)\n"] + [_llm_line(p) for p in _avail]
 open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write("\n".join(_ll) + "\n")
 open(os.path.join(OUT, "CNAME"), "w").write("rootjo.com\n")
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
+# IndexNow: tells Bing and the other engines that share it which pages changed, a few minutes after each publish.
+# The key file proves the site is ours; the workflow runs on GitHub after every push to main.
+if cfg.get("indexnow_key"):
+    open(os.path.join(OUT, cfg["indexnow_key"] + ".txt"), "w").write(cfg["indexnow_key"])
+    os.makedirs(os.path.join(OUT, ".github", "workflows"))
+    for _n in ("indexnow.yml", "indexnow.py"):
+        shutil.copy(os.path.join(HERE, "indexnow", _n), os.path.join(OUT, ".github", "workflows" if _n.endswith("yml") else "", _n))
 
 # Live build: internal links point at the clean URLs (/p/slug, /laptops) that the canonical tags and the
 # sitemap use, so Google sees one URL per page. Set PREVIEW=1 for the claude.ai preview, which needs .html links.
 if not os.environ.get("PREVIEW"):
     import re as _re, glob as _glob
-    _PAGES = r"(?:p/[a-z0-9-]+|laptops|used-laptops|desktops|monitors|accessories|licenses|repair|warranty|privacy|feedback|sold|index)"
+    _PAGES = r"(?:p/[a-z0-9-]+|laptops|used-laptops|desktops|monitors|accessories|licenses|repair|warranty|privacy|feedback|sold|index|" + "|".join(guides.SLUGS) + ")"
     def _clean(m):
         path, frag = m.group(2), m.group(3) or ""
         path = "" if path == "index" else path
