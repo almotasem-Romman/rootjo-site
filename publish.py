@@ -21,7 +21,7 @@ def call(method, path, **params):
     if method == "GET":
         req = urllib.request.Request(url + "?" + data.decode())
     else:
-        req = urllib.request.Request(url, data=data, method="POST")
+        req = urllib.request.Request(url, data=data, method=method)
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.loads(r.read())
@@ -74,11 +74,38 @@ def fb_story(page, image_url):
     return {"id": r.get("post_id", photo), "permalink": f"https://www.facebook.com/stories/{page['id']}"}
 
 
+def remove(page):
+    """post.json "status": "delete" -> take down what published.json lists (only after the owner confirmed it). "must_contain" guards against a wrong id."""
+    bad = []
+    for f in sorted(glob.glob("posts/*/post.json")):
+        d = os.path.dirname(f); post = json.load(open(f, encoding="utf-8")); pj = os.path.join(d, "published.json")
+        if post.get("status") != "delete" or not os.path.exists(pj):
+            continue
+        out = json.load(open(pj, encoding="utf-8")); dj = os.path.join(d, "deleted.json")
+        gone = json.load(open(dj, encoding="utf-8")) if os.path.exists(dj) else {}
+        for t in ("instagram", "facebook", "instagram_story", "facebook_story"):
+            if t not in out or t in gone:
+                continue
+            tok = {"access_token": page["access_token"]} if t.startswith("facebook") else {}
+            try:
+                if t in ("instagram", "facebook"):
+                    k = "caption" if t == "instagram" else "message"
+                    if post["must_contain"] not in call("GET", out[t]["id"], fields=k, **tok).get(k, ""):
+                        raise SystemExit("the live post is not the expected one, left alone")
+                print(f"  {d} {t}:", call("DELETE", out[t]["id"], **tok))
+                gone[t] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                json.dump(gone, open(dj, "w", encoding="utf-8"), indent=1)
+            except SystemExit as e:
+                bad.append(f"{d} on {t}: {e}"); print("  NOT DELETED", bad[-1])
+    return bad
+
+
 def main():
     if not TOKEN:
         raise SystemExit("META_TOKEN secret is missing. Add it in GitHub: Settings > Secrets and variables > Actions.")
     page, ig = accounts()
     print(f"Token OK. Facebook Page: {page['name']} ({page['id']}) | Instagram: @{ig.get('username')} ({ig['id']})")
+    bad = remove(page)
     todo = []
     for f in sorted(glob.glob("posts/*/post.json")):
         d = os.path.dirname(f)
@@ -92,6 +119,8 @@ def main():
             todo.append((d, post, left, done))
     if not todo:
         print("No approved posts waiting. Nothing published.")
+        if bad:
+            raise SystemExit("Not deleted: " + " | ".join(bad))
         return
     failed = []
     for d, post, left, out in todo:
