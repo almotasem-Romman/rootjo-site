@@ -101,10 +101,19 @@ def remove(page):
                         raise SystemExit("the story is not in the Page's list (ended, or already deleted)")
                 for n, i in enumerate(ids):
                     try:
-                        print(f"  {d} {t}:", call("DELETE", i, **tok)); break
+                        r = call("DELETE", i, **tok); print(f"  {d} {t} {i}:", r)
+                        if not r.get("success"):
+                            raise SystemExit("the network answered success: false")
+                        break
                     except SystemExit:
                         if n == len(ids) - 1:
                             raise
+                if t != "facebook_story":
+                    try:
+                        call("GET", out[t]["id"], fields="id", **tok); still = True
+                    except SystemExit:
+                        still = False
+                    print("  still there:", still)
                 gone[t] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
                 json.dump(gone, open(dj, "w", encoding="utf-8"), indent=1)
             except SystemExit as e:
