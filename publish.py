@@ -2,7 +2,7 @@
 
 posts/<id>/post.json : {"status": "approved", "caption": "...", "image": "image.jpg", "targets": ["instagram", "facebook"]}
 posts/<id>/image.jpg : JPEG, 1080x1440 (3:4) or 1080x1350 (4:5)
-The targets "instagram_story" and "facebook_story" use the same image.jpg: one size for everything (stories last 24 hours, no caption or link)
+The targets "instagram_story" and "facebook_story" use story.jpg: the same ad, whole, on a 1080x1920 canvas (stories last 24 hours, no caption or link)
 After publishing, posts/<id>/published.json is written with the post ids and links.
 A push with no approved posts only checks that the token works and prints the connected accounts.
 """
@@ -79,11 +79,12 @@ def remove(page):
     bad = []
     for f in sorted(glob.glob("posts/*/post.json")):
         d = os.path.dirname(f); post = json.load(open(f, encoding="utf-8")); pj = os.path.join(d, "published.json")
-        if post.get("status") != "delete" or not os.path.exists(pj):
+        want = ("instagram", "facebook", "instagram_story", "facebook_story") if post.get("status") == "delete" else post.get("remove", [])
+        if not want or not os.path.exists(pj):
             continue
         out = json.load(open(pj, encoding="utf-8")); dj = os.path.join(d, "deleted.json")
         gone = json.load(open(dj, encoding="utf-8")) if os.path.exists(dj) else {}
-        for t in ("instagram", "facebook", "instagram_story", "facebook_story"):
+        for t in want:
             if t not in out or t in gone:
                 continue
             tok = {"access_token": page["access_token"]} if t.startswith("facebook") else {}
@@ -146,7 +147,7 @@ def main():
     failed = []
     for d, post, left, out in todo:
         url = f"{RAW}/{d}/{post.get('image', 'image.jpg')}"
-        story = f"{RAW}/{d}/{post.get('image', 'image.jpg')}"
+        story = f"{RAW}/{d}/{'story.jpg' if os.path.exists(os.path.join(d, 'story.jpg')) else post.get('image', 'image.jpg')}"
         print(f"Publishing {d} -> {left}")
         for t in left:
             try:
