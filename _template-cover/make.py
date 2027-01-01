@@ -73,15 +73,6 @@ badge = f'<div class="brand" style="{"zoom:1.35" if none else "background:" + D[
 
 # light glass touches, the owner's choice of 2026-12-30 (same feel as rootjo.com): lit edge on the price bar, a thin glass
 # panel around the specs, faint code signs beside the device. Signs that would touch the device are dropped here, text is checked in the page.
-# data.json "touch": [x, y] = a small tap icon whose fingertip is at that point of the ad (touchscreen laptops; owner's choice 2027-01-01, not a badge and not a photo of a hand)
-def touch(tx, ty, size=165):
-    k = size / 200; rays = ''.join(f'<path d="M80 {73-27}V{73-44}" transform="rotate({r} 80 73)"/>' for r in (-100, -50, 0, 50, 100))
-    return (f'<svg class="abs" style="left:{tx-80*k:.1f}px;top:{ty-62*k:.1f}px;width:{size}px;height:{size*1.1:.0f}px;overflow:visible;filter:drop-shadow(0 5px 9px rgba(10,18,38,.45))" viewBox="0 0 200 220" fill="none" stroke-linecap="round" stroke-linejoin="round">'
-            f'<g transform="rotate(-14 80 62)"><g stroke="#fff" stroke-width="15">{rays}</g><g stroke="#1ABDCC" stroke-width="8">{rays}</g>'
-            '<path d="M67 142V73a13 13 0 0 1 26 0v34a13 13 0 0 1 26 5a13 13 0 0 1 26 6a12 12 0 0 1 24 6v32c0 28-19 46-46 46h-12c-18 0-31-8-41-22l-25-35c-8-12 7-25 18-15z" fill="#fff" stroke="#fff" stroke-width="19"/>'
-            '<path d="M67 142V73a13 13 0 0 1 26 0v34a13 13 0 0 1 26 5a13 13 0 0 1 26 6a12 12 0 0 1 24 6v32c0 28-19 46-46 46h-12c-18 0-31-8-41-22l-25-35c-8-12 7-25 18-15z" fill="#fff" stroke="#1A2C50" stroke-width="10"/>'
-            '<path d="M67 130v26M93 107v22M119 112v20M145 118v16" stroke="#1A2C50" stroke-width="10"/></g></svg>')
-if D.get('touch'): dev += touch(*D['touch'])
 def signs():
     a = Image.open(os.path.join(B, 'laptop_lit.png')).convert('RGBA').getchannel('A').point(lambda q: 255 if q > 20 else 0); out = []
     for q, sx, sy, z in [('>_',70,300,46),('1',120,445,36),('#',52,560,40),(';',66,760,44),('{ }',960,250,44),('0',1010,430,38),('&lt;/&gt;',935,610,42),('$',985,780,40),
