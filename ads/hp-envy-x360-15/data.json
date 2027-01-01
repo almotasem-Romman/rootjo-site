@@ -1,0 +1,53 @@
+{
+ "line": "ENVY 2-in-1",
+ "cover": "x360",
+ "name": "HP ENVY x360 15.6\" 2-in-1",
+ "big": [
+  {
+   "v": "Ryzen™ 5",
+   "u": "",
+   "s": "5625U · up to 4.3GHz"
+  },
+  {
+   "v": "8",
+   "u": "GB",
+   "s": "DDR4 RAM"
+  },
+  {
+   "v": "256",
+   "u": "GB",
+   "s": "NVMe SSD"
+  }
+ ],
+ "more": [
+  "15.6\" FHD Touch",
+  "360° Hinge",
+  "Fingerprint"
+ ],
+ "cond": "مستعمل بالكرتونة",
+ "war": "كفالة شهرين",
+ "price": "359",
+ "old": "389",
+ "specs": [
+  "AMD Ryzen™ 5 5625U (up to 4.3GHz)",
+  "8GB DDR4 RAM",
+  "256GB NVMe M.2 SSD",
+  "15.6\" FHD IPS Touch Screen, 360° Hinge",
+  "AMD Radeon™ Graphics",
+  "Fingerprint Reader",
+  "Bang & Olufsen Audio"
+ ],
+ "perks": [
+  "Windows 11 Pro",
+  "Office Pro Plus"
+ ],
+ "gift": "شنطة + ماوس لاسلكي",
+ "tags": [
+  "#HP",
+  "#ENVY",
+  "#x360",
+  "#لابتوبات_الأردن"
+ ],
+ "brand": "<span style=\"font:800 26px/1 Poppins;letter-spacing:.02em\">HP</span>",
+ "brand_bg": "#0096D6"
+}
