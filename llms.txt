@@ -29,6 +29,13 @@
 - [Repair & setup](https://rootjo.com/repair): Diagnosis, repair, upgrades and setup for your device, with the cost quoted before any work.
 - [Used laptops](https://rootjo.com/used-laptops): Used laptops in excellent condition from Dell, HP, Lenovo and others, with the warranty written on each one. We deliver across Jordan, and you pay after checking the device.
 
+## Buying guides
+
+- [Student laptops by budget](https://rootjo.com/student-laptops): which specs each university major needs in Jordan, and laptops in stock by budget (up to 400, 600 and 850 JD).
+- [Laptops for programming and engineering](https://rootjo.com/programming-engineering-laptops): official RAM and graphics requirements of AutoCAD, Revit, SOLIDWORKS and Android Studio, and laptops in stock that fit.
+- [How to check a used laptop](https://rootjo.com/used-laptop-checklist): 9 checks before paying for a used laptop, with the Windows commands for battery, storage and activation.
+- [How to buy from Root](https://rootjo.com/how-to-buy): how ordering, delivery across Jordan, payment after inspection and the warranty work at Root.
+
 ## Devices in stock (updated 2027-01-01, prices in Jordanian dinars)
 
 - [HP 200 G2i 16"](https://rootjo.com/p/hp-200-g2i-16): 434 JD (was 464 JD), New in box, 1-year warranty. Intel Core 3 100U, up to 4.7GHz, 6 cores / 8 threads, 8GB DDR5-5200, 2 slots, 512GB PCIe Gen4 NVMe SSD, 16" FHD+ (1920 x 1200) IPS, 300 nits, anti-glare
