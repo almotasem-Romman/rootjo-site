@@ -2,7 +2,7 @@
 
 posts/<id>/post.json : {"status": "approved", "caption": "...", "image": "image.jpg", "targets": ["instagram", "facebook"]}
 posts/<id>/image.jpg : JPEG, 1080x1440 (3:4) or 1080x1350 (4:5)
-posts/<id>/story.jpg : JPEG, 1080x1920, for the targets "instagram_story" and "facebook_story" (stories last 24 hours, no caption or link)
+The targets "instagram_story" and "facebook_story" use the same image.jpg: one size for everything (stories last 24 hours, no caption or link)
 After publishing, posts/<id>/published.json is written with the post ids and links.
 A push with no approved posts only checks that the token works and prints the connected accounts.
 """
@@ -92,7 +92,19 @@ def remove(page):
                     k = "caption" if t == "instagram" else "message"
                     if post["must_contain"] not in call("GET", out[t]["id"], fields=k, **tok).get(k, ""):
                         raise SystemExit("the live post is not the expected one, left alone")
-                print(f"  {d} {t}:", call("DELETE", out[t]["id"], **tok))
+                ids = [out[t]["id"]]
+                if t == "facebook_story":   # a Page story is deleted by its post or photo id, as the Page's own story list gives them
+                    st = [x for x in call("GET", f"{page['id']}/stories", fields="post_id,media_id,status,url", **tok).get("data", []) if str(x.get("post_id", "")).split("_")[-1] == out[t]["id"]]
+                    print("  story on the Page:", st)
+                    ids = [i for x in st for i in (f"{page['id']}_{out[t]['id']}", x.get("media_id")) if i]
+                    if not st:
+                        raise SystemExit("the story is not in the Page's list (ended, or already deleted)")
+                for n, i in enumerate(ids):
+                    try:
+                        print(f"  {d} {t}:", call("DELETE", i, **tok)); break
+                    except SystemExit:
+                        if n == len(ids) - 1:
+                            raise
                 gone[t] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
                 json.dump(gone, open(dj, "w", encoding="utf-8"), indent=1)
             except SystemExit as e:
@@ -125,7 +137,7 @@ def main():
     failed = []
     for d, post, left, out in todo:
         url = f"{RAW}/{d}/{post.get('image', 'image.jpg')}"
-        story = f"{RAW}/{d}/{post.get('story', 'story.jpg')}"
+        story = f"{RAW}/{d}/{post.get('image', 'image.jpg')}"
         print(f"Publishing {d} -> {left}")
         for t in left:
             try:
