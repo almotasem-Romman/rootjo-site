@@ -451,6 +451,18 @@ footer .lat{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
   .stats{gap:22px}
 }
 @media (max-width:384px){.fsel select{font-size:12.5px;padding-inline:9px 17px}.fsel span{inset-inline-start:9px}.fsel::after{inset-inline-end:7px;width:5px;height:5px}}
+/* ---------- light touches, January 2027: two-tone headings, one soft glow, closing band ---------- */
+h2 em{font-style:normal;color:var(--cyan-ink)}
+#request{overflow-x:clip}
+#request .wrap{position:relative;isolation:isolate}
+#request .wrap::before{content:"";position:absolute;inset:70px -40px -46px;z-index:-1;pointer-events:none;filter:blur(38px);
+  background:radial-gradient(42% 52% at 12% 34%,rgba(40,205,228,.40),rgba(40,205,228,0) 72%),radial-gradient(40% 50% at 90% 76%,rgba(70,110,220,.26),rgba(70,110,220,0) 72%)}
+html[data-theme="dark"] #request .wrap::before{opacity:.62}
+.ctband{padding:34px;border-radius:28px;border:1px solid var(--edge);background:radial-gradient(60% 120% at 100% 0,rgba(40,205,228,.22),rgba(40,205,228,0) 70%),radial-gradient(50% 110% at 0 100%,rgba(70,110,220,.13),rgba(70,110,220,0) 70%),var(--w70)}
+@media (max-width:700px){
+  #request .wrap::before{inset:90px -10px -30px}
+  .ctband{padding:22px 16px}
+}
 @media (max-width:340px){.tb-row.f{gap:5px;grid-template-columns:1.6fr .9fr 1fr}.fsel select{font-size:11.5px;padding-inline:7px 14px}.fsel span{inset-inline-start:7px;font-size:10.5px}.fsel::after{inset-inline-end:5px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -527,7 +539,7 @@ __CUR_CSS__
 
   <section id="shop">
     <div class="wrap">
-      <div class="shd"><div><span class="k">Shop</span><h2 data-i18n="s_h">كل الأجهزة المتوفرة</h2><p data-i18n="s_p">ابحث بالاسم أو المواصفات، وفلتر حسب القسم والحالة والتوفر، ورتّب حسب السعر.</p></div></div>
+      <div class="shd"><div><span class="k">Shop</span><h2 data-i18n="s_h">كل الأجهزة <em>المتوفرة</em></h2><p data-i18n="s_p">ابحث بالاسم أو المواصفات، وفلتر حسب القسم والحالة والتوفر، ورتّب حسب السعر.</p></div></div>
       <div class="tb" id="tb">
         <div class="tb-row">
           <label class="sbox" for="q2"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
@@ -548,7 +560,7 @@ __CUR_CSS__
   <section id="reviews" class="fbsec">
     <div class="wrap">
       <a class="fbband" href="feedback.html">
-        <div class="fbtxt"><span class="k">Feedback</span><h2 data-i18n="rv_h">آراء زبائن Root</h2><p data-i18n="rv_p">رسائل حقيقية وصلتنا على انستغرام بعد التسليم.</p><span class="btn pri fbgo"><span data-i18n="rv_go">شوف كل الآراء</span> <bdi class="lat">(9)</bdi></span></div>
+        <div class="fbtxt"><span class="k">Feedback</span><h2 data-i18n="rv_h">آراء <em>زبائن Root</em></h2><p data-i18n="rv_p">رسائل حقيقية وصلتنا على انستغرام بعد التسليم.</p><span class="btn pri fbgo"><span data-i18n="rv_go">شوف كل الآراء</span> <bdi class="lat">(9)</bdi></span></div>
         <div class="fbstack" aria-hidden="true"><img src="img/feedback/fb-02.webp" alt="" loading="lazy"><img src="img/feedback/fb-06.webp" alt="" loading="lazy"><img src="img/feedback/fb-04.webp" alt="" loading="lazy"></div>
       </a>
     </div>
@@ -556,7 +568,7 @@ __CUR_CSS__
 
   <section id="how">
     <div class="wrap">
-      <div class="shd"><div><span class="k">How to buy</span><h2 data-i18n="h_h">أربع خطوات، وبتدفع بالآخر</h2></div></div>
+      <div class="shd"><div><span class="k">How to buy</span><h2 data-i18n="h_h">أربع خطوات، <em>وبتدفع بالآخر</em></h2></div></div>
       <div class="steps">
         <div class="step"><span class="n">01</span><h3 data-i18n="st1h">اختار الجهاز</h3><p data-i18n="st1p">من المتجر، أو اطلب جهاز مش موجود ومنوفره لك.</p></div>
         <div class="step"><span class="n">02</span><h3 data-i18n="st2h">اطلبه على واتساب</h3><p data-i18n="st2p">الرسالة بتطلع جاهزة باسم الجهاز وسعره، بس اضغط إرسال.</p></div>
@@ -569,7 +581,7 @@ __CUR_CSS__
 
   <section id="repair">
     <div class="wrap">
-      <div class="shd"><div><span class="k">Repair &amp; setup</span><h2 data-i18n="rp_h">الصيانة والتجهيز</h2><p data-i18n="rp_p">فحص وإصلاح وترقية وتهيئة لجهازك، ومنعطيك التكلفة قبل أي شغل.</p></div><a class="btn sec" href="repair.html" data-i18n="rp_all">صفحة الصيانة</a></div>
+      <div class="shd"><div><span class="k">Repair &amp; setup</span><h2 data-i18n="rp_h">الصيانة <em>والتجهيز</em></h2><p data-i18n="rp_p">فحص وإصلاح وترقية وتهيئة لجهازك، ومنعطيك التكلفة قبل أي شغل.</p></div><a class="btn sec" href="repair.html" data-i18n="rp_all">صفحة الصيانة</a></div>
       <div class="svcs">
         <article class="svc"><code>$ diagnose --quote-first</code><h3 data-i18n="rp1h">فحص وتشخيص</h3><p data-i18n="rp1p">نفحص الجهاز ونحدد المشكلة ونعطيك التكلفة قبل أي إصلاح.</p><a class="svc-go" target="_blank" rel="noopener" href="#repair" data-product="repair" data-msg-ar="مرحباً Root، بدي أفحص جهازي. المشكلة: " data-msg-en="Hi Root, I&#x27;d like my device checked. The problem: "><svg viewBox="0 0 24 24"><use href="#wa-i"/></svg><span data-i18n="rp_btn">احجز على واتساب</span></a></article>
         <article class="svc"><code>$ install --windows --office</code><h3 data-i18n="rp2h">تثبيت ويندوز وأوفيس</h3><p data-i18n="rp2p">تثبيت نظام نظيف مع تفعيل أصلي وتعريفات كاملة.</p><a class="svc-go" target="_blank" rel="noopener" href="#repair" data-product="repair" data-msg-ar="مرحباً Root، بدي تثبيت ويندوز وأوفيس على جهازي. " data-msg-en="Hi Root, I&#x27;d like Windows and Office installed on my device. "><svg viewBox="0 0 24 24"><use href="#wa-i"/></svg><span data-i18n="rp_btn">احجز على واتساب</span></a></article>
@@ -581,7 +593,7 @@ __CUR_CSS__
 
   <section id="request">
     <div class="wrap">
-      <div class="shd"><div><span class="k">Request a device</span><h2 data-i18n="r_h">ما لقيت جهازك؟ منوفره لك</h2><p data-i18n="r_p">اختار اللي بدك ياه، وبتطلع لك رسالة واتساب مرتبة. منرد عليك بالخيارات والأسعار.</p></div></div>
+      <div class="shd"><div><span class="k">Request a device</span><h2 data-i18n="r_h">ما لقيت جهازك؟ <em>منوفره لك</em></h2><p data-i18n="r_p">اختار اللي بدك ياه، وبتطلع لك رسالة واتساب مرتبة. منرد عليك بالخيارات والأسعار.</p></div></div>
       <form class="req" id="reqForm" novalidate>
         <fieldset><legend>Type<span data-i18n="r_t">النوع</span></legend><div class="picks">
           <label class="pick"><input type="radio" name="rq-type" value="laptop" data-ar="لابتوب" data-en="Laptop" checked><span data-i18n="r_t1">لابتوب</span></label>
@@ -619,10 +631,10 @@ __CUR_CSS__
   <section id="why">
     <div class="wrap">
       <div class="about-r">
-        <div><span class="k">About Root</span><h2 data-i18n="ab_h">مين Root؟</h2></div>
+        <div><span class="k">About Root</span><h2 data-i18n="ab_h">مين <em>Root؟</em></h2></div>
         <p data-i18n="ab_p">Root متجر إلكتروني هدفه توفير أفضل الخدمات والأجهزة بأفضل قيمة مقابل السعر، مع تعامل مرن ومصداقية عالية جداً، تحت إدارة المهندس المعتصم بالله رمّان.</p>
       </div>
-      <div class="shd"><div><span class="k">Why Root</span><h2 data-i18n="w_h">متجر مبني على الوضوح</h2></div></div>
+      <div class="shd"><div><span class="k">Why Root</span><h2 data-i18n="w_h">متجر مبني <em>على الوضوح</em></h2></div></div>
       <div class="why">
         <article><code>$ pay --on-delivery</code><h3 data-i18n="w1h">الدفع عند الاستلام</h3><p data-i18n="w1p">ما بتدفع إلا بعد ما تستلم الجهاز وتفحصه.</p></article>
         <article><code>$ warranty --listed</code><h3 data-i18n="w2h">كفالة واضحة</h3><p data-i18n="w2p">مدة الكفالة مكتوبة على كل جهاز، جديد أو مستعمل.</p></article>
@@ -635,7 +647,7 @@ __CUR_CSS__
 
   <section id="faq">
     <div class="wrap">
-      <div class="shd"><div><span class="k">FAQ</span><h2 data-i18n="q_h">أسئلة شائعة</h2></div></div>
+      <div class="shd"><div><span class="k">FAQ</span><h2 data-i18n="q_h">أسئلة <em>شائعة</em></h2></div></div>
       <div class="faq">
         <details class="qa"><summary data-i18n="q1">كيف بطلب جهاز؟</summary><p data-i18n="a1">اختار الجهاز واضغط «اطلبه»، أو عبّي نموذج «اطلب جهازك». منأكدلك التوفر والسعر ومنرتب معك التوصيل.</p></details>
         <details class="qa"><summary data-i18n="q2">كيف التوصيل والدفع؟</summary><p data-i18n="a2">منوصّل لكل مناطق المملكة: 3 دنانير داخل عمّان و5 دنانير خارجها. والدفع عند الاستلام بعد ما تفحص الجهاز.</p></details>
@@ -646,8 +658,8 @@ __CUR_CSS__
   </section>
 
   <section id="contact" class="ctsec">
-    <div class="wrap">
-      <div class="shd"><div><span class="k">Contact</span><h2 data-i18n="c_h">تواصل معنا</h2></div></div>
+    <div class="wrap ctband glass">
+      <div class="shd"><div><span class="k">Contact</span><h2 data-i18n="c_h">تواصل <em>معنا</em></h2><p data-i18n="c_p">ابعتلنا شو بدك، ومنرد عليك بالخيارات والأسعار.</p></div></div>
       <div class="contact">
         <a class="ct" id="ctWa" target="_blank" rel="noopener" href="#contact"><em>WhatsApp</em><b>+962 7 9916 7971</b><span data-i18n="c1">ابدأ محادثة</span></a>
         <a class="ct" href="tel:+962791851390"><em>Call</em><b>+962 7 9185 1390</b><span data-i18n="c2">اتصال</span></a>
@@ -660,7 +672,7 @@ __CUR_CSS__
 
 <footer>
   <div class="brands" aria-label="Brands">
-    <div class="wrap bhead"><span class="k lat">Brands</span><h2 data-i18n="b_h">ماركات عالمية بنوفرها</h2></div>
+    <div class="wrap bhead"><span class="k lat">Brands</span><h2 data-i18n="b_h">ماركات عالمية <em>بنوفرها</em></h2></div>
     <svg class="lgs" aria-hidden="true" style="position:absolute;width:0;height:0"><defs>__BRANDS__</defs></svg>
     <div class="bstrip"><div class="btrack" id="btrack"></div></div>
   </div>
@@ -958,17 +970,18 @@ __CUR_CSS__
     n_shop: "Shop", n_how: "How to buy", n_req: "Request", n_why: "Why Root", n_faq: "FAQ", n_ct: "Contact", menu: "Menu", wa: "WhatsApp", search: "Search",
     h1: "Your next", lead: "An online store specializing in every kind of computer, new and used, plus software licenses, repair and more...",
     f1: "Delivery across Jordan", f2: "Pay after you check it", f3: "Warranty listed on every device",
-    s_h: "Everything in stock", s_p: "Search by name or spec, and filter by section, condition and availability, and sort by price.", reset: "Clear filters", f_cat: "Type", f_cond: "Condition", f_st: "Stock",
-    h_h: "Four steps, and you pay last", st1h: "Pick a device", st1p: "From the shop, or request one we don't list and we'll source it.", st2h: "Order on WhatsApp", st2p: "The message is ready with the device and its price. Just tap send.",
+    s_h: "Everything <em>in stock</em>", s_p: "Search by name or spec, and filter by section, condition and availability, and sort by price.", reset: "Clear filters", f_cat: "Type", f_cond: "Condition", f_st: "Stock",
+    h_h: "Four steps, <em>and you pay last</em>", st1h: "Pick a device", st1p: "From the shop, or request one we don't list and we'll source it.", st2h: "Order on WhatsApp", st2p: "The message is ready with the device and its price. Just tap send.",
     st3h: "Delivered to your door", st3p: "3 JD inside Amman, 5 JD to every other governorate.", st4h: "Check it, then pay", st4p: "You only pay once you've seen the device and you're happy with it.",
-    r_h: "Can't find it? We'll source it", r_p: "Pick what you need and you'll get a tidy WhatsApp message. We reply with options and prices.", r_t: "Type", r_t1: "Laptop", r_t2: "Desktop", r_t3: "Monitor", r_c: "Condition", r_c1: "New", r_c2: "Used", r_c3: "Either",
+    r_h: "Can't find it? <em>We'll source it</em>", r_p: "Pick what you need and you'll get a tidy WhatsApp message. We reply with options and prices.", r_t: "Type", r_t1: "Laptop", r_t2: "Desktop", r_t3: "Monitor", r_c: "Condition", r_c1: "New", r_c2: "Used", r_c3: "Either",
     r_u: "Use", r_u1: "Study", r_u2: "Office work", r_u3: "Programming", r_u4: "Design & editing", r_u5: "Gaming", r_b: "Budget", r_n: "More details (optional)", r_nm: "Name (optional)", r_ci: "City (optional)", r_btn: "Send on WhatsApp", r_hint: "WhatsApp opens with the message ready.",
-    w_h: "A store built on clarity", w1h: "Pay on delivery", w1p: "You pay only after you receive and check the device.", w2h: "A clear warranty", w2p: "The warranty is written on every device, new or used.", w3h: "Ready to use", w3p: "Genuine Windows and Office from day one, or macOS on Apple devices.", w4h: "Genuine licenses", w4p: "Windows, Office and Microsoft 365 keys sent right after payment.", w5h: "Any device, sourced", w5p: "We work with several suppliers, so if it isn't listed we'll get it.",
-    q_h: "FAQ", q1: "How do I order?", a1: "Pick a device and tap “Order”, or fill in “Request a device”. We confirm stock and price and arrange delivery.", q2: "How do delivery and payment work?", a2: "We deliver across Jordan: 3 JD inside Amman, 5 JD outside. You pay on delivery after checking the device.", q3: "What warranty do I get?", a3: "Used devices carry a 2-month warranty: if a technical fault appears that isn't caused by misuse, we replace the faulty part free of charge or replace the device. New devices carry the warranty listed on each device page. Chargers are not covered by the warranty, on new or used devices. <a href=\"warranty.html\">Full warranty policy</a>", q4: "How do I receive a license?", a4: "Licenses are digital: we send the activation key right after payment. If activation gives you trouble, message us on WhatsApp.",
-    n_rep: "Repair", rp_h: "Repair & setup", rp_p: "Diagnosis, repair, upgrades and setup for your device, with the cost quoted before any work.", rp_all: "Repair page", rp_btn: "Book on WhatsApp", rp1h: "Diagnosis", rp1p: "We check the device, find the fault and give you the cost before any repair.", rp2h: "Windows & Office setup", rp2p: "A clean install with genuine activation and all drivers.", rp3h: "RAM & SSD upgrades", rp3p: "Speed up your device with more RAM or an SSD.", rp4h: "Cleaning & tune-up", rp4p: "Internal cleaning and a tune-up for speed and temperature.",
-    rv_h: "Root customer feedback", rv_p: "Real messages we received on Instagram after delivery.", rv_go: "See all feedback", ab_h: "Who is Root?", ab_p: "Root is an online store that aims to offer the best services and devices at the best value for money, with flexible dealings and very high credibility, run by Eng. Almotasem Billah Romman.", pol: "Warranty policy", prv: "Privacy policy", sold_h: "Sold recently", tot: "Total",
+    c_p: "Tell us what you need and we reply with options and prices.",
+    w_h: "A store built <em>on clarity</em>", w1h: "Pay on delivery", w1p: "You pay only after you receive and check the device.", w2h: "A clear warranty", w2p: "The warranty is written on every device, new or used.", w3h: "Ready to use", w3p: "Genuine Windows and Office from day one, or macOS on Apple devices.", w4h: "Genuine licenses", w4p: "Windows, Office and Microsoft 365 keys sent right after payment.", w5h: "Any device, sourced", w5p: "We work with several suppliers, so if it isn't listed we'll get it.",
+    q_h: "Common <em>questions</em>", q1: "How do I order?", a1: "Pick a device and tap “Order”, or fill in “Request a device”. We confirm stock and price and arrange delivery.", q2: "How do delivery and payment work?", a2: "We deliver across Jordan: 3 JD inside Amman, 5 JD outside. You pay on delivery after checking the device.", q3: "What warranty do I get?", a3: "Used devices carry a 2-month warranty: if a technical fault appears that isn't caused by misuse, we replace the faulty part free of charge or replace the device. New devices carry the warranty listed on each device page. Chargers are not covered by the warranty, on new or used devices. <a href=\"warranty.html\">Full warranty policy</a>", q4: "How do I receive a license?", a4: "Licenses are digital: we send the activation key right after payment. If activation gives you trouble, message us on WhatsApp.",
+    n_rep: "Repair", rp_h: "Repair <em>& setup</em>", rp_p: "Diagnosis, repair, upgrades and setup for your device, with the cost quoted before any work.", rp_all: "Repair page", rp_btn: "Book on WhatsApp", rp1h: "Diagnosis", rp1p: "We check the device, find the fault and give you the cost before any repair.", rp2h: "Windows & Office setup", rp2p: "A clean install with genuine activation and all drivers.", rp3h: "RAM & SSD upgrades", rp3p: "Speed up your device with more RAM or an SSD.", rp4h: "Cleaning & tune-up", rp4p: "Internal cleaning and a tune-up for speed and temperature.",
+    rv_h: "Root <em>customer feedback</em>", rv_p: "Real messages we received on Instagram after delivery.", rv_go: "See all feedback", ab_h: "Who is <em>Root?</em>", ab_p: "Root is an online store that aims to offer the best services and devices at the best value for money, with flexible dealings and very high credibility, run by Eng. Almotasem Billah Romman.", pol: "Warranty policy", prv: "Privacy policy", sold_h: "Sold recently", tot: "Total",
     n_fb: "Customer feedback", fbl: "Feedback", rvw: "Review us on Google",
-    b_h: "Global brands we carry", sl1: "Laptops", sl2: "Used laptops", sl3: "Desktops", sl4: "Monitors", sl7: "Accessories", sl5: "Software licenses", sl6: "Repair & setup", gl1: "Student laptops by budget", gl2: "Laptops for programming and engineering", gl3: "How to check a used laptop", gl4: "How to buy from Root", c_h: "Contact us", c1: "Start a chat", c2: "Call", c3: "Follow", c4: "Email us", foot: "Prices and availability may change; our team confirms them when you order."
+    b_h: "Global brands <em>we carry</em>", sl1: "Laptops", sl2: "Used laptops", sl3: "Desktops", sl4: "Monitors", sl7: "Accessories", sl5: "Software licenses", sl6: "Repair & setup", gl1: "Student laptops by budget", gl2: "Laptops for programming and engineering", gl3: "How to check a used laptop", gl4: "How to buy from Root", c_h: "Contact <em>us</em>", c1: "Start a chat", c2: "Call", c3: "Follow", c4: "Email us", foot: "Prices and availability may change; our team confirms them when you order."
   };
   var ROLL = { ar: ["توصيل لكل المملكة", "الدفع بعد المعاينة", "ويندوز وأوفيس أصليين", "كفالة مكتوبة على كل جهاز", "نوفر أي جهاز بالطلب"], en: ["Delivery across Jordan", "Pay after you check it", "Genuine Windows & Office", "Warranty on every device", "Any device, sourced"] };
   function setLang(l) {
