@@ -1,6 +1,7 @@
 """Publish approved Root posts to Instagram (and the Facebook Page) through the official Graph API.
 
 posts/<id>/post.json : {"status": "approved", "caption": "...", "image": "image.jpg", "targets": ["instagram", "facebook"]}
+"images": ["1.jpg", "2.jpg", ...] instead of "image" makes one post with 2 to 10 pictures (Instagram carousel, Facebook multi-photo post)
 posts/<id>/image.jpg : JPEG, 1080x1440 (3:4) or 1080x1350 (4:5)
 The targets "instagram_story" and "facebook_story" use story.jpg: the same ad, whole, on a 1080x1920 canvas (stories last 24 hours, no caption or link)
 After publishing, posts/<id>/published.json is written with the post ids and links.
@@ -45,10 +46,7 @@ def accounts():
     return page, ig
 
 
-def ig_publish(ig_id, image_url, caption=None, story=False):
-    kind = {"media_type": "STORIES"} if story else {"caption": caption}
-    c = call("POST", f"{ig_id}/media", image_url=image_url, **kind)
-    cid = c["id"]
+def ig_wait(cid):
     for _ in range(30):
         s = call("GET", cid, fields="status_code,status").get("status_code")
         if s == "FINISHED":
@@ -56,12 +54,31 @@ def ig_publish(ig_id, image_url, caption=None, story=False):
         if s in ("ERROR", "EXPIRED"):
             raise SystemExit(f"Instagram could not process the image (status {s}).")
         time.sleep(4)
+
+
+def ig_publish(ig_id, image_url, caption=None, story=False):
+    """image_url: one address, or a list of 2 to 10 for a carousel"""
+    if isinstance(image_url, list):
+        kids = [call("POST", f"{ig_id}/media", image_url=u, is_carousel_item="true")["id"] for u in image_url]
+        for k in kids:
+            ig_wait(k)
+        cid = call("POST", f"{ig_id}/media", media_type="CAROUSEL", children=",".join(kids), caption=caption)["id"]
+    else:
+        kind = {"media_type": "STORIES"} if story else {"caption": caption}
+        cid = call("POST", f"{ig_id}/media", image_url=image_url, **kind)["id"]
+    ig_wait(cid)
     p = call("POST", f"{ig_id}/media_publish", creation_id=cid)
     link = call("GET", p["id"], fields="permalink").get("permalink", "")
     return {"id": p["id"], "permalink": link}
 
 
 def fb_publish(page, image_url, caption):
+    if isinstance(image_url, list):
+        tok = page["access_token"]
+        ids = [call("POST", f"{page['id']}/photos", url=u, published="false", access_token=tok)["id"] for u in image_url]
+        att = {f"attached_media[{i}]": json.dumps({"media_fbid": x}) for i, x in enumerate(ids)}
+        pid = call("POST", f"{page['id']}/feed", message=caption, access_token=tok, **att)["id"]
+        return {"id": pid, "permalink": f"https://www.facebook.com/{pid}"}
     r = call("POST", f"{page['id']}/photos", url=image_url, message=caption, access_token=page["access_token"])
     pid = r.get("post_id") or r.get("id")
     return {"id": pid, "permalink": f"https://www.facebook.com/{pid}"}
@@ -151,7 +168,7 @@ def main():
         return
     failed = []
     for d, post, left, out in todo:
-        url = f"{RAW}/{d}/{post.get('image', 'image.jpg')}"
+        url = [f"{RAW}/{d}/{i}" for i in post["images"]] if post.get("images") else f"{RAW}/{d}/{post.get('image', 'image.jpg')}"
         story = f"{RAW}/{d}/{'story.jpg' if os.path.exists(os.path.join(d, 'story.jpg')) else post.get('image', 'image.jpg')}"
         print(f"Publishing {d} -> {left}")
         for t in left:
